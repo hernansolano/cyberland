@@ -1,0 +1,23 @@
+Herramientas del trabajo escrito (no forman parte del juego; Godot ignora esta carpeta)
+
+Requisitos: Python 3 con python-docx y Pillow, y Microsoft Word (para calcular páginas y exportar el PDF).
+
+USO NORMAL (después de cambiar código del juego):
+  py herramientas/documento/sincronizar.py "Semestral ADP (corregido).docx" salida.docx --pdf salida.pdf
+  - Actualiza los listados de código: cada pie "Script ... (archivo.gd)." se rellena con el archivo de scripts/.
+  - Rehace las tablas "RETOS DEL NIVEL ..." desde scripts/niveles/datos_niveles.gd.
+  - Renumera tablas (romanos), figuras y referencias (orden de primera cita) y corrige las menciones.
+  - Vuelve a insertar las capturas marcadas en su texto alternativo como "captura:archivo.png"
+    con la versión actual de herramientas/capturas/salida (primero correr tomar_capturas.ps1).
+  - Reconstruye los tres índices con los números de página que calcula Word.
+  Revisar salida.pdf y, si está bien, reemplazar el .docx original.
+
+Para agregar contenido nuevo a mano en Word se pueden usar claves que sincronizar.py resuelve:
+  pie de figura "Figura {F:clave}. ...", título de tabla "TABLA {T:clave}",
+  menciones "Figura {F:clave}" / "Tabla {T:clave}" y citas "{R:clave}" (la referencia empieza con "{R:clave}" + tabulador).
+
+capturas: ver herramientas/capturas (tomar_capturas.ps1 y capturas_editor.ps1).
+
+migracion_5_niveles.py: cambio único del 2026-12-04 (documento de 3 niveles -> 6 niveles).
+  Solo funciona sobre respaldos/Semestral ADP (corregido) - original 2026-12-04.docx. No volver a ejecutarlo
+  sobre el documento actual.

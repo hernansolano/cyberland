@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/clon.gd" id="1_cl"]
+
+[node name="Clon" type="Node2D"]
+script = ExtResource("1_cl")
+
+[node name="Cuerpo" type="Node2D" parent="."]
+
+[node name="Sombra" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(0, 36)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(24, 0, 22.825, 2.225, 19.416, 4.232, 14.107, 5.825, 7.416, 6.848, 0, 7.2, -7.416, 6.848, -14.107, 5.825, -19.416, 4.232, -22.825, 2.225, -24, 0, -22.825, -2.225, -19.416, -4.232, -14.107, -5.825, -7.416, -6.848, 0, -7.2, 7.416, -6.848, 14.107, -5.825, 19.416, -4.232, 22.825, -2.225)
+
+[node name="Fantasma" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.88, 0.34, 0.61, 1)
+polygon = PackedVector2Array(-26, -2, -25.244, -8.222, -23.022, -14.083, -19.461, -19.241, -14.77, -23.398, -9.22, -26.31, -3.134, -27.81, 3.134, -27.81, 9.22, -26.31, 14.77, -23.398, 19.461, -19.241, 23.022, -14.083, 25.244, -8.222, 26, -2, 26, 24, 17, 16, 9, 24, 0, 16, -9, 24, -17, 16, -26, 24)
+
+[node name="Copia" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(-5, 3)
+color = Color(0.43, 0.94, 0.7, 0.35)
+polygon = PackedVector2Array(-26, -2, -25.244, -8.222, -23.022, -14.083, -19.461, -19.241, -14.77, -23.398, -9.22, -26.31, -3.134, -27.81, 3.134, -27.81, 9.22, -26.31, 14.77, -23.398, 19.461, -19.241, 23.022, -14.083, 25.244, -8.222, 26, -2, 26, 24, 17, 16, 9, 24, 0, 16, -9, 24, -17, 16, -26, 24)
+
+[node name="OjoIzq" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(-9, -4)
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(6, 0, 5.543, 2.296, 4.243, 4.243, 2.296, 5.543, 0, 6, -2.296, 5.543, -4.243, 4.243, -5.543, 2.296, -6, 0, -5.543, -2.296, -4.243, -4.243, -2.296, -5.543, 0, -6, 2.296, -5.543, 4.243, -4.243, 5.543, -2.296)
+
+[node name="OjoDer" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(9, -4)
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(6, 0, 5.543, 2.296, 4.243, 4.243, 2.296, 5.543, 0, 6, -2.296, 5.543, -4.243, 4.243, -5.543, 2.296, -6, 0, -5.543, -2.296, -4.243, -4.243, -2.296, -5.543, 0, -6, 2.296, -5.543, 4.243, -4.243, 5.543, -2.296)
+
+[node name="PupilaIzq" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(-7, -3)
+color = Color(0.1, 0.05, 0.15, 1)
+polygon = PackedVector2Array(3, 0, 2.598, 1.5, 1.5, 2.598, 0, 3, -1.5, 2.598, -2.598, 1.5, -3, 0, -2.598, -1.5, -1.5, -2.598, 0, -3, 1.5, -2.598, 2.598, -1.5)
+
+[node name="PupilaDer" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(11, -3)
+color = Color(0.1, 0.05, 0.15, 1)
+polygon = PackedVector2Array(3, 0, 2.598, 1.5, 1.5, 2.598, 0, 3, -1.5, 2.598, -2.598, 1.5, -3, 0, -2.598, -1.5, -1.5, -2.598, 0, -3, 1.5, -2.598, 2.598, -1.5)
+
+[node name="Punto" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(0, -30)
+color = Color(1, 0.85, 0.95, 1)
+polygon = PackedVector2Array(4, 0, 3.464, 2, 2, 3.464, 0, 4, -2, 3.464, -3.464, 2, -4, 0, -3.464, -2, -2, -3.464, 0, -4, 2, -3.464, 3.464, -2)
+
+[node name="Onda1" type="Line2D" parent="Cuerpo"]
+points = PackedVector2Array(-10.787, -32.924, -9.228, -34.528, -7.434, -35.863, -5.45, -36.896, -3.327, -37.599, -1.118, -37.955, 1.118, -37.955, 3.327, -37.599, 5.45, -36.896, 7.434, -35.863, 9.228, -34.528, 10.787, -32.924)
+width = 4.0
+default_color = Color(1, 0.6, 0.85, 1)
+
+[node name="Onda2" type="Line2D" parent="Cuerpo"]
+points = PackedVector2Array(-16.951, -38.023, -14.502, -40.544, -11.682, -42.642, -8.564, -44.265, -5.227, -45.37, -1.757, -45.93, 1.757, -45.93, 5.227, -45.37, 8.564, -44.265, 11.682, -42.642, 14.502, -40.544, 16.951, -38.023)
+width = 4.0
+default_color = Color(1, 0.6, 0.85, 1)
+
+[node name="Onda3" type="Line2D" parent="Cuerpo"]
+points = PackedVector2Array(-23.115, -43.123, -19.775, -46.56, -15.93, -49.421, -11.678, -51.634, -7.128, -53.141, -2.396, -53.904, 2.396, -53.904, 7.128, -53.141, 11.678, -51.634, 15.93, -49.421, 19.775, -46.56, 23.115, -43.123)
+width = 4.0
+default_color = Color(1, 0.6, 0.85, 1)
+
+[node name="Nombre" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -66.0
+offset_right = 60.0
+offset_bottom = -43.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Clon"
+horizontal_alignment = 1

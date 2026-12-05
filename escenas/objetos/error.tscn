@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/error.gd" id="1_er"]
+
+[node name="Error" type="Node2D"]
+script = ExtResource("1_er")
+
+[node name="Cuerpo" type="Node2D" parent="."]
+
+[node name="Sombra" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(0, 36)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(26, 0, 24.727, 2.41, 21.034, 4.585, 15.282, 6.31, 8.034, 7.418, 0, 7.8, -8.034, 7.418, -15.282, 6.31, -21.034, 4.585, -24.727, 2.41, -26, 0, -24.727, -2.41, -21.034, -4.585, -15.282, -6.31, -8.034, -7.418, 0, -7.8, 8.034, -7.418, 15.282, -6.31, 21.034, -4.585, 24.727, -2.41)
+
+[node name="Brillo" type="Polygon2D" parent="Cuerpo"]
+color = Color(1, 0.25, 0.25, 0.35)
+polygon = PackedVector2Array(0, -44, 42, 30, -42, 30)
+
+[node name="Borde" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.55, 0.05, 0.1, 1)
+polygon = PackedVector2Array(0, -36, 34, 25, -34, 25)
+
+[node name="Triangulo" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.9, 0.22, 0.27, 1)
+polygon = PackedVector2Array(0, -28, 27, 20, -27, 20)
+
+[node name="Franja" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.37, 0.94, 1, 0.8)
+polygon = PackedVector2Array(-30, 4, 12, 4, 12, 8, -30, 8)
+
+[node name="Signo" type="Label" parent="Cuerpo"]
+offset_left = -14.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nombre" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -62.0
+offset_right = 80.0
+offset_bottom = -39.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Error"
+horizontal_alignment = 1

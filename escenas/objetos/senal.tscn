@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/coleccionable.gd" id="1_col"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_senal"]
+radius = 24.0
+
+[sub_resource type="Animation" id="Animation_pulsar"]
+resource_name = "pulsar"
+length = 1.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Ondas:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.6, 0.6), Vector2(1.5, 1.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Ondas:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -6), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_senal"]
+_data = {
+&"pulsar": SubResource("Animation_pulsar")
+}
+
+[node name="Senal" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_col")
+tipo = "senal"
+valor = 60
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_senal")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Ondas" type="Line2D" parent="Visual"]
+points = PackedVector2Array(28, 0, 27.298, 6.231, 25.227, 12.149, 21.891, 17.458, 17.458, 21.891, 12.149, 25.227, 6.231, 27.298, 0, 28, -6.231, 27.298, -12.149, 25.227, -17.458, 21.891, -21.891, 17.458, -25.227, 12.149, -27.298, 6.231, -28, 0, -27.298, -6.231, -25.227, -12.149, -21.891, -17.458, -17.458, -21.891, -12.149, -25.227, -6.231, -27.298, 0, -28, 6.231, -27.298, 12.149, -25.227, 17.458, -21.891, 21.891, -17.458, 25.227, -12.149, 27.298, -6.231, 28, 0)
+width = 4.0
+default_color = Color(0.5, 0.83, 1, 1)
+
+[node name="Brillo" type="Polygon2D" parent="Visual"]
+color = Color(1, 0.82, 0.25, 0.3)
+polygon = PackedVector2Array(28, 0, 27.046, 7.247, 24.249, 14, 19.799, 19.799, 14, 24.249, 7.247, 27.046, 0, 28, -7.247, 27.046, -14, 24.249, -19.799, 19.799, -24.249, 14, -27.046, 7.247, -28, 0, -27.046, -7.247, -24.249, -14, -19.799, -19.799, -14, -24.249, -7.247, -27.046, 0, -28, 7.247, -27.046, 14, -24.249, 19.799, -19.799, 24.249, -14, 27.046, -7.247)
+
+[node name="Globo" type="Polygon2D" parent="Visual"]
+color = Color(0.5, 0.83, 1, 1)
+polygon = PackedVector2Array(-16, -14, 16, -14, 20, -10, 20, 8, 16, 12, -2, 12, -10, 20, -8, 12, -16, 12, -20, 8, -20, -10)
+
+[node name="Corazon" type="Polygon2D" parent="Visual"]
+position = Vector2(0, -1)
+color = Color(1, 0.36, 0.55, 1)
+polygon = PackedVector2Array(0, 9, -9, 0, -10, -5, -8, -9, -4, -10, 0, -6, 4, -10, 8, -9, 10, -5, 9, 0)
+
+[node name="Animacion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_senal")
+}
+autoplay = &"pulsar"

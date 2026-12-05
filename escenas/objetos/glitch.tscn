@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/glitch.gd" id="1_gl"]
+
+[node name="Glitch" type="Node2D"]
+script = ExtResource("1_gl")
+
+[node name="Cuerpo" type="Node2D" parent="."]
+
+[node name="Sombra" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(4, 6)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-26, -26, 26, -26, 26, 26, -26, 26)
+
+[node name="Bloque" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.55, 0.2, 0.85, 1)
+polygon = PackedVector2Array(-26, -26, 26, -26, 26, 26, -26, 26)
+
+[node name="Franja1" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.2, 1, 0.55, 1)
+polygon = PackedVector2Array(-34, -14, 18, -14, 18, -8, -34, -8)
+
+[node name="Franja2" type="Polygon2D" parent="Cuerpo"]
+color = Color(1, 0.3, 0.6, 1)
+polygon = PackedVector2Array(-14, 8, 36, 8, 36, 14, -14, 14)
+
+[node name="OjoIzq" type="Polygon2D" parent="Cuerpo"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-15, -4, -6, -4, -6, 4, -15, 4)
+
+[node name="OjoDer" type="Polygon2D" parent="Cuerpo"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(6, -4, 15, -4, 15, 4, 6, 4)
+
+[node name="Nombre" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -37.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Glitch"
+horizontal_alignment = 1

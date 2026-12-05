@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menus/carga.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://assets/imagenes/fondo_submenu.png" id="2_fondo"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/byte.tscn" id="3_byte"]
+
+[sub_resource type="StyleBoxFlat" id="barra_fondo"]
+bg_color = Color(0.04, 0.1, 0.28, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="barra_relleno"]
+bg_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Carga" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scr")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fondo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Byte" parent="." instance=ExtResource("3_byte")]
+position = Vector2(640, 250)
+scale = Vector2(2.2, 2.2)
+
+[node name="Cargando" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 120.0
+offset_top = 380.0
+offset_right = -120.0
+offset_bottom = 430.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "Cargando..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Region" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 120.0
+offset_top = 430.0
+offset_right = -120.0
+offset_bottom = 474.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.37, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "Región"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Barra" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 340.0
+offset_top = 500.0
+offset_right = -340.0
+offset_bottom = 530.0
+grow_horizontal = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
+theme_override_styles/background = SubResource("barra_fondo")
+theme_override_styles/fill = SubResource("barra_relleno")
+
+[node name="Consejo" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 120.0
+offset_top = 560.0
+offset_right = -120.0
+offset_bottom = 650.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Consejo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

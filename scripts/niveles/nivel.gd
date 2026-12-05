@@ -1,0 +1,404 @@
+extends Node2D
+
+# --- Variables ---
+@export var indice_nivel := 0
+@export_enum("ninguno", "dato", "llave", "senal", "antena", "cerradura") var objeto_premio := "ninguno"
+@export var nombre_objeto := "Datos"
+@export_enum("practica", "rio", "castillo", "ciudad", "bosque", "nucleo") var mundo := "practica"
+
+const ESCENA_DATO := preload("res://escenas/objetos/dato.tscn")
+const ESCENA_LLAVE := preload("res://escenas/objetos/llave.tscn")
+const ESCENA_SENAL := preload("res://escenas/objetos/senal.tscn")
+const ESCENA_ANTENA := preload("res://escenas/objetos/antena.tscn")
+const ESCENA_CERRADURA := preload("res://escenas/objetos/cerradura.tscn")
+const PUNTOS_RETO := 100
+const VALOR_OBJETO := {"ninguno": 0, "dato": 25, "llave": 50, "senal": 60, "antena": 75, "cerradura": 100}
+const LETRAS := ["A", "B", "C"]
+
+const MUNDOS := {
+	"practica": {
+		"hud_fondo": Color(0.118, 0.337, 0.192, 0.94),
+		"hud_borde": Color("#c8f7c5"),
+		"acento": Color("#ffe27a"),
+		"subtitulo": Color("#c8f7c5"),
+		"contorno": Color("#123b20"),
+		"opcion": {
+			"fondo": Color("#1e5631"),
+			"borde": Color("#a8e6a1"),
+			"texto": Color.WHITE,
+			"letra": Color("#a8e6a1"),
+			"letra_texto": Color("#123b20"),
+			"bloqueada": Color("#2f6b3f"),
+		},
+	},
+	"rio": {
+		"hud_fondo": Color(0.353, 0.122, 0.169, 0.94),
+		"hud_borde": Color("#ff9f43"),
+		"acento": Color("#ffd166"),
+		"subtitulo": Color("#ffc08a"),
+		"contorno": Color("#3a1018"),
+		"opcion": {
+			"fondo": Color("#5a1f2b"),
+			"borde": Color("#ff9f43"),
+			"texto": Color.WHITE,
+			"letra": Color("#ff9f43"),
+			"letra_texto": Color("#3a1018"),
+			"bloqueada": Color("#7a3a3f"),
+		},
+	},
+	"castillo": {
+		"hud_fondo": Color(0.18, 0.102, 0.278, 0.95),
+		"hud_borde": Color("#c9a7ff"),
+		"acento": Color("#f2c94c"),
+		"subtitulo": Color("#dcc6ff"),
+		"contorno": Color("#1a0d2b"),
+		"opcion": {
+			"fondo": Color("#2e1a47"),
+			"borde": Color("#c9a7ff"),
+			"texto": Color.WHITE,
+			"letra": Color("#f2c94c"),
+			"letra_texto": Color("#2e1a47"),
+			"bloqueada": Color("#4a3a5e"),
+		},
+	},
+	"ciudad": {
+		"hud_fondo": Color(0.059, 0.2, 0.361, 0.94),
+		"hud_borde": Color("#7fd3ff"),
+		"acento": Color("#ffd23f"),
+		"subtitulo": Color("#bfe6ff"),
+		"contorno": Color("#0a1f38"),
+		"opcion": {
+			"fondo": Color("#12406b"),
+			"borde": Color("#7fd3ff"),
+			"texto": Color.WHITE,
+			"letra": Color("#ffd23f"),
+			"letra_texto": Color("#0a1f38"),
+			"bloqueada": Color("#2c5a85"),
+		},
+	},
+	"bosque": {
+		"hud_fondo": Color(0.051, 0.2, 0.161, 0.95),
+		"hud_borde": Color("#6ef0b4"),
+		"acento": Color("#d4ff5c"),
+		"subtitulo": Color("#b6f5d8"),
+		"contorno": Color("#04170f"),
+		"opcion": {
+			"fondo": Color("#134a3a"),
+			"borde": Color("#6ef0b4"),
+			"texto": Color.WHITE,
+			"letra": Color("#d4ff5c"),
+			"letra_texto": Color("#0b2a20"),
+			"bloqueada": Color("#2a5e4d"),
+		},
+	},
+	"nucleo": {
+		"hud_fondo": Color(0.165, 0.118, 0.02, 0.95),
+		"hud_borde": Color("#ffcf3f"),
+		"acento": Color("#fff1a8"),
+		"subtitulo": Color("#ffe8a3"),
+		"contorno": Color("#1a1204"),
+		"opcion": {
+			"fondo": Color("#3a2a08"),
+			"borde": Color("#ffcf3f"),
+			"texto": Color.WHITE,
+			"letra": Color("#ffcf3f"),
+			"letra_texto": Color("#2a1d04"),
+			"bloqueada": Color("#5a4a22"),
+		},
+	},
+}
+
+var desafios: Array = []
+var vidas := 3
+var puntos := 0
+var actual := 0
+var objetos := 0
+var bloqueado := false
+var reiniciando := false
+var y_salida := -1080.0
+var paleta: Dictionary
+
+# --- Nodos ---
+@onready var byte = $Byte
+@onready var camara: Camera2D = $Camara
+@onready var filas: Array = $Filas.get_children()
+@onready var amenazas: Array = $Amenazas.get_children()
+@onready var arco = $ArcoSalida
+@onready var contenedor_objetos: Node2D = $Objetos
+@onready var pausa = $Pausa
+
+@onready var hud: CanvasLayer = $HUD
+@onready var corazones = $HUD/Corazones
+@onready var lbl_titulo_nivel: Label = $HUD/Titulo
+@onready var lbl_puntos: Label = $HUD/PuntosLabel
+@onready var lbl_total: Label = $HUD/TotalLabel
+@onready var lbl_objetos: Label = $HUD/ObjetosLabel
+@onready var lbl_preguntas: Label = $HUD/PreguntasLabel
+@onready var panel_pregunta: PanelContainer = $HUD/PanelPregunta
+@onready var lbl_mision: Label = $HUD/PanelPregunta/VBox/Mision
+@onready var lbl_titulo: Label = $HUD/PanelPregunta/VBox/Titulo
+@onready var lbl_pregunta: Label = $HUD/PanelPregunta/VBox/Pregunta
+@onready var panel_feedback: PanelContainer = $HUD/PanelFeedback
+@onready var lbl_fb_titulo: Label = $HUD/PanelFeedback/VBox/Titulo
+@onready var lbl_fb_texto: Label = $HUD/PanelFeedback/VBox/Texto
+@onready var panel_final: PanelContainer = $HUD/PanelFinal
+@onready var lbl_final_sub: Label = $HUD/PanelFinal/VBox/Subtitulo
+@onready var lbl_final: Label = $HUD/PanelFinal/VBox/Resumen
+@onready var btn_continuar: Button = $HUD/PanelFinal/VBox/BotonContinuar
+@onready var panel_sin_vidas: PanelContainer = $HUD/PanelSinVidas
+
+
+# --- Inicio ---
+func _ready() -> void:
+	add_to_group("nivel")
+	get_viewport().physics_object_picking = true
+	desafios = DatosNiveles.retos(indice_nivel)
+	Juego.nivel_actual = indice_nivel
+	paleta = MUNDOS[mundo]
+
+	for fila in filas:
+		for o in fila.get_children():
+			o.elegida.connect(_on_elegida)
+			o.aplicar_paleta(paleta["opcion"])
+			o.set_bloqueada()
+
+	for i in range(1, filas.size()):
+		filas[i].modulate.a = 0.0
+		if i < amenazas.size():
+			amenazas[i].modulate.a = 0.0
+
+	y_salida = filas[filas.size() - 1].position.y - 310.0
+	arco.position.y = y_salida - 30.0
+	if $Mundo.get("alto") != null:
+		$Mundo.alto = -y_salida - 80.0
+		$Mundo.queue_redraw()
+
+	_aplicar_paleta_hud()
+	panel_final.visible = false
+	btn_continuar.pressed.connect(_on_continuar)
+	panel_sin_vidas.visible = false
+	$HUD/PanelSinVidas/VBox/BotonReintentar.pressed.connect(_reintentar)
+	$HUD/Volver.pressed.connect(pausa.alternar)
+
+	camara.position = _cam_objetivo()
+	camara.reset_smoothing()
+
+	_cargar_desafio()
+	_mostrar_feedback(paleta["hud_fondo"], "¡Hola!",
+		"Lee las tres opciones de los cuadros y haz clic en la que creas correcta.")
+
+
+func _process(_delta: float) -> void:
+	camara.position = _cam_objetivo()
+
+
+func _cam_objetivo() -> Vector2:
+	return Vector2(640, byte.position.y - 200)
+
+
+func region() -> String:
+	return Juego.niveles[indice_nivel]["region"]
+
+
+func puntos_maximos() -> int:
+	return desafios.size() * (PUNTOS_RETO + VALOR_OBJETO[objeto_premio])
+
+
+# --- HUD ---
+func _estilo(panel: Control, fondo: Color, borde: Color) -> StyleBoxFlat:
+	var sb: StyleBoxFlat = panel.get_theme_stylebox("panel").duplicate()
+	sb.bg_color = fondo
+	sb.border_color = borde
+	panel.add_theme_stylebox_override("panel", sb)
+	return sb
+
+
+func _aplicar_paleta_hud() -> void:
+	var datos: Dictionary = Juego.niveles[indice_nivel]
+	lbl_titulo_nivel.text = ("%s - %s" % [datos["nombre"], datos["region"]]).to_upper()
+	lbl_mision.text = datos["mision"]
+	_estilo(panel_pregunta, paleta["hud_fondo"], paleta["hud_borde"])
+	_estilo(panel_feedback, paleta["hud_fondo"], paleta["hud_borde"])
+	_estilo(panel_final, paleta["hud_fondo"], paleta["hud_borde"])
+	_estilo(panel_sin_vidas, Color(paleta["hud_fondo"], 1.0), paleta["hud_borde"])
+	$HUD/PanelSinVidas/VBox/Titulo.add_theme_color_override("font_color", paleta["acento"])
+	lbl_mision.add_theme_color_override("font_color", paleta["acento"])
+	lbl_titulo.add_theme_color_override("font_color", paleta["subtitulo"])
+	lbl_final_sub.add_theme_color_override("font_color", paleta["acento"])
+	for l in [lbl_titulo_nivel, lbl_puntos, lbl_total, lbl_objetos, lbl_preguntas]:
+		l.add_theme_color_override("font_outline_color", paleta["contorno"])
+	var hay_objeto := objeto_premio != "ninguno"
+	lbl_objetos.visible = hay_objeto
+	$HUD/IconoDato.visible = objeto_premio == "dato"
+	$HUD/IconoLlave.visible = objeto_premio == "llave"
+	$HUD/IconoSenal.visible = objeto_premio == "senal"
+	$HUD/IconoAntena.visible = objeto_premio == "antena"
+	$HUD/IconoCerradura.visible = objeto_premio == "cerradura"
+	if not hay_objeto:
+		for n in ["IconoPregunta", "PreguntasLabel", "IconoPuntos", "PuntosLabel", "IconoTotal", "TotalLabel"]:
+			hud.get_node(n).position.y -= 34
+
+
+func _actualizar_hud() -> void:
+	corazones.set_vidas(vidas)
+	lbl_preguntas.text = "Preguntas: %d / %d" % [actual, desafios.size()]
+	lbl_puntos.text = "Puntos: %d" % puntos
+	lbl_total.text = "Total: %d" % Juego.total_con(indice_nivel, puntos)
+	lbl_objetos.text = "%s: %d / %d" % [nombre_objeto, objetos, desafios.size()]
+
+
+# --- Retos ---
+func _cargar_desafio() -> void:
+	var d: Dictionary = desafios[actual]
+	var ops: Array = filas[actual].get_children()
+	for j in ops.size():
+		ops[j].activar(d["opciones"][j], LETRAS[j], j == d["correcta"])
+	_mostrar_fila(actual)
+	lbl_titulo.text = d["titulo"]
+	lbl_pregunta.text = d["pregunta"]
+	_actualizar_hud()
+
+
+func _mostrar_fila(i: int) -> void:
+	var nodos: Array = [filas[i]]
+	if i < amenazas.size():
+		nodos.append(amenazas[i])
+	for n in nodos:
+		if n.modulate.a < 1.0:
+			create_tween().tween_property(n, "modulate:a", 1.0, 0.4)
+
+
+# --- Respuestas ---
+func _on_elegida(o) -> void:
+	if bloqueado or o.estado != "activa":
+		return
+	if o.es_correcta:
+		_acierto(o)
+	else:
+		_error(o)
+
+
+func _error(o) -> void:
+	if actual < amenazas.size():
+		amenazas[actual].atacar(o.global_position)
+	o.descartar()
+	byte.sacudir()
+	vidas -= 1
+	_actualizar_hud()
+	if vidas <= 0:
+		_sin_vidas()
+		return
+	_mostrar_feedback(Color("#9d0208"), "Esa no era (-1 corazón)", desafios[actual]["mal"])
+
+
+func _acierto(o) -> void:
+	bloqueado = true
+	var d: Dictionary = desafios[actual]
+	for x in filas[actual].get_children():
+		if x != o and x.estado == "activa":
+			x.marcar_inactiva()
+	o.marcar_correcta()
+	puntos += PUNTOS_RETO
+	if actual < amenazas.size():
+		amenazas[actual].huir()
+	_mostrar_feedback(Color("#1b7f5a"), "¡Correcto! +%d" % PUNTOS_RETO, d["bien"])
+
+	if objeto_premio == "dato":
+		_soltar_objeto(ESCENA_DATO, o.global_position + Vector2(0, -20))
+		await get_tree().create_timer(0.35).timeout
+	elif objeto_premio == "llave":
+		_soltar_objeto(ESCENA_LLAVE, o.global_position + Vector2(0, -300))
+		await get_tree().create_timer(1.1).timeout
+	elif objeto_premio == "senal":
+		_soltar_objeto(ESCENA_SENAL, o.global_position + Vector2(0, -20))
+		await get_tree().create_timer(0.5).timeout
+	elif objeto_premio == "antena":
+		_soltar_objeto(ESCENA_ANTENA, o.global_position + Vector2(0, -20))
+		await get_tree().create_timer(0.6).timeout
+	elif objeto_premio == "cerradura":
+		_soltar_objeto(ESCENA_CERRADURA, o.global_position + Vector2(0, -300))
+		await get_tree().create_timer(1.1).timeout
+
+	await _saltar(o.global_position)
+	actual += 1
+	_actualizar_hud()
+	if actual < desafios.size():
+		_cargar_desafio()
+		bloqueado = false
+	else:
+		_ir_a_salida()
+
+
+# --- Objetos ---
+func _soltar_objeto(escena: PackedScene, pos: Vector2) -> void:
+	var obj = escena.instantiate()
+	obj.position = pos
+	contenedor_objetos.add_child(obj)
+
+
+func recoger(_tipo: String, valor: int) -> void:
+	objetos += 1
+	puntos += valor
+	_actualizar_hud()
+
+
+# --- Movimiento ---
+func _saltar(destino: Vector2, altura := 70.0, duracion := 0.9) -> void:
+	var inicio: Vector2 = byte.position
+	var tw := create_tween()
+	tw.tween_method(func(t: float) -> void:
+		byte.position = inicio.lerp(destino, t) + Vector2(0, -sin(t * PI) * altura),
+		0.0, 1.0, duracion).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	byte.aterrizar()
+
+
+# --- Final ---
+func _ir_a_salida() -> void:
+	arco.abrir()
+	panel_pregunta.visible = false
+	await get_tree().create_timer(0.6).timeout
+	await _saltar(Vector2(640, y_salida), 90.0, 1.1)
+	byte.celebrar()
+	panel_feedback.visible = false
+	lbl_final_sub.text = region()
+	var extra := ""
+	if objeto_premio != "ninguno":
+		var recogidos := "recogidos" if objeto_premio == "dato" else "recogidas"
+		extra = "\n%s %s: %d / %d" % [nombre_objeto, recogidos, objetos, desafios.size()]
+	lbl_final.text = "Retos completados: %d / %d\nCorazones: %d%s\nPuntos: %d / %d\nTotal acumulado: %d\n\n%s" % [
+		desafios.size(), desafios.size(), vidas, extra, puntos, puntos_maximos(),
+		Juego.total_con(indice_nivel, puntos), Juego.niveles[indice_nivel]["mensaje"]]
+	panel_final.visible = true
+
+
+func _on_continuar() -> void:
+	Juego.completar_nivel(indice_nivel, puntos)
+
+
+# --- Sin vidas ---
+func _sin_vidas() -> void:
+	bloqueado = true
+	panel_feedback.visible = false
+	pausa.process_mode = Node.PROCESS_MODE_DISABLED
+	$HUD/Volver.disabled = true
+	panel_sin_vidas.visible = true
+	get_tree().paused = true
+	await get_tree().create_timer(3.0, true).timeout
+	_reintentar()
+
+
+func _reintentar() -> void:
+	if reiniciando:
+		return
+	reiniciando = true
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _mostrar_feedback(color: Color, titulo: String, texto: String) -> void:
+	var sb: StyleBoxFlat = panel_feedback.get_theme_stylebox("panel")
+	sb.bg_color = color
+	lbl_fb_titulo.text = titulo
+	lbl_fb_texto.text = texto
+	panel_feedback.visible = true

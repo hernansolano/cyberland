@@ -1,0 +1,31 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export_presets.cfg
+.import/
+
+# Ejecutables y paquetes exportados
+/export/
+/builds/
+*.exe
+*.pck
+*.zip
+
+# Respaldos locales del trabajo escrito (no van al repositorio)
+respaldos/
+
+# Archivos temporales de Word y del sistema
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Salidas intermedias de sincronizar.py
+salida.docx
+salida.pdf

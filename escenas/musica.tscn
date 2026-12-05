@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/musica/musica_menu.mp3" id="1_mus"]
+[ext_resource type="Script" path="res://scripts/musica.gd" id="2_mus"]
+
+[node name="Musica" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_mus")
+volume_db = -8.0
+autoplay = true
+script = ExtResource("2_mus")

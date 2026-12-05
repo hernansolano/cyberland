@@ -1,0 +1,369 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://escenas/objetos/corazones.tscn" id="1_5u87e"]
+[ext_resource type="Script" path="res://scripts/objetos/corazones.gd" id="2_0sskl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_desc"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.12, 0.34, 0.19, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.78, 0.97, 0.77, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fb"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14901961, 0.27450982, 0.3254902, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_final"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(0.12, 0.34, 0.19, 0.97)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.78, 0.97, 0.77, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vidas"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.12, 0.34, 0.19, 0.97)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.78, 0.97, 0.77, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="HUD" type="CanvasLayer"]
+
+[node name="Volver" type="Button" parent="."]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 160.0
+offset_bottom = 60.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "PAUSA"
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 300.0
+offset_top = 14.0
+offset_right = 1020.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "NIVEL 1 - RÍO DE LOS ENGAÑOS"
+horizontal_alignment = 1
+
+[node name="Corazones" parent="." instance=ExtResource("1_5u87e")]
+position = Vector2(14, 66)
+script = ExtResource("2_0sskl")
+
+[node name="IconoDato" type="Polygon2D" parent="."]
+position = Vector2(34, 132)
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(0, -12, 10.4, -6, 10.4, 6, 0, 12, -10.4, 6, -10.4, -6)
+
+[node name="IconoLlave" type="Node2D" parent="."]
+visible = false
+position = Vector2(30, 132)
+
+[node name="Aro" type="Polygon2D" parent="IconoLlave"]
+position = Vector2(-4, 0)
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(7, 0, 4.9, 4.9, 0, 7, -4.9, 4.9, -7, 0, -4.9, -4.9, 0, -7, 4.9, -4.9)
+
+[node name="Barra" type="Polygon2D" parent="IconoLlave"]
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(0, -2.5, 16, -2.5, 16, 7, 12, 7, 12, 2.5, 0, 2.5)
+
+[node name="IconoSenal" type="Node2D" parent="."]
+visible = false
+position = Vector2(34, 132)
+
+[node name="Globo" type="Polygon2D" parent="IconoSenal"]
+color = Color(0.5, 0.83, 1, 1)
+polygon = PackedVector2Array(-11, -9, 11, -9, 13, -7, 13, 5, 11, 7, -1, 7, -6, 12, -5, 7, -11, 7, -13, 5, -13, -7)
+
+[node name="Corazon" type="Polygon2D" parent="IconoSenal"]
+position = Vector2(0, -1)
+color = Color(1, 0.36, 0.55, 1)
+polygon = PackedVector2Array(0, 5, -5, 0, -6, -3, -4, -5, -2, -5, 0, -3, 2, -5, 4, -5, 6, -3, 5, 0)
+
+[node name="IconoAntena" type="Node2D" parent="."]
+visible = false
+position = Vector2(34, 134)
+
+[node name="Mastil" type="Polygon2D" parent="IconoAntena"]
+color = Color(0.83, 1, 0.36, 1)
+polygon = PackedVector2Array(-2, -8, 2, -8, 9, 12, 5, 12, 0, 0, -5, 12, -9, 12)
+
+[node name="Onda" type="Line2D" parent="IconoAntena"]
+points = PackedVector2Array(-7.281, -13.29, -6.022, -14.688, -4.5, -15.794, -2.781, -16.56, -0.941, -16.951, 0.941, -16.951, 2.781, -16.56, 4.5, -15.794, 6.022, -14.688, 7.281, -13.29)
+width = 2.5
+default_color = Color(0.83, 1, 0.36, 1)
+
+[node name="IconoCerradura" type="Node2D" parent="."]
+visible = false
+position = Vector2(34, 134)
+
+[node name="Arco" type="Line2D" parent="IconoCerradura"]
+points = PackedVector2Array(-6, -3, -5.543, -5.296, -4.243, -7.243, -2.296, -8.543, 0, -9, 2.296, -8.543, 4.243, -7.243, 5.543, -5.296, 6, -3, 6, 0)
+width = 3.0
+default_color = Color(1, 0.82, 0.25, 1)
+
+[node name="Cuerpo" type="Polygon2D" parent="IconoCerradura"]
+color = Color(1, 0.82, 0.25, 1)
+polygon = PackedVector2Array(-10, -3, 10, -3, 10, 11, -10, 11)
+
+[node name="ObjetosLabel" type="Label" parent="."]
+offset_left = 54.0
+offset_top = 116.0
+offset_right = 260.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Datos: 0 / 5"
+
+[node name="IconoPregunta" type="Polygon2D" parent="."]
+position = Vector2(34, 166)
+color = Color(0.49, 0.98, 1, 1)
+polygon = PackedVector2Array(12, 0, 8.5, 8.5, 0, 12, -8.5, 8.5, -12, 0, -8.5, -8.5, 0, -12, 8.5, -8.5)
+
+[node name="Signo" type="Label" parent="IconoPregunta"]
+offset_left = -12.0
+offset_top = -14.0
+offset_right = 12.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.06, 0.12, 0.26, 1)
+theme_override_font_sizes/font_size = 17
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PreguntasLabel" type="Label" parent="."]
+offset_left = 54.0
+offset_top = 150.0
+offset_right = 260.0
+offset_bottom = 182.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Preguntas: 0 / 5"
+
+[node name="IconoPuntos" type="Polygon2D" parent="."]
+position = Vector2(34, 200)
+color = Color(1, 0.62, 0.11, 1)
+polygon = PackedVector2Array(0, -13, 3.8, -4.2, 12.4, -4, 6.1, 2.4, 7.6, 10.5, 0, 6.5, -7.6, 10.5, -6.1, 2.4, -12.4, -4, -3.8, -4.2)
+
+[node name="PuntosLabel" type="Label" parent="."]
+offset_left = 54.0
+offset_top = 184.0
+offset_right = 260.0
+offset_bottom = 216.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Puntos: 0"
+
+[node name="IconoTotal" type="Polygon2D" parent="."]
+position = Vector2(34, 234)
+color = Color(1, 0.84, 0.25, 1)
+polygon = PackedVector2Array(-11, -11, 11, -11, 11, -4, 6, 4, 2, 5, 2, 9, 7, 9, 7, 13, -7, 13, -7, 9, -2, 9, -2, 5, -6, 4, -11, -4)
+
+[node name="TotalLabel" type="Label" parent="."]
+offset_left = 54.0
+offset_top = 218.0
+offset_right = 260.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Total: 0"
+
+[node name="PanelPregunta" type="PanelContainer" parent="."]
+offset_left = 270.0
+offset_top = 62.0
+offset_right = 1264.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_desc")
+
+[node name="VBox" type="VBoxContainer" parent="PanelPregunta"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Mision" type="Label" parent="PanelPregunta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "RÍO DE LOS ENGAÑOS: responde 5 retos y recoge 5 datos."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Titulo" type="Label" parent="PanelPregunta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.97, 0.77, 1)
+theme_override_font_sizes/font_size = 16
+text = "Reto 1 · El mensaje del premio"
+horizontal_alignment = 1
+
+[node name="Pregunta" type="Label" parent="PanelPregunta/VBox"]
+custom_minimum_size = Vector2(950, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Te llegaron tres mensajes. ¿Cuál es una estafa?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PanelFeedback" type="PanelContainer" parent="."]
+offset_left = 190.0
+offset_top = 610.0
+offset_right = 1090.0
+offset_bottom = 610.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fb")
+
+[node name="VBox" type="VBoxContainer" parent="PanelFeedback"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Titulo" type="Label" parent="PanelFeedback/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
+theme_override_font_sizes/font_size = 19
+text = "¡Hola!"
+
+[node name="Texto" type="Label" parent="PanelFeedback/VBox"]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Lee las opciones y haz clic en la correcta."
+autowrap_mode = 3
+
+[node name="PanelFinal" type="PanelContainer" parent="."]
+visible = false
+offset_left = 340.0
+offset_top = 90.0
+offset_right = 940.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_final")
+
+[node name="VBox" type="VBoxContainer" parent="PanelFinal"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="PanelFinal/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.60784316, 0.90588236, 0.65882355, 1)
+theme_override_font_sizes/font_size = 38
+text = "¡Lo lograste!"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="PanelFinal/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+text = "Río de los Engaños"
+horizontal_alignment = 1
+
+[node name="Resumen" type="Label" parent="PanelFinal/VBox"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Retos completados: 5/5"
+autowrap_mode = 3
+
+[node name="BotonContinuar" type="Button" parent="PanelFinal/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Continuar"
+
+[node name="PanelSinVidas" type="PanelContainer" parent="."]
+process_mode = 3
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -100.0
+offset_right = 280.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vidas")
+
+[node name="VBox" type="VBoxContainer" parent="PanelSinVidas"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="PanelSinVidas/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 30
+text = "¡Has perdido todas tus vidas!"
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="PanelSinVidas/VBox"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Se reinicia el nivel."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BotonReintentar" type="Button" parent="PanelSinVidas/VBox"]
+custom_minimum_size = Vector2(220, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "Reintentar"

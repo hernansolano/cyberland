@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/byte.gd" id="1_gsg36"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kydk1"]
+bg_color = Color(0.22745098, 0.5254902, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rsruk"]
+bg_color = Color(0.043137256, 0.12156863, 0.22745098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_recolector"]
+radius = 46.0
+
+[node name="Byte" type="Node2D" unique_id=381290773]
+script = ExtResource("1_gsg36")
+
+[node name="Sombra" type="Polygon2D" parent="." unique_id=76211452]
+position = Vector2(0, 34)
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(32, 0, 31.385128, 2.1850116, 29.564144, 4.2860546, 26.607027, 6.222387, 22.627417, 7.9195957, 17.778248, 9.31246, 12.24587, 10.347451, 6.2428904, 10.984796, 1.959435e-15, 11.2, -6.2428904, 10.984796, -12.24587, 10.347451, -17.778248, 9.31246, -22.627417, 7.9195957, -26.607027, 6.222387, -29.564144, 4.2860546, -31.385128, 2.1850116, -32, 1.3716044e-15, -31.385128, -2.1850116, -29.564144, -4.2860546, -26.607027, -6.222387, -22.627417, -7.9195957, -17.778248, -9.31246, -12.24587, -10.347451, -6.2428904, -10.984796, -5.8783045e-15, -11.2, 6.2428904, -10.984796, 12.24587, -10.347451, 17.778248, -9.31246, 22.627417, -7.9195957, 26.607027, -6.222387, 29.564144, -4.2860546, 31.385128, -2.1850116)
+
+[node name="Robot" type="Node2D" parent="." unique_id=1008401967]
+
+[node name="Cuerpo" type="Panel" parent="Robot" unique_id=927758579]
+offset_left = -30.0
+offset_top = -34.0
+offset_right = 30.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kydk1")
+
+[node name="Visor" type="Panel" parent="Robot" unique_id=516808386]
+offset_left = -22.0
+offset_top = -24.0
+offset_right = 22.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rsruk")
+
+[node name="OjoIzq" type="Polygon2D" parent="Robot" unique_id=1980517408]
+position = Vector2(-9, -12)
+color = Color(0.49019608, 0.9764706, 1, 1)
+polygon = PackedVector2Array(5, 0, 4.7552824, 1.545085, 4.045085, 2.9389262, 2.9389262, 4.045085, 1.545085, 4.7552824, 3.061617e-16, 5, -1.545085, 4.7552824, -2.9389262, 4.045085, -4.045085, 2.9389262, -4.7552824, 1.545085, -5, 6.123234e-16, -4.7552824, -1.545085, -4.045085, -2.9389262, -2.9389262, -4.045085, -1.545085, -4.7552824, -9.18485e-16, -5, 1.545085, -4.7552824, 2.9389262, -4.045085, 4.045085, -2.9389262, 4.7552824, -1.545085)
+
+[node name="OjoDer" type="Polygon2D" parent="Robot" unique_id=7478985]
+position = Vector2(9, -12)
+color = Color(0.49019608, 0.9764706, 1, 1)
+polygon = PackedVector2Array(5, 0, 4.7552824, 1.545085, 4.045085, 2.9389262, 2.9389262, 4.045085, 1.545085, 4.7552824, 3.061617e-16, 5, -1.545085, 4.7552824, -2.9389262, 4.045085, -4.045085, 2.9389262, -4.7552824, 1.545085, -5, 6.123234e-16, -4.7552824, -1.545085, -4.045085, -2.9389262, -2.9389262, -4.045085, -1.545085, -4.7552824, -9.18485e-16, -5, 1.545085, -4.7552824, 2.9389262, -4.045085, 4.045085, -2.9389262, 4.7552824, -1.545085)
+
+[node name="Antena" type="Line2D" parent="Robot" unique_id=1272440065]
+points = PackedVector2Array(0, -34, 0, -48)
+width = 3.0
+default_color = Color(0.11372549, 0.30588236, 0.84705883, 1)
+
+[node name="PuntaAntena" type="Polygon2D" parent="Robot" unique_id=799564587]
+position = Vector2(0, -51)
+color = Color(1, 0.81960785, 0.4, 1)
+polygon = PackedVector2Array(6, 0, 5.706339, 1.854102, 4.854102, 3.5267115, 3.5267115, 4.854102, 1.854102, 5.706339, 3.6739403e-16, 6, -1.854102, 5.706339, -3.5267115, 4.854102, -4.854102, 3.5267115, -5.706339, 1.854102, -6, 7.3478806e-16, -5.706339, -1.854102, -4.854102, -3.5267115, -3.5267115, -4.854102, -1.854102, -5.706339, -1.1021821e-15, -6, 1.854102, -5.706339, 3.5267115, -4.854102, 4.854102, -3.5267115, 5.706339, -1.854102)
+
+[node name="Recolector" type="Area2D" parent="." groups=["recolector"]]
+position = Vector2(0, -10)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="Colision" type="CollisionShape2D" parent="Recolector"]
+shape = SubResource("CircleShape2D_recolector")

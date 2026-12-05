@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/niveles/nivel.gd" id="1_nivel"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/opcion.tscn" id="2_opcion"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/error.tscn" id="3_amenaza"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/byte.tscn" id="4_byte"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/arco_salida.tscn" id="6_arco"]
+[ext_resource type="PackedScene" path="res://escenas/menus/pausa.tscn" id="7_pausa"]
+[ext_resource type="Script" path="res://scripts/niveles/escenario_nucleo.gd" id="8_esc"]
+
+[node name="Nivel" type="Node2D"]
+script = ExtResource("1_nivel")
+indice_nivel = 5
+objeto_premio = "cerradura"
+nombre_objeto = "Cerraduras"
+mundo = "nucleo"
+
+[node name="Mundo" type="Node2D" parent="."]
+script = ExtResource("8_esc")
+alto = 1740.0
+
+[node name="ArcoSalida" parent="." instance=ExtResource("6_arco")]
+position = Vector2(640, -1650)
+
+[node name="Filas" type="Node2D" parent="."]
+
+[node name="Fila1" type="Node2D" parent="Filas"]
+position = Vector2(0, -230)
+
+[node name="OpcionA" parent="Filas/Fila1" instance=ExtResource("2_opcion")]
+position = Vector2(455, 0)
+letra = "A"
+
+[node name="OpcionB" parent="Filas/Fila1" instance=ExtResource("2_opcion")]
+position = Vector2(775, 0)
+letra = "B"
+
+[node name="OpcionC" parent="Filas/Fila1" instance=ExtResource("2_opcion")]
+position = Vector2(1095, 0)
+letra = "C"
+
+[node name="Fila2" type="Node2D" parent="Filas"]
+position = Vector2(0, -500)
+
+[node name="OpcionA" parent="Filas/Fila2" instance=ExtResource("2_opcion")]
+position = Vector2(455, 0)
+letra = "A"
+
+[node name="OpcionB" parent="Filas/Fila2" instance=ExtResource("2_opcion")]
+position = Vector2(775, 0)
+letra = "B"
+
+[node name="OpcionC" parent="Filas/Fila2" instance=ExtResource("2_opcion")]
+position = Vector2(1095, 0)
+letra = "C"
+
+[node name="Fila3" type="Node2D" parent="Filas"]
+position = Vector2(0, -770)
+
+[node name="OpcionA" parent="Filas/Fila3" instance=ExtResource("2_opcion")]
+position = Vector2(455, 0)
+letra = "A"
+
+[node name="OpcionB" parent="Filas/Fila3" instance=ExtResource("2_opcion")]
+position = Vector2(775, 0)
+letra = "B"
+
+[node name="OpcionC" parent="Filas/Fila3" instance=ExtResource("2_opcion")]
+position = Vector2(1095, 0)
+letra = "C"
+
+[node name="Fila4" type="Node2D" parent="Filas"]
+position = Vector2(0, -1040)
+
+[node name="OpcionA" parent="Filas/Fila4" instance=ExtResource("2_opcion")]
+position = Vector2(455, 0)
+letra = "A"
+
+[node name="OpcionB" parent="Filas/Fila4" instance=ExtResource("2_opcion")]
+position = Vector2(775, 0)
+letra = "B"
+
+[node name="OpcionC" parent="Filas/Fila4" instance=ExtResource("2_opcion")]
+position = Vector2(1095, 0)
+letra = "C"
+
+[node name="Fila5" type="Node2D" parent="Filas"]
+position = Vector2(0, -1310)
+
+[node name="OpcionA" parent="Filas/Fila5" instance=ExtResource("2_opcion")]
+position = Vector2(455, 0)
+letra = "A"
+
+[node name="OpcionB" parent="Filas/Fila5" instance=ExtResource("2_opcion")]
+position = Vector2(775, 0)
+letra = "B"
+
+[node name="OpcionC" parent="Filas/Fila5" instance=ExtResource("2_opcion")]
+position = Vector2(1095, 0)
+letra = "C"
+
+[node name="Amenazas" type="Node2D" parent="."]
+
+[node name="Amenaza1" parent="Amenazas" instance=ExtResource("3_amenaza")]
+position = Vector2(170, -190)
+
+[node name="Amenaza2" parent="Amenazas" instance=ExtResource("3_amenaza")]
+position = Vector2(170, -460)
+
+[node name="Amenaza3" parent="Amenazas" instance=ExtResource("3_amenaza")]
+position = Vector2(170, -730)
+
+[node name="Amenaza4" parent="Amenazas" instance=ExtResource("3_amenaza")]
+position = Vector2(170, -1000)
+
+[node name="Amenaza5" parent="Amenazas" instance=ExtResource("3_amenaza")]
+position = Vector2(170, -1248)
+scale = Vector2(1.35, 1.35)
+nombre = "Error Central"
+
+[node name="Objetos" type="Node2D" parent="."]
+
+[node name="Byte" parent="." instance=ExtResource("4_byte")]
+position = Vector2(640, 60)
+
+[node name="Camara" type="Camera2D" parent="."]
+position = Vector2(640, -140)
+position_smoothing_enabled = true
+position_smoothing_speed = 3.5
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="Pausa" parent="." instance=ExtResource("7_pausa")]

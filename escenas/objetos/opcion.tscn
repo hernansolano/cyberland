@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/opcion.gd" id="1_sdacq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qba72"]
+size = Vector2(300, 150)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j6tvk"]
+bg_color = Color(0.12, 0.34, 0.19, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.66, 0.9, 0.63, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_letra"]
+bg_color = Color(0.66, 0.9, 0.63, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 21
+corner_radius_top_right = 21
+corner_radius_bottom_right = 21
+corner_radius_bottom_left = 21
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tapa"]
+size = Vector2(300, 12)
+
+[node name="Opcion" type="Area2D"]
+script = ExtResource("1_sdacq")
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qba72")
+
+[node name="Fondo" type="Panel" parent="."]
+offset_left = -150.0
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = 75.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j6tvk")
+
+[node name="Texto" type="Label" parent="."]
+offset_left = -128.0
+offset_top = -62.0
+offset_right = 136.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Opción"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Letra" type="Panel" parent="."]
+offset_left = -166.0
+offset_top = -91.0
+offset_right = -124.0
+offset_bottom = -49.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_letra")
+
+[node name="Texto" type="Label" parent="Letra"]
+offset_right = 42.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tapa" type="StaticBody2D" parent="."]
+position = Vector2(0, -69)
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape2D" parent="Tapa"]
+shape = SubResource("RectangleShape2D_tapa")

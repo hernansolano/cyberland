@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menus/volumen.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://assets/imagenes/fondo_submenu.png" id="2_fondo"]
+
+[sub_resource type="StyleBoxFlat" id="barra_fondo"]
+bg_color = Color(0.04, 0.1, 0.28, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="barra_relleno"]
+bg_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Volumen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scr")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fondo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Titulo" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 54
+text = "VOLUMEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Botones" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -170.0
+offset_right = 180.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="VolumenTexto" type="Label" parent="Botones"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 36
+text = "VOLUMEN: 100%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Barra" type="ProgressBar" parent="Botones"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 1.0
+show_percentage = false
+theme_override_styles/background = SubResource("barra_fondo")
+theme_override_styles/fill = SubResource("barra_relleno")
+
+[node name="Subir" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "SUBIR +"
+
+[node name="Bajar" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "BAJAR −"
+
+[node name="Atras" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+text = "ATRÁS"
+
+[connection signal="pressed" from="Botones/Subir" to="." method="_on_subir_pressed"]
+[connection signal="pressed" from="Botones/Bajar" to="." method="_on_bajar_pressed"]
+[connection signal="pressed" from="Botones/Atras" to="." method="_on_atras_pressed"]

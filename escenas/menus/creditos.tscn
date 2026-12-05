@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menus/creditos.gd" id="1_scr"]
+[ext_resource type="Texture2D" path="res://assets/imagenes/fondo_submenu.png" id="2_fondo"]
+
+[sub_resource type="StyleBoxFlat" id="barra_fondo"]
+bg_color = Color(0.04, 0.1, 0.28, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="barra_relleno"]
+bg_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Creditos" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_scr")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fondo")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Titulo" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 28.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 54
+text = "CRÉDITOS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Marco" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -230.0
+offset_right = 380.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="Marco"]
+layout_mode = 0
+offset_right = 760.0
+offset_bottom = 900.0
+theme_override_colors/font_outline_color = Color(0.04, 0.16, 0.48, 1)
+theme_override_constants/outline_size = 8
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 22
+text = "Créditos"
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="Atras" type="Button" parent="."]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -96.0
+offset_right = 130.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "ATRÁS"
+
+[connection signal="pressed" from="Atras" to="." method="_on_atras_pressed"]

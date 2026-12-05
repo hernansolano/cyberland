@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/shadow.gd" id="1_sh"]
+
+[node name="Shadow" type="Node2D"]
+script = ExtResource("1_sh")
+
+[node name="Cuerpo" type="Node2D" parent="."]
+
+[node name="Sombra" type="Polygon2D" parent="Cuerpo"]
+position = Vector2(0, 38)
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(26, 0, 24.727, 2.41, 21.034, 4.585, 15.282, 6.31, 8.034, 7.418, 0, 7.8, -8.034, 7.418, -15.282, 6.31, -21.034, 4.585, -24.727, 2.41, -26, 0, -24.727, -2.41, -21.034, -4.585, -15.282, -6.31, -8.034, -7.418, 0, -7.8, 8.034, -7.418, 15.282, -6.31, 21.034, -4.585, 24.727, -2.41)
+
+[node name="Aura" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.45, 0.35, 0.75, 0.3)
+polygon = PackedVector2Array(42, 2, 40.569, 12.87, 36.373, 23, 29.698, 31.698, 21, 38.373, 10.87, 42.569, 0, 44, -10.87, 42.569, -21, 38.373, -29.698, 31.698, -36.373, 23, -40.569, 12.87, -42, 2, -40.569, -8.87, -36.373, -19, -29.698, -27.698, -21, -34.373, -10.87, -38.569, 0, -40, 10.87, -38.569, 21, -34.373, 29.698, -27.698, 36.373, -19, 40.569, -8.87)
+
+[node name="Manto" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.11, 0.12, 0.2, 1)
+polygon = PackedVector2Array(-30, -6, -29.128, -13.179, -26.564, -19.942, -22.455, -25.894, -17.042, -30.69, -10.638, -34.05, -3.616, -35.781, 3.616, -35.781, 10.638, -34.05, 17.042, -30.69, 22.455, -25.894, 26.564, -19.942, 29.128, -13.179, 30, -6, 30, 24, 20, 16, 10, 26, 0, 16, -10, 26, -20, 16, -30, 24)
+
+[node name="Capucha" type="Polygon2D" parent="Cuerpo"]
+color = Color(0.2, 0.21, 0.33, 1)
+polygon = PackedVector2Array(-24, -4, -23.028, -10.762, -20.19, -16.975, -15.717, -22.138, -9.97, -25.831, -3.416, -27.756, 3.416, -27.756, 9.97, -25.831, 15.717, -22.138, 20.19, -16.975, 23.028, -10.762, 24, -4, 24, -4, -24, -4)
+
+[node name="OjoIzq" type="Polygon2D" parent="Cuerpo"]
+color = Color(1, 0.3, 0.43, 1)
+polygon = PackedVector2Array(-16, -14, -5, -10, -6, -5, -16, -8)
+
+[node name="OjoDer" type="Polygon2D" parent="Cuerpo"]
+color = Color(1, 0.3, 0.43, 1)
+polygon = PackedVector2Array(16, -14, 5, -10, 6, -5, 16, -8)
+
+[node name="Burbuja" type="Node2D" parent="Cuerpo"]
+position = Vector2(50, -24)
+
+[node name="Globo" type="Polygon2D" parent="Cuerpo/Burbuja"]
+color = Color(1, 1, 1, 0.95)
+polygon = PackedVector2Array(-18, -12, 18, -12, 22, -8, 22, 8, 18, 12, -4, 12, -12, 20, -10, 12, -18, 12, -22, 8, -22, -8)
+
+[node name="Texto" type="Label" parent="Cuerpo/Burbuja"]
+offset_left = -22.0
+offset_top = -13.0
+offset_right = 22.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.85, 0.1, 0.25, 1)
+theme_override_font_sizes/font_size = 15
+text = "#@!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Nombre" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -62.0
+offset_right = 60.0
+offset_bottom = -39.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Shadow"
+horizontal_alignment = 1

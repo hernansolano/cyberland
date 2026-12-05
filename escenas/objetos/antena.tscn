@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/coleccionable.gd" id="1_col"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_antena"]
+radius = 26.0
+
+[sub_resource type="Animation" id="Animation_emitir"]
+resource_name = "emitir"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Onda1:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0.15), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Onda2:modulate")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0.15), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visual/Onda3:modulate")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 0.15), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visual:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -6), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_antena"]
+_data = {
+&"emitir": SubResource("Animation_emitir")
+}
+
+[node name="Antena" type="Area2D"]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_col")
+tipo = "antena"
+valor = 75
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_antena")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Brillo" type="Polygon2D" parent="Visual"]
+color = Color(0.83, 1, 0.36, 0.25)
+polygon = PackedVector2Array(30, -2, 28.978, 5.765, 25.981, 13, 21.213, 19.213, 15, 23.981, 7.765, 26.978, 0, 28, -7.765, 26.978, -15, 23.981, -21.213, 19.213, -25.981, 13, -28.978, 5.765, -30, -2, -28.978, -9.765, -25.981, -17, -21.213, -23.213, -15, -27.981, -7.765, -30.978, 0, -32, 7.765, -30.978, 15, -27.981, 21.213, -23.213, 25.981, -17, 28.978, -9.765)
+
+[node name="Mastil" type="Polygon2D" parent="Visual"]
+color = Color(0.79, 0.83, 0.88, 1)
+polygon = PackedVector2Array(-3, -18, 3, -18, 14, 22, 8, 22, 0, -6, -8, 22, -14, 22)
+
+[node name="Travesano" type="Polygon2D" parent="Visual"]
+color = Color(0.79, 0.83, 0.88, 1)
+polygon = PackedVector2Array(-9, 6, 9, 6, 9, 10, -9, 10)
+
+[node name="Punta" type="Polygon2D" parent="Visual"]
+position = Vector2(0, -18)
+color = Color(0.83, 1, 0.36, 1)
+polygon = PackedVector2Array(5, 0, 4.505, 2.169, 3.117, 3.909, 1.113, 4.875, -1.113, 4.875, -3.117, 3.909, -4.505, 2.169, -5, 0, -4.505, -2.169, -3.117, -3.909, -1.113, -4.875, 1.113, -4.875, 3.117, -3.909, 4.505, -2.169)
+
+[node name="Onda1" type="Line2D" parent="Visual"]
+points = PackedVector2Array(-8.899, -24.466, -7.666, -25.888, -6.209, -27.08, -4.57, -28.006, -2.796, -28.639, -0.941, -28.96, 0.941, -28.96, 2.796, -28.639, 4.57, -28.006, 6.209, -27.08, 7.666, -25.888, 8.899, -24.466)
+width = 3.5
+default_color = Color(0.83, 1, 0.36, 1)
+
+[node name="Onda2" type="Line2D" parent="Visual"]
+points = PackedVector2Array(-14.562, -28.58, -12.545, -30.908, -10.16, -32.858, -7.477, -34.373, -4.576, -35.409, -1.54, -35.934, 1.54, -35.934, 4.576, -35.409, 7.477, -34.373, 10.16, -32.858, 12.545, -30.908, 14.562, -28.58)
+width = 3.5
+default_color = Color(0.83, 1, 0.36, 1)
+
+[node name="Onda3" type="Line2D" parent="Visual"]
+points = PackedVector2Array(-20.225, -32.695, -17.423, -35.928, -14.111, -38.637, -10.385, -40.741, -6.355, -42.179, -2.139, -42.908, 2.139, -42.908, 6.355, -42.179, 10.385, -40.741, 14.111, -38.637, 17.423, -35.928, 20.225, -32.695)
+width = 3.5
+default_color = Color(0.83, 1, 0.36, 1)
+
+[node name="Animacion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_antena")
+}
+autoplay = &"emitir"
