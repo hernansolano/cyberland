@@ -1,6 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/objetos/shadow.gd" id="1_sh"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/globo.tscn" id="2_globo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_zona"]
+radius = 45.0
 
 [node name="Shadow" type="Node2D"]
 script = ExtResource("1_sh")
@@ -59,3 +63,13 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "Shadow"
 horizontal_alignment = 1
+
+[node name="Zona" type="Area2D" parent="."]
+collision_mask = 0
+monitoring = false
+
+[node name="Forma" type="CollisionShape2D" parent="Zona"]
+shape = SubResource("CircleShape2D_zona")
+
+[node name="Globo" parent="." instance=ExtResource("2_globo")]
+position = Vector2(0, 52)

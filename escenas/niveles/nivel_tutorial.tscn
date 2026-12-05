@@ -7,7 +7,8 @@
 [ext_resource type="PackedScene" path="res://escenas/objetos/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/arco_salida.tscn" id="6_arco"]
 [ext_resource type="PackedScene" path="res://escenas/menus/pausa.tscn" id="7_pausa"]
-[ext_resource type="Script" path="res://scripts/niveles/escenario_practica.gd" id="8_esc"]
+[ext_resource type="Texture2D" path="res://assets/fondos/practica.svg" id="8_fondo"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/cartel.tscn" id="9_cartel"]
 
 [node name="Nivel" type="Node2D"]
 script = ExtResource("1_nivel")
@@ -16,9 +17,12 @@ objeto_premio = "ninguno"
 nombre_objeto = "Datos"
 mundo = "practica"
 
-[node name="Mundo" type="Node2D" parent="."]
-script = ExtResource("8_esc")
-alto = 930.0
+[node name="Mundo" type="Sprite2D" parent="."]
+position = Vector2(-300, -1430)
+texture = ExtResource("8_fondo")
+centered = false
+
+[node name="Cartel" parent="." instance=ExtResource("9_cartel")]
 
 [node name="ArcoSalida" parent="." instance=ExtResource("6_arco")]
 position = Vector2(640, -840)

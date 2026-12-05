@@ -58,6 +58,19 @@ foreach ($e in $Escenas) {
     Start-Sleep -Seconds 1
     [System.Windows.Forms.SendKeys]::SendWait("^{F1}")   # pantalla principal 2D
     Start-Sleep -Seconds 1
+    # en los niveles se encuadra el nodo Mundo (la imagen de fondo); en lo demás, el nodo raíz y se acerca la vista
+    $esNivel = $e -like "escenas/niveles/*"
+    [Ventana]::SetCursorPos(117, $(if ($esNivel) { 224 } else { 200 })) | Out-Null
+    [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)
+    Start-Sleep -Milliseconds 500
+    [Ventana]::SetCursorPos(1300, 700) | Out-Null          # clic central en la vista 2D (no cambia la selección)
+    [Ventana]::mouse_event(0x20, 0, 0, 0, 0); [Ventana]::mouse_event(0x40, 0, 0, 0, 0)
+    Start-Sleep -Milliseconds 500
+    [System.Windows.Forms.SendKeys]::SendWait("+f")      # Shift+F: encuadrar lo seleccionado
+    Start-Sleep -Milliseconds 800
+    if (-not $esNivel) {
+        foreach ($i in 1..9) { [Ventana]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep -Milliseconds 150 }  # acercar
+    }
     [Ventana]::SetCursorPos(117, 200) | Out-Null         # seleccionar el nodo raíz para llenar el Inspector
     [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)
     [Ventana]::SetCursorPos(1300, 1300) | Out-Null

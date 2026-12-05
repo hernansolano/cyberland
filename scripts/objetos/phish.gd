@@ -1,7 +1,7 @@
 extends Amenaza
 
 # phish: el pez de los niveles de phishing (tutorial y nivel 1).
-# atacar() y huir() vienen de amenaza.gd
+# hablar, parpadear, atacar() y huir() vienen de amenaza.gd
 
 # --- Variables ---
 @export var nombre := "Phish"
@@ -14,9 +14,12 @@ extends Amenaza
 # --- Inicio ---
 # el nombre y los colores se cambian desde el inspector (en el tutorial es Phishito, naranja)
 func _ready() -> void:
+	tipo = "phish"
+	ojos = [$Pez/Forma/Ojo, $Pez/Forma/Pupila]
 	$Pez/Nombre.text = nombre
 	$Pez/Forma/Cuerpo.color = color_cuerpo
 	$Pez/Forma/Cola.color = color_cola
+	super()  # ejecuta también el _ready de amenaza.gd
 
 
 # --- Movimiento ---

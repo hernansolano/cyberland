@@ -1,7 +1,7 @@
 extends Amenaza
 
 # glitch: la amenaza del castillo (nivel 2).
-# atacar() y huir() vienen de amenaza.gd
+# hablar, parpadear, atacar() y huir() vienen de amenaza.gd
 
 # --- Variables ---
 @onready var cuerpo: Node2D = $Cuerpo
@@ -9,7 +9,10 @@ extends Amenaza
 
 # --- Inicio ---
 func _ready() -> void:
+	tipo = "glitch"
+	ojos = [$Cuerpo/OjoIzq, $Cuerpo/OjoDer]
 	color_ataque = Color(1.6, 0.6, 0.6)  # se pone rojizo al embestir
+	super()  # ejecuta también el _ready de amenaza.gd
 
 
 # --- Movimiento ---

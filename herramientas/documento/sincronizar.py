@@ -170,7 +170,8 @@ def refrescar_capturas(doc):
         if os.path.exists(ruta):
             inline = dp.getparent()
             antes = inline.find(".//" + qn("a:blip")).get(qn("r:embed"))
-            U.poner_imagen(doc, inline, ruta)
+            ancho = int(inline.find(qn("wp:extent")).get("cx"))  # se respeta el ancho que ya tiene en el documento
+            U.poner_imagen(doc, inline, ruta, ancho)
             n += inline.find(".//" + qn("a:blip")).get(qn("r:embed")) != antes
     usados = {b.get(qn("r:embed")) for b in doc.element.body.iter(qn("a:blip"))}
     for rid, rel in list(doc.part.rels.items()):

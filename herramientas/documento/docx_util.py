@@ -235,6 +235,8 @@ class Plantillas:
         runs = p.findall(W_R)
         _poner_t(runs[0], clave)
         _poner_t(runs[1], "\t" + s)
+        for r in runs[2:]:  # el resto del texto de la referencia copiada
+            p.remove(r)
         return p
 
     def pie_figura(self, clave, s, codigo=False):

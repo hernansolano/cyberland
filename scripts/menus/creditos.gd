@@ -21,6 +21,9 @@ Ing. Samuel Jiménez
 HERRAMIENTAS
 Godot Engine 4.7.2
 
+GRÁFICOS DE LOS NIVELES
+Sprites de Kenney (kenney.nl) · licencia CC0
+
 MÚSICA
 "Smooth Jazz Lounge" · Alex Morgan
 

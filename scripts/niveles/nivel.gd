@@ -9,6 +9,7 @@ extends Node2D
 @export_enum("ninguno", "dato", "llave", "senal", "antena", "cerradura") var objeto_premio := "ninguno"
 @export var nombre_objeto := "Datos"
 @export_enum("practica", "rio", "castillo", "ciudad", "bosque", "nucleo") var mundo := "practica"
+@export var jefe := ""  # nombre del jefe final (la última amenaza); si está vacío no hay barra de vida
 
 const PUNTOS_RETO := 100
 const LETRAS := ["A", "B", "C"]
@@ -149,6 +150,7 @@ var paleta: Dictionary
 @onready var lbl_final: Label = $HUD/PanelFinal/VBox/Resumen
 @onready var btn_continuar: Button = $HUD/PanelFinal/VBox/BotonContinuar
 @onready var panel_sin_vidas: PanelContainer = $HUD/PanelSinVidas
+@onready var vida_jefe: ProgressBar = $HUD/Jefe/Vida
 
 
 # --- Inicio ---
@@ -172,13 +174,12 @@ func _ready() -> void:
 		if i < amenazas.size():
 			amenazas[i].modulate.a = 0.0
 
-	# la salida y el alto del escenario se acomodan según dónde quedó la última fila
+	# la salida se acomoda según dónde quedó la última fila
 	y_salida = filas[filas.size() - 1].position.y - 310.0
 	arco.position.y = y_salida - 30.0
-	$Mundo.alto = -y_salida - 80.0
-	$Mundo.queue_redraw()
 
 	_aplicar_paleta_hud()
+	_preparar_jefe()
 	panel_final.visible = false
 	btn_continuar.pressed.connect(_on_continuar)
 	panel_sin_vidas.visible = false
@@ -226,6 +227,7 @@ func _aplicar_paleta_hud() -> void:
 	_estilo(panel_feedback, paleta["hud_fondo"], paleta["hud_borde"])
 	_estilo(panel_final, paleta["hud_fondo"], paleta["hud_borde"])
 	_estilo(panel_sin_vidas, Color(paleta["hud_fondo"], 1.0), paleta["hud_borde"])
+	_estilo($Cartel, paleta["opcion"]["fondo"], paleta["acento"])  # el cartel de INICIO también
 	$HUD/PanelSinVidas/VBox/Titulo.add_theme_color_override("font_color", paleta["acento"])
 	lbl_mision.add_theme_color_override("font_color", paleta["acento"])
 	lbl_titulo.add_theme_color_override("font_color", paleta["subtitulo"])
@@ -241,6 +243,14 @@ func _aplicar_paleta_hud() -> void:
 	if not hay_objeto:
 		for n in ["IconoPregunta", "PreguntasLabel", "IconoPuntos", "PuntosLabel", "IconoTotal", "TotalLabel"]:
 			hud.get_node(n).position.y -= 34
+
+
+# la barra del jefe se ve desde el inicio y tiene una "vida" por cada reto
+func _preparar_jefe() -> void:
+	$HUD/Jefe.visible = jefe != ""
+	$HUD/Jefe/Nombre.text = jefe.to_upper()
+	vida_jefe.max_value = desafios.size()
+	vida_jefe.value = desafios.size()
 
 
 func _actualizar_hud() -> void:
@@ -259,6 +269,9 @@ func _cargar_desafio() -> void:
 	for j in ops.size():
 		ops[j].activar(d["opciones"][j], LETRAS[j], j == d["correcta"])
 	_mostrar_fila(actual)
+	# la amenaza de esta fila intenta engañarte con su frase
+	if actual < amenazas.size():
+		amenazas[actual].decir(d["trampa"], 4.0)
 	lbl_titulo.text = d["titulo"]
 	lbl_pregunta.text = d["pregunta"]
 	_actualizar_hud()
@@ -308,8 +321,15 @@ func _acierto(o) -> void:
 			x.marcar_inactiva()
 	o.marcar_correcta()
 	puntos += PUNTOS_RETO
+	var ultimo := actual == desafios.size() - 1
 	if actual < amenazas.size():
-		amenazas[actual].huir()
+		if jefe != "" and ultimo:
+			amenazas[actual].caer()  # al jefe se le vence en el último reto
+		else:
+			amenazas[actual].huir()
+	if jefe != "":
+		# cada acierto le quita una vida al jefe
+		create_tween().tween_property(vida_jefe, "value", desafios.size() - actual - 1, 0.4)
 	_mostrar_feedback(Color("#1b7f5a"), "¡Correcto! +%d" % PUNTOS_RETO, d["bien"])
 
 	if objeto_premio in PREMIOS:

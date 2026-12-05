@@ -73,7 +73,7 @@ Se trabajó de forma iterativa en las siete fases de la {tab:fases}, planificada
 
 == Herramientas e Instrumentos {#herramientas}
 
-El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL Compatibility para que funcione en computadoras escolares sin tarjeta gráfica dedicada. La portada, el logotipo, los fondos y el mapa se diseñaron como gráficos vectoriales (SVG) y se exportaron a PNG; los personajes, amenazas y escenarios se dibujaron dentro de Godot con nodos Polygon2D y Line2D y con la función _draw(). El código se gestionó con Git y GitHub. Para distribuir el juego se eligió itch.io, donde se publica la versión para Windows: publicar es gratuito, acepta directamente las exportaciones de Godot, permite descargar el juego sin crear una cuenta y la página puede mantenerse privada mientras se prueba. Como instrumentos se usaron una lista de 20 casos de prueba con resultado esperado y una encuesta de cinco afirmaciones en escala de 1 a 5 y dos preguntas abiertas, preparada para la evaluación con jugadores.
+El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL Compatibility para que funcione en computadoras escolares sin tarjeta gráfica dedicada. La portada, el logotipo, los fondos del menú y el mapa se diseñaron como gráficos vectoriales (SVG) y se exportaron a PNG; los fondos de los seis niveles también son SVG, que Godot importa directamente, y sus árboles, barcos, casas, carros y robots son sprites de Kenney con licencia CC0 [@kenney]; los personajes, amenazas y objetos se dibujaron dentro de Godot con nodos Polygon2D y Line2D. El código se gestionó con Git y GitHub. Para distribuir el juego se eligió itch.io, donde se publica la versión para Windows: publicar es gratuito, acepta directamente las exportaciones de Godot, permite descargar el juego sin crear una cuenta y la página puede mantenerse privada mientras se prueba. Como instrumentos se usaron una lista de 20 casos de prueba con resultado esperado y una encuesta de cinco afirmaciones en escala de 1 a 5 y dos preguntas abiertas, preparada para la evaluación con jugadores.
 
 = Desarrollo de la Propuesta {#desarrollo}
 
@@ -114,17 +114,17 @@ El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL
 | 5 | Núcleo de CyberLand | Respuesta a incidentes | Cerraduras (+100)
 !fin
 
-=== Objetos y mecánicas | Los objetos cumplen funciones distintas: los cuadros de respuesta son interactivos; los datos, llaves, señales, antenas y cerraduras son coleccionables de valor creciente; las amenazas son obstáculos que embisten al fallar y huyen al acertar; los corazones representan las vidas; y el arco de salida es la meta, que se abre al resolver todos los retos. Las mecánicas son lectura, selección con clic, vidas, puntuación (100 puntos por acierto más el valor del objeto), recolección por colisión, caída con gravedad, desbloqueo de niveles, puntaje total acumulado y pausa. Si se pierden las tres vidas, el nivel se reinicia.
+=== Objetos y mecánicas | Los objetos cumplen funciones distintas: los cuadros de respuesta son interactivos; los datos, llaves, señales, antenas y cerraduras son coleccionables de valor creciente; las amenazas son obstáculos que intentan engañar con una frase en cada reto, se burlan y embisten al fallar, huyen al acertar y, al darles clic, explican su truco (en el Nivel 5, el Error Central es un jefe final con barra de vida); los corazones representan las vidas; y el arco de salida es la meta, que se abre al resolver todos los retos. Las mecánicas son lectura, selección con clic, vidas, puntuación (100 puntos por acierto más el valor del objeto), recolección por colisión, caída con gravedad, desbloqueo de niveles, puntaje total acumulado y pausa. Si se pierden las tres vidas, el nivel se reinicia.
 
 == Desarrollo Técnico en Godot {#tecnico}
 
-=== Escenas y nodos | El proyecto separa escenas, scripts y recursos en carpetas. Hay nueve escenas de menú (inicio, opciones, volumen, pantalla, selección de niveles, carga, transición, créditos y pausa), seis escenas de nivel y dieciséis escenas de objetos que se instancian dentro de los niveles. Todos los niveles comparten la misma estructura de nodos: Mundo, ArcoSalida, Filas con tres cuadros por reto, Amenazas, Objetos, Byte, Camara, HUD y Pausa ({fig:editor}).
+=== Escenas y nodos | El proyecto separa escenas, scripts y recursos en carpetas. Hay nueve escenas de menú (inicio, opciones, volumen, pantalla, selección de niveles, carga, transición, créditos y pausa), seis escenas de nivel y dieciséis escenas de objetos que se instancian dentro de los niveles. Todos los niveles comparten la misma estructura de nodos: Mundo, Cartel, ArcoSalida, Filas con tres cuadros por reto, Amenazas, Objetos, Byte, Camara, HUD y Pausa ({fig:editor}).
 
 !fig editor | herramientas/capturas/salida/editor_nivel_3.png | 3.4 | Escena del Nivel 3 en el editor de Godot: estructura de nodos común a todos los niveles y propiedades del nivel en el Inspector.
 
 === Scripts y datos | Los seis niveles usan un solo script, nivel.gd; desde el Inspector solo cambian el índice del nivel, el objeto premio y el mundo. Las preguntas, respuestas, explicaciones y pistas están separadas en datos_niveles.gd, de modo que el contenido educativo se edita sin tocar la lógica. Un nodo global (autoload), juego.gd, guarda los niveles, los puntajes y el desbloqueo en el archivo user://progreso.cfg, y otro mantiene la música sin cortes entre escenas. La escena de carga usa ResourceLoader.load_threaded_request para cargar el nivel en segundo plano mientras muestra un consejo de seguridad.
 
-=== Señales e interacción | Cada cuadro de respuesta es un Area2D que detecta el clic con physics_object_picking y emite la señal elegida. El nivel la escucha y decide si hubo acierto o error ({fig:codigo}). La variable bloqueado impide registrar otra respuesta mientras Byte se mueve.
+=== Señales e interacción | Cada cuadro de respuesta es un Area2D que detecta el clic con physics_object_picking y emite la señal elegida. El nivel la escucha y decide si hubo acierto o error ({fig:codigo}). La variable bloqueado impide registrar otra respuesta mientras Byte se mueve. Las amenazas también tienen un Area2D: se sacuden al pasar el ratón y, con un clic, muestran en su globo de diálogo el truco que usan.
 
 !codigo codigo | scripts/niveles/nivel.gd | _on_elegida, _error | Fragmento de nivel.gd: la señal del cuadro elegido se resuelve como acierto o error; el error activa el embiste de la amenaza, descuenta una vida y muestra la pista.
 
@@ -132,7 +132,7 @@ El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL
 
 == Modelado, Animación y Recursos 2D {#recursos}
 
-Los recursos combinan dos técnicas. Las ilustraciones de presentación (portada, logotipo, fondos de menú, mapa y conceptos de los primeros mundos) se diseñaron en SVG y se integraron al juego como PNG ({fig:conceptos}). Byte, las cinco amenazas, los coleccionables y los seis escenarios se modelaron directamente en Godot con Polygon2D, Line2D, Panel y dibujo por código con _draw(), lo que permitió animarlos por partes y asignar a cada mundo su propia paleta de colores. La tipografía DejaVu Sans, de licencia libre, garantiza las tildes y la letra ñ.
+Los recursos combinan dos técnicas. Las ilustraciones de presentación (portada, logotipo, fondos de menú, mapa y conceptos de los primeros mundos) se diseñaron en SVG y se integraron al juego como PNG ({fig:conceptos}). Los fondos de los seis niveles son imágenes SVG generadas con un script de Python y colocadas en cada escena, por lo que se ven igual en el editor y en el juego; el script dibuja el cielo, el agua y las luces, y acomoda los sprites de Kenney en las orillas y entre las filas de cuadros, donde no tapan las preguntas. Byte, las cinco amenazas y los coleccionables se modelaron directamente en Godot con Polygon2D, Line2D y Panel, lo que permitió animarlos por partes; cada mundo tiene su propia paleta de colores. La tipografía DejaVu Sans, de licencia libre, garantiza las tildes y la letra ñ.
 
 !fig conceptos | articulo/figuras/diseno_byte.png + articulo/figuras/concepto_practica.png + articulo/figuras/concepto_rio.png + articulo/figuras/concepto_castillo.png | 3.4 | Recursos 2D: (a) diseño de Byte; (b) concepto del nivel tutorial; (c) concepto del Río de los Engaños; (d) concepto del Castillo de los Secretos.
 
@@ -167,7 +167,7 @@ La puntuación máxima crece con la dificultad: 200 puntos en el nivel tutorial 
 
 !fig selector | herramientas/capturas/salida/selector_final.png | 3.3 | Selector de niveles con todos los niveles completados y el total acumulado de 4250 puntos.
 
-Estos resultados provienen de pruebas internas y confirman la viabilidad técnica de la propuesta. Una observación relevante es que la arquitectura con un script común y datos separados permitió agregar los niveles 3, 4 y 5 sin cambiar la mecánica: solo se añadieron sus datos, sus escenarios y tres objetos nuevos.
+Estos resultados provienen de pruebas internas y confirman la viabilidad técnica de la propuesta. Una observación relevante es que la arquitectura con un script común y datos separados permitió agregar los niveles 3, 4 y 5 sin cambiar la mecánica: solo se añadieron sus datos, sus imágenes de fondo y tres objetos nuevos.
 
 = Conclusiones {#conclusiones}
 
@@ -205,4 +205,5 @@ Los autores agradecen al Ing. Samuel Jiménez, docente de Animación y Producci�
 [@proyecto2] T. Díaz, M. Ferrer, E. Pinto, and H. Solano, “Proyecto 2: CyberLand,” Animación y Producción Digital, Universidad Tecnológica de Panamá, Panamá, 2026.
 [@ftc] Federal Trade Commission. (2023, Feb.). *Are Public Wi-Fi Networks Safe? What You Need To Know*. [Online]. Available: https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
 [@nist61] A. Nelson, S. Rekhi, M. Souppaya, and K. Scarfone, “Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile,” National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-61r3, 2025.
+[@kenney] Kenney. *Kenney Game Assets: Foliage Pack, Medieval RTS, Pirate Pack, Racing Pack, Sci-Fi RTS y Tower Defense*. [Online]. Available: https://kenney.nl/assets
 [@trabajo] T. Díaz, M. Ferrer, E. Pinto, and H. Solano, “CyberLand: Aventura en la Red. Trabajo semestral de videojuego,” Universidad Tecnológica de Panamá, Panamá, 2026.

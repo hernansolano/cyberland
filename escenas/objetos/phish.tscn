@@ -1,6 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/objetos/phish.gd" id="1_bepf3"]
+[ext_resource type="PackedScene" path="res://escenas/objetos/globo.tscn" id="2_globo"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_zona"]
+radius = 45.0
 
 [node name="Phish" type="Node2D" unique_id=320534749]
 script = ExtResource("1_bepf3")
@@ -36,3 +40,13 @@ theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Phish"
 horizontal_alignment = 1
+
+[node name="Zona" type="Area2D" parent="."]
+collision_mask = 0
+monitoring = false
+
+[node name="Forma" type="CollisionShape2D" parent="Zona"]
+shape = SubResource("CircleShape2D_zona")
+
+[node name="Globo" parent="." instance=ExtResource("2_globo")]
+position = Vector2(0, 52)

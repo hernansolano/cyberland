@@ -1,7 +1,7 @@
 extends Amenaza
 
 # clon: la amenaza del bosque (nivel 4), imita una red wifi.
-# atacar() y huir() vienen de amenaza.gd
+# hablar, parpadear, atacar() y huir() vienen de amenaza.gd
 
 # --- Variables ---
 @export var nombre := "Clon"
@@ -12,8 +12,11 @@ extends Amenaza
 
 # --- Inicio ---
 func _ready() -> void:
+	tipo = "clon"
+	ojos = [$Cuerpo/OjoIzq, $Cuerpo/OjoDer, $Cuerpo/PupilaIzq, $Cuerpo/PupilaDer]
 	$Nombre.text = nombre
 	color_ataque = Color(1.6, 0.6, 1.2)  # se pone rosado al embestir
+	super()  # ejecuta también el _ready de amenaza.gd
 
 
 # --- Movimiento ---

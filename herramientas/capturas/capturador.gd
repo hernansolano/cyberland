@@ -89,8 +89,8 @@ func _ejecutar() -> void:
 	await _esperar(1.4)
 	await _foto("t_transicion")
 
-	# Niveles 3, 4 y 5 jugados de principio a fin.
-	for i in [3, 4, 5]:
+	# Niveles 1 a 5 jugados de principio a fin.
+	for i in [1, 2, 3, 4, 5]:
 		Juego.desbloqueado = max(Juego.desbloqueado, i)
 		Juego.jugar_nivel(i)
 		await _esperar(0.9)
@@ -117,6 +117,9 @@ func _ejecutar() -> void:
 			await _esperar_hasta(func() -> bool: return not nivel.bloqueado or nivel.actual >= nivel.desafios.size())
 			if nivel.actual >= nivel.desafios.size():
 				break
+			if nivel.actual == 1 and i == 2:
+				await _esperar(0.5)
+				await _foto("n2_reto2")  # HUD del Nivel 2 con la primera llave
 			if nivel.actual == 3:
 				await _esperar(0.5)
 				await _foto("n%d_reto4" % i)
@@ -129,23 +132,24 @@ func _ejecutar() -> void:
 		await _esperar(1.4)
 		await _foto("n%d_transicion" % i)
 
-	# Sin vidas en el Nivel 3 (evidencia del reinicio).
-	Juego.nivel_actual = 3
-	await _ir(Juego.niveles[3]["escena"], 1.0)
-	var n3 := _nivel()
-	while n3.vidas > 0:
-		var mala := _opcion(n3, false)
-		if mala == null:
-			var previo: int = n3.actual
-			n3._on_elegida(_opcion(n3, true))
-			await _esperar_hasta(func() -> bool: return n3.actual > previo and not n3.bloqueado)
-			continue
-		n3._on_elegida(mala)
-		await _esperar(0.6)
-	await _esperar(0.4)
-	await _foto("n3_sin_vidas")
-	await _esperar(3.5)
-	get_tree().paused = false
+	# Sin vidas en los niveles 1 y 3 (evidencia del reinicio).
+	for i in [1, 3]:
+		Juego.nivel_actual = i
+		await _ir(Juego.niveles[i]["escena"], 1.0)
+		var nv := _nivel()
+		while nv.vidas > 0:
+			var mala := _opcion(nv, false)
+			if mala == null:
+				var previo: int = nv.actual
+				nv._on_elegida(_opcion(nv, true))
+				await _esperar_hasta(func() -> bool: return nv.actual > previo and not nv.bloqueado)
+				continue
+			nv._on_elegida(mala)
+			await _esperar(0.6)
+		await _esperar(0.4)
+		await _foto("n%d_sin_vidas" % i)
+		await _esperar(3.5)
+		get_tree().paused = false
 
 	# Transición después del Nivel 2 con los puntajes máximos de los niveles previos.
 	Juego.puntos_nivel = {0: 200, 1: 625, 2: 750}
@@ -163,3 +167,12 @@ func _ejecutar() -> void:
 	await _ir("res://escenas/menus/creditos.tscn", 2.5)
 	await _foto("creditos")
 	Juego.reiniciar_progreso()
+
+	# Fondos de los niveles (las imágenes SVG de assets/fondos), a un cuarto de su tamaño.
+	for f in ["practica", "rio", "castillo", "ciudad", "bosque", "nucleo"]:
+		var img: Image = load("res://assets/fondos/%s.svg" % f).get_image()
+		if img.is_compressed():
+			img.decompress()
+		img.resize(img.get_width() / 4, img.get_height() / 4, Image.INTERPOLATE_LANCZOS)
+		img.save_png(salida.path_join("fondo_" + f + ".png"))
+		print("captura: fondo_", f, " ", img.get_size())

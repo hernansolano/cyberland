@@ -2,7 +2,8 @@ class_name DatosNiveles
 
 # aquí están todas las preguntas del juego, separadas de la lógica.
 # cada reto tiene: titulo, pregunta, las 3 opciones, cuál es la correcta (0 = A, 1 = B, 2 = C),
-# el texto si aciertas ("bien") y la pista si fallas ("mal").
+# el texto si aciertas ("bien"), la pista si fallas ("mal") y la frase con la que
+# la amenaza intenta engañarte en ese reto ("trampa").
 # para cambiar una pregunta basta con editar el texto aquí, sin tocar nivel.gd
 
 # --- Retos por nivel ---
@@ -11,6 +12,7 @@ const RETOS := {
 	0: [
 		{
 			"titulo": "Reto 1 · El mensaje del premio",
+			"trampa": "Te mandé algo bonito. ¿Ya lo encontraste?",
 			"pregunta": "Te llegaron tres mensajes. ¿Cuál puede ser una estafa?",
 			"opciones": [
 				"¡Felicidades, ganaste un celular nuevo! Entra a este link y pon tus datos y tu contraseña antes de mañana.",
@@ -23,6 +25,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 2 · La página sospechosa",
+			"trampa": "Entra y verifica... ¡no te vas a dar cuenta!",
 			"pregunta": "Entraste a una página que dice que verifiques tu cuenta. ¿Qué es lo sospechoso?",
 			"opciones": [
 				"En la barra de arriba sale un candadito al lado de la dirección.",
@@ -38,6 +41,7 @@ const RETOS := {
 	1: [
 		{
 			"titulo": "Reto 1 · El premio sorpresa",
+			"trampa": "¡Felicidades! Eres el ganador número 1000.",
 			"pregunta": "Te llega: “¡Ganaste un celular! Entra al enlace y escribe tu contraseña.” ¿Qué haces?",
 			"opciones": [
 				"Entro rápido antes de que se acabe.",
@@ -50,6 +54,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 2 · El video de tu amigo",
+			"trampa": "Jaja, en ese video sales tú. ¡Míralo!",
 			"pregunta": "Un amigo te manda “mira este video jaja” con un enlace raro, algo que nunca hace. ¿Qué haces?",
 			"opciones": [
 				"Le pregunto por otro medio si lo envió él.",
@@ -62,6 +67,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 3 · El correo urgente",
+			"trampa": "Aviso de soporte: tu cuenta tiene un problema grave.",
 			"pregunta": "Correo de “soporte@gmai1-seguridad.com”: “Tu cuenta se cerrará en 24 horas, verifica aquí”. ¿Qué haces?",
 			"opciones": [
 				"Hago clic porque es urgente.",
@@ -74,6 +80,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 4 · El código por SMS",
+			"trampa": "Uy, te llegó un numerito... ¿qué harás con él?",
 			"pregunta": "Te piden por SMS el código que te llegó “por error”. ¿Qué haces?",
 			"opciones": [
 				"Lo envío, solo es un número.",
@@ -86,6 +93,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 5 · La página gemela",
+			"trampa": "Bienvenido a tu red social... o eso parece.",
 			"pregunta": "Ves una página igual a tu red social, pero la dirección es “faceb00k-login.net”. ¿Qué haces?",
 			"opciones": [
 				"Cierro y escribo yo la dirección oficial.",
@@ -101,6 +109,7 @@ const RETOS := {
 	2: [
 		{
 			"titulo": "Reto 1 · La contraseña robusta",
+			"trampa": "Adivinar claves es mi pasatiempo favorito.",
 			"pregunta": "¿Cuál de estas contraseñas es más segura?",
 			"opciones": [
 				"MiPerro2010",
@@ -113,6 +122,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 2 · La misma clave en todo",
+			"trampa": "Con una sola clave tengo la llave de todo.",
 			"pregunta": "Usas la misma contraseña en todo y hackearon una de esas páginas. ¿Qué haces?",
 			"opciones": [
 				"Solo la cambio en esa página.",
@@ -125,6 +135,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 3 · Los permisos del juego",
+			"trampa": "Este juego es inofensivo... palabra de Glitch.",
 			"pregunta": "Un juego pide acceso a tus contactos, tu ubicación y tu micrófono. ¿Qué haces?",
 			"opciones": [
 				"Solo doy los permisos que necesita para funcionar.",
@@ -137,6 +148,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 4 · La foto con datos",
+			"trampa": "Qué foto tan linda. Cuántos detalles tiene...",
 			"pregunta": "Quieres publicar una foto donde se ve tu uniforme y la dirección de tu casa. ¿Qué haces?",
 			"opciones": [
 				"La publico en público.",
@@ -149,6 +161,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 5 · La verificación en dos pasos",
+			"trampa": "¡Qué fácil es entrar a algunas cuentas!",
 			"pregunta": "Tu cuenta te ofrece activar la verificación en dos pasos. ¿Qué haces?",
 			"opciones": [
 				"La ignoro.",
@@ -164,6 +177,7 @@ const RETOS := {
 	3: [
 		{
 			"titulo": "Reto 1 · El grupo del salón",
+			"trampa": "Todos se ríen en el grupo. ¿Tú también?",
 			"pregunta": "En el grupo del salón empiezan a burlarse de una compañera con memes. ¿Qué es lo mejor que puedes hacer?",
 			"opciones": [
 				"Me salgo del grupo para no ser parte de eso.",
@@ -176,6 +190,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 2 · La cuenta anónima",
+			"trampa": "Nadie sabe quién soy. ¡Ja!",
 			"pregunta": "Una cuenta anónima te escribe mensajes ofensivos todos los días. ¿Cuál es la mejor respuesta?",
 			"opciones": [
 				"Guardo capturas, bloqueo y reporto la cuenta, y se lo cuento a un adulto.",
@@ -188,6 +203,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 3 · La foto que circula",
+			"trampa": "Esta foto va de celular en celular...",
 			"pregunta": "Te llega una foto vergonzosa de un compañero con el mensaje “pásala”. ¿Qué haces?",
 			"opciones": [
 				"Solo se la paso a mi mejor amiga, que sabe guardar secretos.",
@@ -200,6 +216,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 4 · El chat del juego",
+			"trampa": "Shh... esto queda entre nosotros.",
 			"pregunta": "En un juego en línea, un jugador insulta a tu equipo y amenaza con “encontrarte”. ¿Qué haces?",
 			"opciones": [
 				"Le explico con respeto que eso no está bien.",
@@ -212,6 +229,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 5 · Antes de publicar",
+			"trampa": "Con enojo se escribe más rápido, ¿no?",
 			"pregunta": "Tuviste una pelea con una amistad y, con mucho enojo, quieres contar en redes lo que pasó. ¿Qué es lo mejor?",
 			"opciones": [
 				"Lo publico, pero sin poner su nombre.",
@@ -227,6 +245,7 @@ const RETOS := {
 	4: [
 		{
 			"titulo": "Reto 1 · Las redes gemelas",
+			"trampa": "Dos redes gratis... ¿cuál será la de verdad?",
 			"pregunta": "En el centro comercial aparecen dos redes abiertas: “Mall_WiFi_Gratis” y “Mall WiFi Gratis”. Necesitas entrar a tu correo. ¿Qué haces?",
 			"opciones": [
 				"Me conecto a la que tenga más señal, que debe ser la oficial.",
@@ -239,6 +258,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 2 · La computadora prestada",
+			"trampa": "Qué cómoda es una sesión que nadie cierra.",
 			"pregunta": "Entraste a tu cuenta escolar en una computadora de la biblioteca. ¿Qué haces antes de irte?",
 			"opciones": [
 				"Cierro la pestaña; así la cuenta ya queda cerrada.",
@@ -251,6 +271,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 3 · La conexión no privada",
+			"trampa": "Los avisos del navegador nadie los lee...",
 			"pregunta": "Desde un wifi público abres tu red social y el navegador avisa: “La conexión no es privada”. ¿Qué haces?",
 			"opciones": [
 				"No continúo; me desconecto y entro luego desde una red de confianza.",
@@ -263,6 +284,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 4 · La red recordada",
+			"trampa": "Tu celular confía en mí. Ya nos conocemos.",
 			"pregunta": "Usaste una vez el wifi abierto de un café y tu celular quedó en “Conectar automáticamente”. ¿Qué es lo mejor?",
 			"opciones": [
 				"Lo dejo así; ya la usé antes y no pasó nada.",
@@ -275,6 +297,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 5 · La sesión desconocida",
+			"trampa": "Saludos desde otra ciudad. ¿Me reconoces?",
 			"pregunta": "Tu red social muestra una sesión abierta en un dispositivo que no reconoces, en otra ciudad. ¿Qué haces?",
 			"opciones": [
 				"Cierro esa sesión, cambio la contraseña y activo la verificación en dos pasos.",
@@ -290,6 +313,7 @@ const RETOS := {
 	5: [
 		{
 			"titulo": "Reto 1 · La cuenta secuestrada",
+			"trampa": "Tus contactos ya recibieron mi mensajito.",
 			"pregunta": "Alguien cambió tu contraseña y desde tu cuenta está pidiendo dinero a tus contactos. ¿Qué haces primero?",
 			"opciones": [
 				"Creo una cuenta nueva y aviso que la vieja ya no es mía.",
@@ -302,6 +326,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 2 · El archivo extraño",
+			"trampa": "Esa computadora ahora trabaja para mí.",
 			"pregunta": "Abriste “tarea_final.exe”, que te mandaron, y la computadora se puso lenta y abre ventanas sola. ¿Cuál es el mejor primer paso?",
 			"opciones": [
 				"Desconecto el equipo de internet y aviso a un adulto o al encargado de informática.",
@@ -314,6 +339,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 3 · El orden de las claves",
+			"trampa": "Correo, juego y red social... ¡todo con una llave!",
 			"pregunta": "Te robaron la contraseña del correo, y era la misma de tu juego y de tu red social. ¿Cuál es el mejor orden?",
 			"opciones": [
 				"Primero el correo, porque con él se recuperan las demás; luego las otras, cada una con clave distinta.",
@@ -326,6 +352,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 4 · El chantaje",
+			"trampa": "Tengo algo tuyo... y lo sabes.",
 			"pregunta": "Alguien te escribe: “Tengo tus fotos y chats privados. Mándame dinero o los publico”. ¿Qué haces?",
 			"opciones": [
 				"No respondo y borro todo para que nadie lo vea.",
@@ -338,6 +365,7 @@ const RETOS := {
 		},
 		{
 			"titulo": "Reto 5 · El Error Central",
+			"trampa": "Volveré a entrar por la misma puerta.",
 			"pregunta": "Ya recuperaste tu cuenta después de un hackeo. ¿Qué evita mejor que vuelva a pasar?",
 			"opciones": [
 				"Pongo una contraseña nueva, parecida a la anterior para no olvidarla.",
@@ -350,6 +378,39 @@ const RETOS := {
 		},
 	],
 }
+
+# --- Frases de las amenazas ---
+# lo que dice cada amenaza cuando fallas (burlas), cuando la descubres (derrotas)
+# y cuando le das clic (truco, explica cómo engaña)
+const AMENAZAS := {
+	"phish": {
+		"burlas": ["¡Picaste el anzuelo!", "¡Ja! Caíste en mi trampa.", "¡Otro clic para mi colección!"],
+		"derrotas": ["¡Me descubriste!", "¡Glub! Se me cayó el disfraz.", "¡Revisaste quién escribía!"],
+		"truco": "Soy Phish: me disfrazo de premios, bancos o amigos y te apuro para que des tus datos sin pensar.",
+	},
+	"glitch": {
+		"burlas": ["¡Clave adivinada!", "¡Gracias por tus datos!", "¡Puerta abierta para mí!"],
+		"derrotas": ["¡Bzzt! Me bloqueaste.", "¡Esa clave no la puedo romper!", "¡Error: acceso denegado!"],
+		"truco": "Soy Glitch: me cuelo por claves débiles o repetidas y por los datos que publicas sin pensar.",
+	},
+	"shadow": {
+		"burlas": ["¡Más gente se está riendo!", "¡El chisme sigue creciendo!", "¡Así me hago más grande!"],
+		"derrotas": ["¡No, guardaste pruebas!", "¡Le contaste a un adulto!", "¡Sin público no soy nada!"],
+		"truco": "Soy Shadow: crezco cuando la gente reenvía burlas y cuando quien sufre el acoso se queda callado.",
+	},
+	"clon": {
+		"burlas": ["¡Te conectaste a la red falsa!", "¡Ahora veo lo que haces!", "¡Sesión atrapada!"],
+		"derrotas": ["¡Detectaste la copia!", "¡Cerraste la puerta a tiempo!", "¡No caíste en mi red!"],
+		"truco": "Soy Clon: copio el nombre de redes reales y me aprovecho de las sesiones que quedan abiertas.",
+	},
+	"error": {
+		"burlas": ["¡El sistema sigue infectado!", "¡Más errores para el núcleo!", "¡Así no me vas a detener!"],
+		"derrotas": ["¡Incidente resuelto!", "¡Sistema restaurado!", "¡Mi código se borra!"],
+		"final": "¡Imposible! ¡El núcleo está a salvo!",
+		"truco": "Soy Error: aparezco cuando algo ya salió mal. Me vences actuando con calma y en el orden correcto.",
+	},
+}
+
 
 
 # --- Consulta ---

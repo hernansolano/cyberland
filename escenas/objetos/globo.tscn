@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/globo.gd" id="1_globo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_globo"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1, 0.1, 0.18, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[node name="Globo" type="Node2D"]
+z_index = 5
+script = ExtResource("1_globo")
+
+[node name="Punta" type="Polygon2D" parent="."]
+color = Color(1, 1, 1, 0.96)
+polygon = PackedVector2Array(-11, 5, 0, -9, 11, 5)
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = -105.0
+offset_top = 2.0
+offset_right = 105.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_globo")
+
+[node name="Texto" type="Label" parent="Panel"]
+custom_minimum_size = Vector2(186, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 15
+text = "¡Hola!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tiempo" type="Timer" parent="."]
+one_shot = true
