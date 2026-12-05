@@ -12,6 +12,8 @@ extends Node2D
 @export var jefe := ""  # nombre del jefe final (la última amenaza); si está vacío no hay barra de vida
 
 const PUNTOS_RETO := 100
+const PUNTOS_COMODIN := 50  # un reto resuelto con comodín vale la mitad
+const COLOR_COMODIN := Color("#1d4e89")  # azul de los mensajes de los comodines
 const LETRAS := ["A", "B", "C"]
 
 # objetos premio: su escena, lo que vale, desde qué altura aparece sobre el cuadro
@@ -119,6 +121,9 @@ var actual := 0  # número del reto en el que vamos (empieza en 0)
 var objetos := 0
 var bloqueado := false  # evita que se responda mientras Byte salta
 var reiniciando := false
+var comodin_usado := false  # solo se puede usar un comodín por reto
+var respaldo_activo := false  # si está activo, el próximo error no quita corazón
+var ganados: Array = []  # comodines que da el nivel al terminarlo
 var y_salida := -1080.0
 var paleta: Dictionary
 
@@ -151,6 +156,7 @@ var paleta: Dictionary
 @onready var btn_continuar: Button = $HUD/PanelFinal/VBox/BotonContinuar
 @onready var panel_sin_vidas: PanelContainer = $HUD/PanelSinVidas
 @onready var vida_jefe: ProgressBar = $HUD/Jefe/Vida
+@onready var caja_comodines: VBoxContainer = $HUD/Comodines
 
 
 # --- Inicio ---
@@ -185,13 +191,19 @@ func _ready() -> void:
 	panel_sin_vidas.visible = false
 	$HUD/PanelSinVidas/VBox/BotonReintentar.pressed.connect(_reintentar)
 	$HUD/Volver.pressed.connect(pausa.alternar)
+	# los botones se llaman Lupa, Ayuda y Respaldo; bind le pasa a cada uno su tipo
+	for tipo in Juego.comodines:
+		caja_comodines.get_node(tipo.capitalize()).pressed.connect(_usar_comodin.bind(tipo))
+	caja_comodines.visible = Juego.comodines.values().max() > 0  # si aún no tienes ninguno no se muestran
 
 	camara.position = _cam_objetivo()
 	camara.reset_smoothing()
 
 	_cargar_desafio()
-	_mostrar_feedback(paleta["hud_fondo"], "¡Hola!",
-		"Lee las tres opciones de los cuadros y haz clic en la que creas correcta.")
+	var hola := "Lee las tres opciones de los cuadros y haz clic en la que creas correcta."
+	if caja_comodines.visible:
+		hola += " Si te trabas, usa un comodín."
+	_mostrar_feedback(paleta["hud_fondo"], "¡Hola!", hola)
 
 
 # la cámara sigue a Byte cuando sube
@@ -232,7 +244,7 @@ func _aplicar_paleta_hud() -> void:
 	lbl_mision.add_theme_color_override("font_color", paleta["acento"])
 	lbl_titulo.add_theme_color_override("font_color", paleta["subtitulo"])
 	lbl_final_sub.add_theme_color_override("font_color", paleta["acento"])
-	for l in [lbl_titulo_nivel, lbl_puntos, lbl_total, lbl_objetos, lbl_preguntas]:
+	for l in [lbl_titulo_nivel, lbl_puntos, lbl_total, lbl_objetos, lbl_preguntas, $HUD/Comodines/Titulo]:
 		l.add_theme_color_override("font_outline_color", paleta["contorno"])
 	# solo se ve el icono del objeto de este nivel (IconoDato, IconoLlave, IconoSenal...)
 	for tipo in PREMIOS:
@@ -274,7 +286,10 @@ func _cargar_desafio() -> void:
 		amenazas[actual].decir(d["trampa"], 4.0)
 	lbl_titulo.text = d["titulo"]
 	lbl_pregunta.text = d["pregunta"]
+	comodin_usado = false
+	respaldo_activo = false
 	_actualizar_hud()
+	_actualizar_comodines()
 
 
 # hace aparecer poco a poco la fila y su amenaza
@@ -304,6 +319,11 @@ func _error(o) -> void:
 		amenazas[actual].atacar(o.global_position)
 	o.descartar()
 	byte.sacudir()
+	if respaldo_activo:
+		# el respaldo se gasta y esta vez no se pierde el corazón
+		respaldo_activo = false
+		_mostrar_feedback(COLOR_COMODIN, "¡Tu respaldo te protegió!", desafios[actual]["mal"])
+		return
 	vidas -= 1
 	_actualizar_hud()
 	if vidas <= 0:
@@ -320,7 +340,9 @@ func _acierto(o) -> void:
 		if x != o and x.estado == "activa":
 			x.marcar_inactiva()
 	o.marcar_correcta()
-	puntos += PUNTOS_RETO
+	_actualizar_comodines()  # se apagan mientras Byte salta
+	var ganancia := PUNTOS_COMODIN if comodin_usado else PUNTOS_RETO
+	puntos += ganancia
 	var ultimo := actual == desafios.size() - 1
 	if actual < amenazas.size():
 		if jefe != "" and ultimo:
@@ -330,7 +352,7 @@ func _acierto(o) -> void:
 	if jefe != "":
 		# cada acierto le quita una vida al jefe
 		create_tween().tween_property(vida_jefe, "value", desafios.size() - actual - 1, 0.4)
-	_mostrar_feedback(Color("#1b7f5a"), "¡Correcto! +%d" % PUNTOS_RETO, d["bien"])
+	_mostrar_feedback(Color("#1b7f5a"), "¡Correcto! +%d" % ganancia, d["bien"])
 
 	if objeto_premio in PREMIOS:
 		var premio: Dictionary = PREMIOS[objeto_premio]
@@ -341,10 +363,44 @@ func _acierto(o) -> void:
 	actual += 1
 	_actualizar_hud()
 	if actual < desafios.size():
-		_cargar_desafio()
 		bloqueado = false
+		_cargar_desafio()
 	else:
 		_ir_a_salida()
+
+
+# --- Comodines ---
+# pone la cantidad en cada botón y los apaga si no quedan, si ya se usó uno en este reto o si Byte está saltando
+func _actualizar_comodines() -> void:
+	for tipo in Juego.comodines:
+		var b: Button = caja_comodines.get_node(tipo.capitalize())
+		var cantidad: int = Juego.comodines[tipo]
+		b.text = "%s (%d)" % [Juego.NOMBRES_COMODIN[tipo], cantidad]
+		b.disabled = cantidad <= 0 or comodin_usado or bloqueado
+
+
+# cada comodín representa algo que también enseña el juego:
+# lupa = revisar con calma, pedir ayuda = contarle a un adulto, respaldo = tener copias de seguridad
+func _usar_comodin(tipo: String) -> void:
+	if bloqueado or comodin_usado or Juego.comodines[tipo] <= 0:
+		return
+	match tipo:
+		"lupa":
+			# quita al azar una de las opciones malas que siguen en pie
+			var malas: Array = filas[actual].get_children().filter(func(o): return o.estado == "activa" and not o.es_correcta)
+			if malas.is_empty():
+				return
+			malas.pick_random().descartar()
+			_mostrar_feedback(COLOR_COMODIN, "Usaste la lupa", "Revisaste con calma y descartaste una opción falsa.")
+		"ayuda":
+			_mostrar_feedback(COLOR_COMODIN, "Un adulto de confianza te dice:", desafios[actual]["ayuda"])
+		"respaldo":
+			respaldo_activo = true
+			_mostrar_feedback(COLOR_COMODIN, "Respaldo listo",
+				"Si te equivocas en este reto, tu respaldo te protege y no pierdes un corazón.")
+	comodin_usado = true
+	Juego.usar_comodin(tipo)
+	_actualizar_comodines()
 
 
 # --- Objetos ---
@@ -387,14 +443,20 @@ func _ir_a_salida() -> void:
 	if objeto_premio != "ninguno":
 		var recogidos := "recogidos" if objeto_premio == "dato" else "recogidas"
 		extra = "\n%s %s: %d / %d" % [nombre_objeto, recogidos, objetos, desafios.size()]
-	lbl_final.text = "Retos completados: %d / %d\nCorazones: %d%s\nPuntos: %d / %d\nTotal acumulado: %d\n\n%s" % [
+	# comodines de premio (solo la primera vez que se pasa el nivel)
+	ganados = Juego.comodines_del_nivel(indice_nivel, vidas == 3)
+	var premio := ""
+	if not ganados.is_empty():
+		var nombres := PackedStringArray(ganados.map(func(c): return Juego.NOMBRES_COMODIN[c]))
+		premio = "\nComodines ganados: %s" % ", ".join(nombres)
+	lbl_final.text = "Retos completados: %d / %d\nCorazones: %d%s\nPuntos: %d / %d\nTotal acumulado: %d%s\n\n%s" % [
 		desafios.size(), desafios.size(), vidas, extra, puntos, puntos_maximos(),
-		Juego.total_con(indice_nivel, puntos), Juego.niveles[indice_nivel]["mensaje"]]
+		Juego.total_con(indice_nivel, puntos), premio, Juego.niveles[indice_nivel]["mensaje"]]
 	panel_final.visible = true
 
 
 func _on_continuar() -> void:
-	Juego.completar_nivel(indice_nivel, puntos)
+	Juego.completar_nivel(indice_nivel, puntos, ganados)
 
 
 # --- Sin vidas ---

@@ -20,4 +20,4 @@ $cfg = $cfg -replace '\[autoload\]\r?\n', "[autoload]`n`nCapturador=`"*res://cap
 New-Item -ItemType Directory -Force $Salida | Out-Null
 $ErrorActionPreference = "Continue"   # Godot escribe avisos en stderr durante la importación
 & $Godot --headless --path $copia --import 2>&1 | Out-Null
-& $Godot --path $copia --resolution 1280x720 --position 40,40 -- $Salida 2>&1 | Select-String "captura|ERROR|SCRIPT"
+& $Godot --path $copia --resolution 1280x720 --position 40,40 -- $Salida 2>&1 | Select-String "captura|prueba|ERROR|SCRIPT"

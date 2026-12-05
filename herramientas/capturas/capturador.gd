@@ -120,6 +120,23 @@ func _ejecutar() -> void:
 			if nivel.actual == 1 and i == 2:
 				await _esperar(0.5)
 				await _foto("n2_reto2")  # HUD del Nivel 2 con la primera llave
+			# comodines (el tutorial regaló uno de cada uno)
+			if i == 1 and nivel.actual == 1:
+				nivel._usar_comodin("lupa")
+				await _esperar(0.7)
+				await _foto("n1_lupa")
+			if i == 1 and nivel.actual == 2:
+				nivel._usar_comodin("ayuda")
+				await _esperar(0.3)
+				await _foto("n1_ayuda")
+			if i == 2 and nivel.actual == 2:
+				nivel._usar_comodin("respaldo")
+				await _esperar(0.3)
+				nivel._on_elegida(_opcion(nivel, false))
+				await _esperar(0.3)
+				await _foto("n2_respaldo")
+				await _esperar(1.0)
+			print("prueba: nivel %d reto %d vidas %d puntos %d comodines %s" % [i, nivel.actual + 1, nivel.vidas, nivel.puntos, Juego.comodines])
 			if nivel.actual == 3:
 				await _esperar(0.5)
 				await _foto("n%d_reto4" % i)
@@ -128,6 +145,7 @@ func _ejecutar() -> void:
 		await _esperar_hasta(func() -> bool: return nivel.panel_final.visible)
 		await _esperar(0.8)
 		await _foto("n%d_resumen" % i)
+		print("prueba: fin nivel %d vidas %d puntos %d/%d ganados %s" % [i, nivel.vidas, nivel.puntos, nivel.puntos_maximos(), nivel.ganados])
 		nivel._on_continuar()
 		await _esperar(1.4)
 		await _foto("n%d_transicion" % i)

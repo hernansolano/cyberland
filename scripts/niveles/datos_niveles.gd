@@ -2,8 +2,8 @@ class_name DatosNiveles
 
 # aquí están todas las preguntas del juego, separadas de la lógica.
 # cada reto tiene: titulo, pregunta, las 3 opciones, cuál es la correcta (0 = A, 1 = B, 2 = C),
-# el texto si aciertas ("bien"), la pista si fallas ("mal") y la frase con la que
-# la amenaza intenta engañarte en ese reto ("trampa").
+# el texto si aciertas ("bien"), la pista si fallas ("mal"), la pista del comodín
+# "Pedir ayuda" ("ayuda") y la frase con la que la amenaza intenta engañarte en ese reto ("trampa").
 # para cambiar una pregunta basta con editar el texto aquí, sin tocar nivel.gd
 
 # --- Retos por nivel ---
@@ -22,6 +22,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "Nadie regala un celular así porque sí. Si te apuran y te piden la contraseña, es trampa.",
 			"mal": "Ese mensaje es normal, no te pide nada raro. Busca el que te promete algo y te pide tus datos.",
+			"ayuda": "Fíjate en cuál mensaje te promete algo muy bueno y, además, te pide tus datos.",
 		},
 		{
 			"titulo": "Reto 2 · La página sospechosa",
@@ -35,6 +36,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "Esa dirección no es la de siempre y encima te pide la clave. Ahí no se pone nada.",
 			"mal": "Eso solo no la hace peligrosa, y el candado tampoco quiere decir que sea segura. Fíjate en la dirección.",
+			"ayuda": "Mira bien la dirección de la página y lo que te pide escribir.",
 		},
 	],
 	# --- Nivel 1: Río de los Engaños ---
@@ -51,6 +53,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "Bien hecho. Un premio que no pediste y que te pide la contraseña es una trampa clásica.",
 			"mal": "Pista: nadie regala premios a cambio de tu contraseña. ¿Qué harías para no caer ni hacer caer a otros?",
+			"ayuda": "Un premio que no pediste y que te pide la contraseña casi nunca es real. ¿Qué es lo más seguro hacer con él?",
 		},
 		{
 			"titulo": "Reto 2 · El video de tu amigo",
@@ -64,6 +67,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "Exacto. Las cuentas de los amigos también pueden ser robadas; confirmar por otro medio es lo más seguro.",
 			"mal": "Pista: si tu amigo nunca escribe así, su cuenta pudo ser robada. ¿Cómo podrías confirmarlo sin abrir el enlace?",
+			"ayuda": "Si el mensaje no suena a tu amigo, confirma con él antes de abrir nada.",
 		},
 		{
 			"titulo": "Reto 3 · El correo urgente",
@@ -77,6 +81,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "Muy bien. “gmai1” no es “gmail”: la urgencia y un remitente falso son señales de phishing.",
 			"mal": "Pista: mira con calma la dirección del remitente. ¿Se escribe igual que la oficial?",
+			"ayuda": "Lee letra por letra quién envía el correo. Que te apuren es una señal de alerta.",
 		},
 		{
 			"titulo": "Reto 4 · El código por SMS",
@@ -90,6 +95,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "Correcto. Ese código es la llave de tu cuenta: quien lo tenga puede entrar en tu lugar.",
 			"mal": "Pista: ese “número” sirve para entrar a tu cuenta. ¿Debería tenerlo alguien más?",
+			"ayuda": "Ese código es como la llave de tu cuenta: es solo para ti.",
 		},
 		{
 			"titulo": "Reto 5 · La página gemela",
@@ -103,6 +109,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Excelente! Una copia puede verse idéntica; lo que la delata es la dirección con ceros en vez de “o”.",
 			"mal": "Pista: que se vea igual no la hace real. Revisa letra por letra la dirección de arriba.",
+			"ayuda": "Compara la dirección con la de verdad: los ceros en lugar de letras son una trampa.",
 		},
 	],
 	# --- Nivel 2: Castillo de los Secretos ---
@@ -119,6 +126,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Primera llave! Una frase larga con símbolos y números es fuerte y fácil de recordar para ti.",
 			"mal": "Pista: el nombre de tu mascota, un año o números seguidos se adivinan rápido. Busca la más larga y rara.",
+			"ayuda": "Las claves más fuertes son largas y mezclan palabras, mayúsculas, números y símbolos.",
 		},
 		{
 			"titulo": "Reto 2 · La misma clave en todo",
@@ -132,6 +140,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "¡Segunda llave! Si una clave se filtra, abre todas las cuentas donde la repetiste.",
 			"mal": "Pista: el atacante probará esa misma clave en tus otras cuentas. ¿Dónde más deberías cambiarla?",
+			"ayuda": "Si una clave se filtró, todas las cuentas que la usan quedan en peligro.",
 		},
 		{
 			"titulo": "Reto 3 · Los permisos del juego",
@@ -145,6 +154,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Tercera llave! Cada permiso es una puerta a tus datos: abre solo las que hacen falta.",
 			"mal": "Pista: ¿un juego necesita de verdad tus contactos y tu micrófono para funcionar?",
+			"ayuda": "Pregúntate: ¿de verdad un juego necesita todo eso para funcionar?",
 		},
 		{
 			"titulo": "Reto 4 · La foto con datos",
@@ -158,6 +168,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "¡Cuarta llave! El uniforme y la dirección dicen dónde estudias y vives; mejor protegerlos.",
 			"mal": "Pista: un desconocido podría saber dónde estudias y dónde vives con esa foto. ¿Cómo la cuidarías?",
+			"ayuda": "Antes de publicar, revisa si la foto dice dónde vives o dónde estudias.",
 		},
 		{
 			"titulo": "Reto 5 · La verificación en dos pasos",
@@ -171,6 +182,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Quinta llave! Con dos pasos, una contraseña robada ya no basta para entrar a tu cuenta.",
 			"mal": "Pista: el segundo paso solo protege si el código es únicamente tuyo.",
+			"ayuda": "Una segunda protección hace que tu contraseña sola no alcance para entrar.",
 		},
 	],
 	# --- Nivel 3: Ciudad Conectada ---
@@ -187,6 +199,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Primera señal! Sin compartir y con pruebas, un adulto puede ayudar a frenar el acoso.",
 			"mal": "Pista: alejarte o quedarte callado no ayuda a tu compañera. ¿Qué haría que alguien pueda detenerlo?",
+			"ayuda": "Reenviar o reírse hace crecer la burla. Piensa en cómo ayudar a tu compañera.",
 		},
 		{
 			"titulo": "Reto 2 · La cuenta anónima",
@@ -200,6 +213,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Segunda señal! Responder alimenta al acosador; las capturas sirven de prueba al reportar.",
 			"mal": "Pista: contestar le da lo que busca y borrar elimina las pruebas. ¿Qué lo frena de verdad?",
+			"ayuda": "Responder con insultos no lo detiene. Guardar pruebas y contarlo, sí.",
 		},
 		{
 			"titulo": "Reto 3 · La foto que circula",
@@ -213,6 +227,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "¡Tercera señal! Cada reenvío multiplica el daño; cortar la cadena protege a tu compañero.",
 			"mal": "Pista: aunque sea a una sola persona o con un emoji, sigues siendo parte de la burla. ¿Cómo cortas la cadena?",
+			"ayuda": "Si la pasas, tú también haces daño. ¿Quién te puede ayudar a detenerla?",
 		},
 		{
 			"titulo": "Reto 4 · El chat del juego",
@@ -226,6 +241,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Cuarta señal! Una amenaza no es un juego: reportar y avisar a un adulto te protege.",
 			"mal": "Pista: ante una amenaza, dialogar o ignorarla no basta. ¿Quién más debería enterarse?",
+			"ayuda": "Una amenaza siempre se le cuenta a un adulto, aunque pase en un juego.",
 		},
 		{
 			"titulo": "Reto 5 · Antes de publicar",
@@ -239,6 +255,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "¡Quinta señal! Lo que se publica con enojo puede quedar para siempre; hablar en privado repara mejor.",
 			"mal": "Pista: todos sabrán de quién hablas y una historia se puede capturar. ¿Qué evita herir a alguien en público?",
+			"ayuda": "Lo que publicas con enojo se queda en internet. Mejor date un tiempo.",
 		},
 	],
 	# --- Nivel 4: Bosque de las Conexiones ---
@@ -255,6 +272,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "¡Primera antena! Una red gemela imita el nombre de la real para espiar lo que escribes.",
 			"mal": "Pista: cualquiera puede crear una red con un nombre parecido, y más señal no la hace real. ¿Hay otra forma de conectarte?",
+			"ayuda": "Dos redes con casi el mismo nombre pueden ser una trampa. ¿Hay otra forma de conectarte?",
 		},
 		{
 			"titulo": "Reto 2 · La computadora prestada",
@@ -268,6 +286,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Segunda antena! Cerrar la pestaña no cierra la sesión: la siguiente persona podría entrar a tu cuenta.",
 			"mal": "Pista: la sesión puede seguir abierta aunque ya no la veas. ¿Qué la termina de verdad?",
+			"ayuda": "La próxima persona que use esa computadora podría entrar a tu cuenta.",
 		},
 		{
 			"titulo": "Reto 3 · La conexión no privada",
@@ -281,6 +300,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Tercera antena! Ese aviso puede significar que alguien se metió en medio de tu conexión.",
 			"mal": "Pista: si alguien espía esa red, verá todo lo que escribas allí, incluso una contraseña nueva.",
+			"ayuda": "Ese aviso del navegador es una alarma. No la ignores.",
 		},
 		{
 			"titulo": "Reto 4 · La red recordada",
@@ -294,6 +314,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Cuarta antena! Un celular que se conecta solo puede caer en una red falsa con el mismo nombre.",
 			"mal": "Pista: tu celular reconoce la red por su nombre, y cualquiera puede ponerle ese nombre a otra red.",
+			"ayuda": "Si tu celular se conecta solo, podría conectarse a una red falsa con el mismo nombre.",
 		},
 		{
 			"titulo": "Reto 5 · La sesión desconocida",
@@ -307,6 +328,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Quinta antena! Cerrar la sesión saca al intruso y el segundo paso evita que vuelva a entrar.",
 			"mal": "Pista: cambiar la clave no siempre cierra las sesiones abiertas, y esperar le da tiempo al intruso.",
+			"ayuda": "Si no reconoces ese dispositivo, alguien más podría estar usando tu cuenta.",
 		},
 	],
 	# --- Nivel 5: Núcleo de CyberLand ---
@@ -323,6 +345,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Primera cerradura asegurada! Recuperar la cuenta por la vía oficial y alertar a tus contactos detiene el daño.",
 			"mal": "Pista: si abandonas la cuenta o esperas, el intruso sigue usando tu nombre. ¿Cómo recuperas el control?",
+			"ayuda": "Primero recupera el control de tu cuenta y avisa a los demás para que no caigan.",
 		},
 		{
 			"titulo": "Reto 2 · El archivo extraño",
@@ -336,6 +359,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Segunda cerradura asegurada! Desconectar evita que el programa dañino envíe datos o se propague.",
 			"mal": "Pista: borrar el archivo no quita lo que ya se instaló, y un limpiador desconocido puede ser otra trampa.",
+			"ayuda": "Cuando algo se infecta, lo primero es aislarlo y pedir ayuda.",
 		},
 		{
 			"titulo": "Reto 3 · El orden de las claves",
@@ -349,6 +373,7 @@ const RETOS := {
 			"correcta": 0,
 			"bien": "¡Tercera cerradura asegurada! Quien controla tu correo puede restablecer todas tus otras cuentas.",
 			"mal": "Pista: la misma clave abre tres puertas, y una de ellas sirve para recuperar las otras. ¿Cuál cierras primero?",
+			"ayuda": "Piensa: ¿con qué cuenta se recuperan todas las demás?",
 		},
 		{
 			"titulo": "Reto 4 · El chantaje",
@@ -362,6 +387,7 @@ const RETOS := {
 			"correcta": 2,
 			"bien": "¡Cuarta cerradura asegurada! Pagar no detiene el chantaje; las pruebas y un adulto sí ayudan a denunciarlo.",
 			"mal": "Pista: si pagas, pedirá más, y si borras, pierdes las pruebas. No tienes que enfrentarlo a solas.",
+			"ayuda": "Pagar no garantiza nada. Esto se le cuenta a un adulto de inmediato.",
 		},
 		{
 			"titulo": "Reto 5 · El Error Central",
@@ -375,6 +401,7 @@ const RETOS := {
 			"correcta": 1,
 			"bien": "¡Núcleo restaurado! Entender cómo pasó y cerrar cada puerta es lo que evita un nuevo incidente.",
 			"mal": "Pista: una clave parecida o repetida se adivina rápido. ¿Qué combinación de hábitos cierra todas las puertas?",
+			"ayuda": "Busca la opción que junta varias protecciones, no solo una.",
 		},
 	],
 }

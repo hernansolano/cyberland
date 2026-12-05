@@ -192,7 +192,7 @@ offset_top = -14.0
 offset_right = 12.0
 offset_bottom = 12.0
 theme_override_colors/font_color = Color(0.06, 0.12, 0.26, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 text = "?"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -239,6 +239,45 @@ theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 20
 text = "Total: 0"
+
+[node name="Comodines" type="VBoxContainer" parent="."]
+offset_left = 10.0
+offset_top = 550.0
+offset_right = 182.0
+offset_bottom = 706.0
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Comodines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.34, 0.19, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "COMODINES"
+
+[node name="Lupa" type="Button" parent="Comodines"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Lupa: quita una opción incorrecta de este reto."
+theme_override_font_sizes/font_size = 16
+text = "Lupa (0)"
+
+[node name="Ayuda" type="Button" parent="Comodines"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Pedir ayuda: muestra una pista. Preguntarle a un adulto de confianza siempre está bien."
+theme_override_font_sizes/font_size = 16
+text = "Pedir ayuda (0)"
+
+[node name="Respaldo" type="Button" parent="Comodines"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Respaldo: si te equivocas en este reto, no pierdes un corazón."
+theme_override_font_sizes/font_size = 16
+text = "Respaldo (0)"
 
 [node name="Jefe" type="VBoxContainer" parent="."]
 visible = false

@@ -9,24 +9,25 @@ const ESCENA_CARGA := "res://escenas/menus/carga.tscn"
 const ESCENA_TRANSICION := "res://escenas/menus/transicion.tscn"
 const ESCENA_SELECCION := "res://escenas/menus/seleccion_niveles.tscn"
 
-# datos de cada nivel: lo que sale en el selector, la carga, la misión y la transición
+# datos de cada nivel: lo que sale en el selector, la carga, la misión, la transición
+# y los comodines que regala al pasarlo por primera vez
 var niveles := [
-	{"nombre": "Nivel tutorial", "region": "Río de práctica", "escena": "res://escenas/niveles/nivel_tutorial.tscn",
+	{"nombre": "Nivel tutorial", "region": "Río de práctica", "escena": "res://escenas/niveles/nivel_tutorial.tscn", "comodines": ["lupa", "ayuda", "respaldo"],
 	 "mision": "RÍO DE PRÁCTICA: lee las tres opciones de cada cuadro y elige la segura. Son 2 retos para aprender a jugar.",
 	 "mensaje": "Ya sabes cómo se juega: lee, compara y elige la opción segura."},
-	{"nombre": "Nivel 1", "region": "Río de los Engaños", "escena": "res://escenas/niveles/nivel_1.tscn",
+	{"nombre": "Nivel 1", "region": "Río de los Engaños", "escena": "res://escenas/niveles/nivel_1.tscn", "comodines": ["lupa"],
 	 "mision": "RÍO DE LOS ENGAÑOS: descubre 5 trampas de phishing y recoge 5 datos sin perder tus 3 corazones.",
 	 "mensaje": "Antes de dar clic, fíjate quién te escribe y qué te está pidiendo."},
-	{"nombre": "Nivel 2", "region": "Castillo de los Secretos", "escena": "res://escenas/niveles/nivel_2.tscn",
+	{"nombre": "Nivel 2", "region": "Castillo de los Secretos", "escena": "res://escenas/niveles/nivel_2.tscn", "comodines": ["respaldo"],
 	 "mision": "CASTILLO DE LOS SECRETOS: protege tus claves y tu privacidad en 5 retos y gana 5 llaves.",
 	 "mensaje": "Tus datos y tus claves son llaves: no se las prestes a nadie."},
-	{"nombre": "Nivel 3", "region": "Ciudad Conectada", "escena": "res://escenas/niveles/nivel_3.tscn",
+	{"nombre": "Nivel 3", "region": "Ciudad Conectada", "escena": "res://escenas/niveles/nivel_3.tscn", "comodines": ["ayuda"],
 	 "mision": "CIUDAD CONECTADA: frena el ciberacoso en 5 retos y enciende 5 señales sin perder tus 3 corazones.",
 	 "mensaje": "Frena el acoso: no lo reenvíes, guarda pruebas y pide ayuda."},
-	{"nombre": "Nivel 4", "region": "Bosque de las Conexiones", "escena": "res://escenas/niveles/nivel_4.tscn",
+	{"nombre": "Nivel 4", "region": "Bosque de las Conexiones", "escena": "res://escenas/niveles/nivel_4.tscn", "comodines": ["lupa"],
 	 "mision": "BOSQUE DE LAS CONEXIONES: elige redes y sesiones seguras en 5 retos y recupera 5 antenas.",
 	 "mensaje": "Verifica a qué red te conectas y protege tu información."},
-	{"nombre": "Nivel 5", "region": "Núcleo de CyberLand", "escena": "res://escenas/niveles/nivel_5.tscn",
+	{"nombre": "Nivel 5", "region": "Núcleo de CyberLand", "escena": "res://escenas/niveles/nivel_5.tscn", "comodines": [],
 	 "mision": "NÚCLEO DE CYBERLAND: resuelve 5 incidentes, asegura 5 cerraduras y vence al Error Central.",
 	 "mensaje": "Observa, piensa antes de actuar y pide ayuda cuando la necesites."},
 ]
@@ -35,6 +36,11 @@ var desbloqueado := 1  # el nivel más alto que se puede jugar
 var puntos_nivel := {}  # mejor puntaje de cada nivel, por ejemplo {0: 400, 1: 625}
 var nivel_actual := 0
 var escena_destino := ""  # la escena que va a cargar la pantalla de carga
+
+# comodines: ayudas que se ganan al pasar niveles y se usan en cualquier reto
+const NOMBRES_COMODIN := {"lupa": "Lupa", "ayuda": "Pedir ayuda", "respaldo": "Respaldo"}
+const MAX_COMODIN := 3  # tope de cada tipo, para que no se acumulen de más
+var comodines := {"lupa": 0, "ayuda": 0, "respaldo": 0}
 
 
 # --- Inicio ---
@@ -69,13 +75,32 @@ func jugar_nivel(i: int) -> void:
 	get_tree().change_scene_to_file(ESCENA_CARGA)
 
 
-# guarda el récord, desbloquea el siguiente nivel y va a la transición
-func completar_nivel(i: int, puntos: int) -> void:
+# guarda el récord, suma los comodines ganados, desbloquea el siguiente nivel y va a la transición
+func completar_nivel(i: int, puntos: int, ganados: Array = []) -> void:
+	for c in ganados:
+		comodines[c] = min(comodines[c] + 1, MAX_COMODIN)
 	puntos_nivel[i] = max(puntos, puntos_nivel.get(i, 0))
 	desbloqueado = max(desbloqueado, i + 1)
 	guardar_progreso()
 	nivel_actual = i
 	get_tree().change_scene_to_file(ESCENA_TRANSICION)
+
+
+# --- Comodines ---
+# los que regala el nivel i. solo la primera vez que se pasa, así no se ganan repitiendo el mismo nivel.
+# si no perdiste corazones te llevas uno extra al azar (menos en el tutorial y el nivel 5)
+func comodines_del_nivel(i: int, sin_fallos: bool) -> Array:
+	if puntos_nivel.has(i):
+		return []
+	var lista: Array = niveles[i]["comodines"].duplicate()
+	if sin_fallos and i > 0 and not lista.is_empty():
+		lista.append(comodines.keys().pick_random())
+	return lista
+
+
+func usar_comodin(tipo: String) -> void:
+	comodines[tipo] -= 1
+	guardar_progreso()
 
 
 # --- Progreso ---
@@ -84,6 +109,7 @@ func guardar_progreso() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("progreso", "desbloqueado", desbloqueado)
 	cfg.set_value("progreso", "puntos", puntos_nivel)
+	cfg.set_value("progreso", "comodines", comodines)
 	cfg.save(ARCHIVO_PROGRESO)
 
 
@@ -92,11 +118,13 @@ func cargar_progreso() -> void:
 	if cfg.load(ARCHIVO_PROGRESO) == OK:
 		desbloqueado = cfg.get_value("progreso", "desbloqueado", 1)
 		puntos_nivel = cfg.get_value("progreso", "puntos", {})
+		comodines.merge(cfg.get_value("progreso", "comodines", {}), true)
 
 
 func reiniciar_progreso() -> void:
 	desbloqueado = 1
 	puntos_nivel = {}
+	comodines = {"lupa": 0, "ayuda": 0, "respaldo": 0}
 	guardar_progreso()
 
 
