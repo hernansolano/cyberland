@@ -74,11 +74,11 @@ theme_override_constants/h_separation = 24
 theme_override_constants/v_separation = 24
 columns = 3
 
-[node name="NivelEjemplo" type="Button" parent="Grid"]
+[node name="NivelTutorial" type="Button" parent="Grid"]
 custom_minimum_size = Vector2(304, 138)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "NivelEjemplo"
+text = "NivelTutorial"
 autowrap_mode = 3
 
 [node name="Nivel1" type="Button" parent="Grid"]

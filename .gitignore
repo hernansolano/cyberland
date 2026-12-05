@@ -29,3 +29,6 @@ __pycache__/
 # Salidas intermedias de sincronizar.py
 salida.docx
 salida.pdf
+
+# Figuras compuestas que genera el artículo (se rehacen al generar)
+articulo/_compuestas/

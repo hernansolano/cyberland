@@ -60,6 +60,35 @@ func _ejecutar() -> void:
 	await _ir(Juego.ESCENA_SELECCION)
 	await _foto("selector_inicio")
 
+	# Nivel tutorial: carga, inicio, error, acierto, resumen y transición.
+	Juego.jugar_nivel(0)
+	await _esperar(0.9)
+	await _foto("t_carga")
+	await _esperar_hasta(func() -> bool: return _nivel() != null)
+	await _esperar(1.0)
+	var tut := _nivel()
+	await _foto("t_inicio")
+	tut._on_elegida(_opcion(tut, false))
+	await _esperar(0.2)
+	await _foto("t_error")
+	await _esperar(1.0)
+	tut._on_elegida(_opcion(tut, true))
+	await _esperar(0.4)
+	await _foto("t_acierto")
+	while tut.actual < tut.desafios.size():
+		var previo_t: int = tut.actual
+		await _esperar_hasta(func() -> bool: return not tut.bloqueado or tut.actual >= tut.desafios.size())
+		if tut.actual >= tut.desafios.size():
+			break
+		tut._on_elegida(_opcion(tut, true))
+		await _esperar_hasta(func() -> bool: return tut.actual > previo_t or tut.panel_final.visible)
+	await _esperar_hasta(func() -> bool: return tut.panel_final.visible)
+	await _esperar(0.8)
+	await _foto("t_resumen")
+	tut._on_continuar()
+	await _esperar(1.4)
+	await _foto("t_transicion")
+
 	# Niveles 3, 4 y 5 jugados de principio a fin.
 	for i in [3, 4, 5]:
 		Juego.desbloqueado = max(Juego.desbloqueado, i)

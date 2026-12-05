@@ -7,7 +7,7 @@ const ESCENA_TRANSICION := "res://escenas/menus/transicion.tscn"
 const ESCENA_SELECCION := "res://escenas/menus/seleccion_niveles.tscn"
 
 var niveles := [
-	{"nombre": "Nivel de ejemplo", "region": "Río de práctica", "escena": "res://escenas/niveles/nivel_ejemplo.tscn",
+	{"nombre": "Nivel tutorial", "region": "Río de práctica", "escena": "res://escenas/niveles/nivel_tutorial.tscn",
 	 "mision": "RÍO DE PRÁCTICA: lee las tres opciones de cada cuadro y elige la segura. Son 2 retos para aprender a jugar.",
 	 "mensaje": "Ya sabes cómo se juega: lee, compara y elige la opción segura."},
 	{"nombre": "Nivel 1", "region": "Río de los Engaños", "escena": "res://escenas/niveles/nivel_1.tscn",

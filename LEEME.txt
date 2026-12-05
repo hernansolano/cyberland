@@ -4,14 +4,14 @@ Abrir: Godot 4.7 > Importar > seleccionar project.godot de esta carpeta.
 Escena principal: escenas/menus/menu_principal.tscn
 
 Flujo: Menú principal > Jugar > Selección de niveles > Carga > Nivel > Resumen > Transición > siguiente nivel.
-Niveles listos: Nivel de ejemplo (Río de práctica, 2 retos), Nivel 1 (Río de los Engaños, 5 retos), Nivel 2 (Castillo de los Secretos, 5 retos),
+Niveles listos: Nivel tutorial (Río de práctica, 2 retos), Nivel 1 (Río de los Engaños, 5 retos), Nivel 2 (Castillo de los Secretos, 5 retos),
 Nivel 3 (Ciudad Conectada, 5 retos), Nivel 4 (Bosque de las Conexiones, 5 retos) y Nivel 5 (Núcleo de CyberLand, 5 retos).
 Cada reto tiene 3 opciones (A, B, C) escritas completas dentro del cuadro.
 Al terminar el Nivel 5 la transición muestra "¡Completaste CyberLand!" y lleva a los créditos.
 
 Carpetas:
   escenas/menus     menú principal, opciones, volumen, pantalla, selección, carga, transición, créditos, pausa
-  escenas/niveles   nivel_ejemplo, nivel_1, nivel_2, nivel_3, nivel_4, nivel_5
+  escenas/niveles   nivel_tutorial, nivel_1, nivel_2, nivel_3, nivel_4, nivel_5
   escenas/objetos   byte, opcion (cuadro de respuesta), hud, corazones, phish, glitch, shadow, clon, error,
                     dato, llave, senal, antena, cerradura, arco_salida
   scripts/          un script por escena; juego.gd es el autoload con el progreso

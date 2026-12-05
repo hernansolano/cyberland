@@ -2,7 +2,7 @@ class_name DatosNiveles
 
 # --- Retos por nivel ---
 const RETOS := {
-	# --- Nivel de ejemplo ---
+	# --- Nivel tutorial ---
 	0: [
 		{
 			"titulo": "Reto 1 · El mensaje del premio",

@@ -1,0 +1,208 @@
+# ===================================================================
+# Artículo IEEE de CyberLand (fuente editable).
+# Generar:  py herramientas/articulo/generar_articulo.py
+# Formato del archivo: ver herramientas/articulo/LEEME.txt
+# ===================================================================
+
+@titulo: CyberLand: Aventura en la Red, un Videojuego Educativo 2D en Godot para Practicar Decisiones de Seguridad Digital
+@autores: Tiphany Díaz, María Ferrer, Esteban Pinto, Hernán Solano
+@afiliacion: Licenciatura en Ingeniería de Software, Facultad de Ingeniería de Sistemas Computacionales
+@afiliacion: Universidad Tecnológica de Panamá
+@afiliacion: Ciudad de Panamá, Panamá
+@correo: tiphany.diaz@utp.ac.pa
+@correo: maria.ferrer@utp.ac.pa
+@correo: esteban.pinto@utp.ac.pa
+@correo: hernan.solano@utp.ac.pa
+
+@resumen: Los estudiantes de 10 a 17 años usan internet a diario, pero pocas veces practican cómo reconocer un mensaje fraudulento, proteger sus cuentas o actuar ante el acoso. Este artículo presenta CyberLand: Aventura en la Red, un videojuego educativo bidimensional desarrollado en Godot Engine 4.7.2 en el que el jugador guía a Byte, un robot guardián, por seis niveles con 27 retos de tres opciones sobre phishing, contraseñas y privacidad, ciberacoso, redes inalámbricas y sesiones, y respuesta a incidentes. Cada decisión segura suma puntos, hace huir a la amenaza, libera un objeto coleccionable y hace avanzar al personaje; cada error cuesta una vida y muestra una pista. Se siguió un enfoque exploratorio e iterativo en siete fases, desde el concepto y un prototipo revisado por el docente hasta la versión final. El juego implementa las escenas de inicio, selección, carga, juego, transición, pausa y créditos, con animaciones mediante Tween y AnimationPlayer y física con Area2D, StaticBody2D y RigidBody2D. Los 20 casos de prueba internos se cumplieron. La evaluación del aprendizaje con estudiantes del público objetivo queda como trabajo futuro, con un instrumento ya diseñado.
+@abstract: Students aged 10 to 17 use the Internet every day, yet they rarely practice how to recognize a fraudulent message, protect their accounts or respond to harassment. This paper presents CyberLand: Aventura en la Red, a 2D educational video game built with Godot Engine 4.7.2 in which the player guides Byte, a guardian robot, through six levels with 27 three-option challenges on phishing, passwords and privacy, cyberbullying, wireless networks and sessions, and incident response. Each safe decision earns points, drives the threat away, releases a collectible item and moves the character forward; each mistake costs a life and shows a hint. An exploratory, iterative approach in seven phases was followed, from the concept and a prototype reviewed by the instructor to the final version. The game implements start, level selection, loading, gameplay, transition, pause and credits scenes, with animations based on Tween and AnimationPlayer and physics based on Area2D, StaticBody2D and RigidBody2D. All 20 internal test cases were met. Measuring learning with students from the target audience is left as future work, with an instrument already designed.
+@palabras: aprendizaje basado en juegos, ciberacoso, Godot Engine, phishing, seguridad digital, videojuego educativo
+@keywords: cyberbullying, digital safety, educational video game, game-based learning, Godot Engine, phishing
+
+= Introducción {#intro}
+
+El celular y la computadora forman parte de la vida escolar y social de niños y adolescentes: con ellos estudian, juegan, conversan y comparten fotografías. Esa presencia constante trae beneficios, pero también los expone a riesgos que muchas veces no saben reconocer, como mensajes que buscan robar contraseñas, páginas que imitan servicios conocidos, publicaciones que revelan datos personales y situaciones de acoso entre compañeros.
+
+Este artículo presenta *CyberLand: Aventura en la Red*, un videojuego educativo 2D desarrollado en Godot Engine 4.7.2 como proyecto semestral de la asignatura Animación y Producción Digital [@enunciado]. El jugador acompaña a Byte, un robot guardián, en un recorrido vertical por las regiones de un mundo digital bloqueadas por amenazas; para avanzar debe leer cada situación, comparar tres respuestas y elegir la opción segura.
+
+== Planteamiento de la Problemática {#problema}
+
+Los estudiantes de primaria y secundaria manejan internet con soltura técnica, pero con poca formación sobre cómo protegerse: crean cuentas y comparten contenido en segundos, aunque con frecuencia no distinguen un mensaje legítimo de un engaño, reutilizan la misma contraseña o publican datos que permiten ubicarlos. Los informes del Anti-Phishing Working Group muestran año tras año que el phishing sigue entre los ataques más frecuentes, precisamente porque explota las decisiones de las personas y no las fallas de las máquinas [@apwg].
+
+En la escuela estos temas suelen enseñarse con charlas y definiciones. La información expositiva se olvida con facilidad si el estudiante no practica la toma de decisiones en situaciones concretas. Esa brecha entre saber la definición y saber actuar es el problema que aborda CyberLand. Su importancia radica en que una mala decisión en línea puede causar la pérdida de cuentas, fraudes a familiares, la difusión de información privada o daño emocional, y en que muchos de estos incidentes se previenen con hábitos sencillos: verificar el origen de un mensaje, usar contraseñas largas y distintas, activar la verificación en dos pasos y pensar antes de publicar [@nist63b, @unicef].
+
+== Fundamentos y Antecedentes {#fundamentos}
+
+El diseño se apoya en cuatro ideas. El aprendizaje basado en juegos propone usar objetivos, reglas, desafíos progresivos y recompensas para lograr aprendizajes concretos [@prensky], y Gee destaca que en los buenos videojuegos se aprende haciendo, con problemas ordenados y con el error como parte natural del proceso [@gee]. El aprendizaje significativo sostiene que se aprende de forma duradera al relacionar lo nuevo con experiencias previas [@ausubel], por lo que cada reto parte de una situación reconocible para un estudiante. La teoría de la carga cognitiva recomienda no saturar la memoria de trabajo [@sweller], lo que justificó limitar la interacción a un clic y escribir cada opción completa dentro de su cuadro. Por último, la retroalimentación es más eficaz cuando es inmediata y específica [@hattie]: cada respuesta muestra de inmediato por qué fue segura o qué señal se pasó por alto.
+
+Como antecedente, Interland, del programa Be Internet Awesome de Google, organiza la seguridad digital en mundos temáticos con preguntas y obstáculos [@interland]. CyberLand toma la idea de mundos y decisiones, pero su personaje, escenarios, retos y mecánica de avance vertical son de creación propia. En términos de Kapp, CyberLand es un juego serio y no una simple gamificación, porque los puntos, las vidas y los objetos dependen directamente de la decisión educativa [@kapp].
+
+== Objetivos {#objetivos}
+
+El objetivo general es desarrollar en Godot Engine un videojuego educativo 2D que permita a estudiantes de 10 a 17 años practicar la identificación de riesgos en internet y la toma de decisiones seguras mediante retos interactivos de tres opciones. Los objetivos específicos, con su indicador de logro, son:
+
+- Identificar los riesgos digitales más frecuentes para estudiantes y convertirlos en al menos 25 retos de tres opciones distribuidos en un nivel de práctica y cinco niveles temáticos.
+- Diseñar la narrativa, los personajes y seis escenarios distintos, cada uno con su amenaza, su objeto coleccionable y una dificultad creciente.
+- Implementar las escenas mínimas del proyecto (inicio, juego, carga, transición y créditos), además de selección de niveles, configuración y pausa.
+- Programar un sistema de retos con tres vidas, puntuación, recolección de objetos y desbloqueo progresivo de niveles con progreso guardado.
+- Integrar animaciones (Tween y AnimationPlayer) y física 2D (Area2D, StaticBody2D y RigidBody2D) ligadas al acierto del jugador.
+- Verificar el funcionamiento con casos de prueba internos, con la meta de cumplir el 100 %, y diseñar un instrumento para evaluar la experiencia de los jugadores.
+
+= Metodología (Enfoque Exploratorio) {#metodologia}
+
+El proyecto siguió un enfoque exploratorio, propio de un primer desarrollo en el que interesa comprobar si una propuesta es viable antes de medir su efecto. No se plantearon hipótesis estadísticas: se buscó construir un producto funcional, observar su comportamiento y recoger evidencias que orienten las siguientes versiones.
+
+== Población y Muestra {#muestra}
+
+La población objetivo son estudiantes panameños de educación básica y media, de 10 a 17 años, con manejo básico de computadora y ratón. Durante el desarrollo, las pruebas las realizaron los cuatro integrantes del grupo, que recorrieron todos los niveles y registraron los casos de prueba. Por tratarse de pruebas internas, sus resultados validan el funcionamiento y la claridad de los textos, pero no el aprendizaje de los escolares.
+
+== Procedimiento {#procedimiento}
+
+Se trabajó de forma iterativa en las siete fases de la {tab:fases}, planificadas en el Proyecto 2 [@proyecto2]. Cada fase produjo un resultado verificable antes de pasar a la siguiente. La fase de revisión fue decisiva: el docente evaluó el prototipo y sus recomendaciones cambiaron el formato de los retos y la interfaz ({sec:evidencias}).
+
+!tabla fases | Fases del Desarrollo de CyberLand | 0.75, 1.45, 1.28
+| Fase | Actividades | Resultado
+| 1. Concepto | Problema, público, género, historia y alcance | Documento del Proyecto 2
+| 2. Diseño | Niveles, retos, personajes, interfaz y reglas | Diseño de los mundos y retos
+| 3. Prototipo | Nivel 1 con figuras geométricas | Prototipo jugable
+| 4. Revisión | Aplicar las recomendaciones del docente | Tres opciones y nivel tutorial
+| 5. Desarrollo | Menús, carga, transición, créditos y seis niveles | Proyecto completo en Godot
+| 6. Pruebas | Recorrido completo y casos de prueba | Registro de 20 casos
+| 7. Difusión | Identidad visual y video promocional | Material de marketing
+!fin
+
+== Herramientas e Instrumentos {#herramientas}
+
+El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL Compatibility para que funcione en computadoras escolares sin tarjeta gráfica dedicada. La portada, el logotipo, los fondos y el mapa se diseñaron como gráficos vectoriales (SVG) y se exportaron a PNG; los personajes, amenazas y escenarios se dibujaron dentro de Godot con nodos Polygon2D y Line2D y con la función _draw(). El código se gestionó con Git y GitHub. Como instrumentos se usaron una lista de 20 casos de prueba con resultado esperado y una encuesta de cinco afirmaciones en escala de 1 a 5 y dos preguntas abiertas, preparada para la evaluación con jugadores.
+
+= Desarrollo de la Propuesta {#desarrollo}
+
+== Propuesta Educativa {#propuesta}
+
+*Qué aprende el jugador.* A reconocer señales de engaño en mensajes y páginas, crear contraseñas largas y distintas, cuidar los datos que lo ubican, valorar la verificación en dos pasos, actuar ante el ciberacoso sin reenviar ni responder, reconocer redes inalámbricas falsas y sesiones abiertas, y seguir los pasos de respuesta ante un incidente: contener, avisar, recuperar y prevenir [@nist63b, @unicef, @ftc, @nist61].
+
+*Cómo aprende.* Practicando decisiones en situaciones cotidianas, como un amigo que envía un enlace extraño o una red con un nombre casi idéntico al de un centro comercial. Las opciones incorrectas parecen razonables, de modo que el jugador debe fijarse en el detalle que hace segura a la correcta. Cada respuesta genera una explicación inmediata, y la posición de la opción correcta cambia entre A, B y C para que no pueda adivinarse por su ubicación.
+
+*Cómo se evalúa.* Dentro del juego, cada reto funciona como una pregunta de evaluación: el acierto se registra con puntos y objetos y el error con la pérdida de una vida. Al final de cada nivel, un resumen muestra los retos completados, los corazones restantes, los objetos recogidos y los puntos. La {tab:relacion} resume la cadena contenido, mecánica, aprendizaje y evaluación.
+
+!tabla relacion | Relación entre Contenido, Mecánica, Aprendizaje y Evaluación | 0.8, 0.85, 1.05, 0.78
+| Contenido | Mecánica | Aprendizaje esperado | Evaluación
+| Phishing e ingeniería social | Elegir entre 3 opciones; recoger datos | Reconocer señales de engaño y verificar por otro medio | Aciertos, vidas y datos 5/5
+| Contraseñas, privacidad y 2FA | Llave que cae con gravedad | Preferir frases largas y distintas; cuidar los datos | Llaves 5/5 y puntos
+| Ciberacoso | Encender señales al acertar | No reenviar, guardar pruebas, reportar y pedir ayuda | Señales 5/5 y corazones
+| Redes y sesiones | Recuperar antenas | Reconocer redes falsas y cerrar sesiones | Antenas 5/5 y puntos
+| Respuesta a incidentes | Cerradura que cae con gravedad | Contener, avisar, recuperar y prevenir | Cerraduras 5/5 y resumen
+!fin
+
+== Diseño del Videojuego {#diseno}
+
+=== Género | Se eligió una aventura educativa 2D de decisiones con avance vertical, porque la seguridad digital es ante todo una cuestión de decidir bien: el jugador no necesita reflejos ni combate, sino leer, observar señales y comparar. El ascenso funciona como metáfora visual, ya que cada decisión segura hace subir a Byte un paso hacia la salida.
+
+=== Historia y personajes | CyberLand era un mundo digital ordenado hasta que una alteración comenzó a aprovechar los errores humanos para bloquear sus regiones. Byte, un robot azul curioso y responsable, debe recuperarlas analizando cada situación con cuidado. En cada mundo lo espera una amenaza distinta: Phish, un pez con anzuelo en el río; Glitch, una interferencia en el castillo; Shadow, una figura encapuchada en la ciudad; Clon, una copia fantasma de una red en el bosque; y Error, un triángulo de alerta que custodia el núcleo. La {fig:mapa} muestra el recorrido.
+
+!fig mapa | articulo/figuras/mapa_mundos.png | 3.3 | Mapa de los mundos de CyberLand y recorrido de Byte desde el nivel tutorial hasta el núcleo.
+
+=== Niveles y progresión | El juego tiene un nivel tutorial con dos retos y cinco niveles temáticos con cinco retos cada uno ({tab:niveles}). Los niveles se desbloquean en orden y cada uno tiene su paleta de colores, su escenario y su enemigo. La dificultad crece: el nivel tutorial enseña a jugar, el Nivel 1 presenta casos de phishing cada vez más sutiles y en los niveles 3, 4 y 5 las opciones incorrectas parecen acciones prudentes, por lo que el jugador debe elegir la mejor respuesta y no solo descartar la peligrosa.
+
+!tabla niveles | Niveles de CyberLand | 0.5, 1.05, 1.15, 0.78
+| Nivel | Región | Tema | Objeto
+| Tutorial | Río de práctica | Mensajes y páginas falsas | —
+| 1 | Río de los Engaños | Phishing e ingeniería social | Datos (+25)
+| 2 | Castillo de los Secretos | Contraseñas, privacidad y 2FA | Llaves (+50)
+| 3 | Ciudad Conectada | Ciberacoso | Señales (+60)
+| 4 | Bosque de las Conexiones | Redes wifi y sesiones | Antenas (+75)
+| 5 | Núcleo de CyberLand | Respuesta a incidentes | Cerraduras (+100)
+!fin
+
+=== Objetos y mecánicas | Los objetos cumplen funciones distintas: los cuadros de respuesta son interactivos; los datos, llaves, señales, antenas y cerraduras son coleccionables de valor creciente; las amenazas son obstáculos que embisten al fallar y huyen al acertar; los corazones representan las vidas; y el arco de salida es la meta, que se abre al resolver todos los retos. Las mecánicas son lectura, selección con clic, vidas, puntuación (100 puntos por acierto más el valor del objeto), recolección por colisión, caída con gravedad, desbloqueo de niveles, puntaje total acumulado y pausa. Si se pierden las tres vidas, el nivel se reinicia.
+
+== Desarrollo Técnico en Godot {#tecnico}
+
+=== Escenas y nodos | El proyecto separa escenas, scripts y recursos en carpetas. Hay nueve escenas de menú (inicio, opciones, volumen, pantalla, selección de niveles, carga, transición, créditos y pausa), seis escenas de nivel y dieciséis escenas de objetos que se instancian dentro de los niveles. Todos los niveles comparten la misma estructura de nodos: Mundo, ArcoSalida, Filas con tres cuadros por reto, Amenazas, Objetos, Byte, Camara, HUD y Pausa ({fig:editor}).
+
+!fig editor | herramientas/capturas/salida/editor_nivel_3.png | 3.4 | Escena del Nivel 3 en el editor de Godot: estructura de nodos común a todos los niveles y propiedades del nivel en el Inspector.
+
+=== Scripts y datos | Los seis niveles usan un solo script, nivel.gd; desde el Inspector solo cambian el índice del nivel, el objeto premio y el mundo. Las preguntas, respuestas, explicaciones y pistas están separadas en datos_niveles.gd, de modo que el contenido educativo se edita sin tocar la lógica. Un nodo global (autoload), juego.gd, guarda los niveles, los puntajes y el desbloqueo en el archivo user://progreso.cfg, y otro mantiene la música sin cortes entre escenas. La escena de carga usa ResourceLoader.load_threaded_request para cargar el nivel en segundo plano mientras muestra un consejo de seguridad.
+
+=== Señales e interacción | Cada cuadro de respuesta es un Area2D que detecta el clic con physics_object_picking y emite la señal elegida. El nivel la escucha y decide si hubo acierto o error ({fig:codigo}). La variable bloqueado impide registrar otra respuesta mientras Byte se mueve.
+
+!codigo codigo | scripts/niveles/nivel.gd | _on_elegida, _error | Fragmento de nivel.gd: la señal del cuadro elegido se resuelve como acierto o error; el error activa el embiste de la amenaza, descuenta una vida y muestra la pista.
+
+=== Física y animación | En los niveles 2 y 5 la llave y la cerradura son RigidBody2D que caen con gravedad y rebotan sobre la tapa del cuadro, un StaticBody2D, gracias a un PhysicsMaterial con rebote de 0,45. Byte lleva un Area2D recolector en una capa de colisión propia, y cada coleccionable vigila esa capa: al detectar la colisión suma su valor y desaparece con un Tween. El salto de Byte es un Tween que interpola la posición con un arco senoidal; los cuadros, las amenazas, los menús y la transición también se animan con Tween, y el dato, la señal y la antena usan AnimationPlayer para girar, pulsar o emitir ondas.
+
+== Modelado, Animación y Recursos 2D {#recursos}
+
+Los recursos combinan dos técnicas. Las ilustraciones de presentación (portada, logotipo, fondos de menú, mapa y conceptos de los primeros mundos) se diseñaron en SVG y se integraron al juego como PNG ({fig:conceptos}). Byte, las cinco amenazas, los coleccionables y los seis escenarios se modelaron directamente en Godot con Polygon2D, Line2D, Panel y dibujo por código con _draw(), lo que permitió animarlos por partes y asignar a cada mundo su propia paleta de colores. La tipografía DejaVu Sans, de licencia libre, garantiza las tildes y la letra ñ.
+
+!fig conceptos | articulo/figuras/diseno_byte.png + articulo/figuras/concepto_practica.png + articulo/figuras/concepto_rio.png + articulo/figuras/concepto_castillo.png | 3.4 | Recursos 2D: (a) diseño de Byte; (b) concepto del nivel tutorial; (c) concepto del Río de los Engaños; (d) concepto del Castillo de los Secretos.
+
+== Evidencias del Proceso {#evidencias}
+
+El proceso dejó evidencias en cada fase: la planificación y el diseño del Proyecto 2 [@proyecto2], el prototipo del Nivel 1, la versión revisada, las capturas de cada nivel y el registro de pruebas, todos documentados en el trabajo escrito del proyecto [@trabajo]. El prototipo usaba dos opciones por reto, con la respuesta completa visible solo al pasar el ratón. El docente observó que con dos opciones se podía acertar por descarte y recomendó tres opciones, cuadros menos planos, contadores a la izquierda, un color distinto para cada mundo y un nivel para aprender a jugar. La {fig:proceso} compara ambas versiones.
+
+!fig proceso | articulo/figuras/prototipo_proyecto2.png + articulo/figuras/final_nivel1_cuadros.png | 3.4 | Evolución del Nivel 1: (a) prototipo del Proyecto 2 en el editor, con dos opciones por fila; (b) versión final, con tres cuadros redondeados y la respuesta completa en cada uno.
+
+= Resultados (Exploratorios) {#resultados}
+
+Se obtuvo un videojuego funcional con menú principal, configuración de volumen y pantalla, selección de seis niveles con desbloqueo progresivo, escena de carga, seis niveles jugables con 27 retos, resumen por nivel, transición, pausa y créditos. El juego cumple los mínimos del enunciado: género definido y justificado, problemática y objetivo educativo, escenas de inicio, juego, carga, transición y créditos, al menos tres niveles, objetos con funciones distintas, varias mecánicas y contenido educativo integrado [@enunciado]. La {fig:juego} muestra el ciclo de juego.
+
+!fig juego | herramientas/capturas/salida/n3_error.png + herramientas/capturas/salida/n5_acierto.png + herramientas/capturas/salida/n4_reto4.png + herramientas/capturas/salida/n5_resumen.png | 3.4 | Ciclo de juego: (a) error en el Nivel 3, Shadow embiste y aparece la pista; (b) acierto en el Nivel 5, la cerradura cae con gravedad; (c) reto del Bosque de las Conexiones; (d) resumen del Nivel 5.
+
+El recorrido completo, desde el menú hasta los créditos, cumplió los 20 casos de prueba internos (100 % de la meta). La {tab:pruebas} resume los más representativos. Durante las pruebas se corrigieron problemas que no eran evidentes en el diseño: el embiste del enemigo tapaba el texto del cuadro, la pantalla completa no funcionaba al ejecutar el juego dentro del editor y la animación de celebración de Byte alteraba su escala.
+
+!tabla pruebas | Casos de Prueba Representativos | 1.35, 1.5, 0.63
+| Caso | Resultado esperado | Resultado
+| Opción incorrecta | Embiste, −1 corazón y pista | Cumple
+| Opción correcta | +100, la amenaza huye y Byte salta | Cumple
+| Clic mientras Byte se mueve | No se registra otra respuesta | Cumple
+| Llave y cerradura | Caen, rebotan y Byte las recoge | Cumple
+| Perder tres corazones | Mensaje y reinicio del nivel | Cumple
+| Completar un nivel | Se desbloquea el siguiente | Cumple
+| Completar el Nivel 5 | Transición final y créditos | Cumple
+| Pantalla de carga | Carga en hilo con consejo | Cumple
+| ESC durante el nivel | Pausa y menú de pausa | Cumple
+!fin
+
+La puntuación máxima crece con la dificultad: 200 puntos en el nivel tutorial y 625, 750, 800, 875 y 1000 en los niveles 1 a 5, para un total de 4250 puntos, el mismo que muestra el selector al completar todos los niveles con su máximo ({fig:selector}). Como perder una vida no descuenta puntos, el puntaje mide los retos resueltos, mientras que los corazones reflejan los errores cometidos.
+
+!fig selector | herramientas/capturas/salida/selector_final.png | 3.3 | Selector de niveles con todos los niveles completados y el total acumulado de 4250 puntos.
+
+Estos resultados provienen de pruebas internas y confirman la viabilidad técnica de la propuesta. Una observación relevante es que la arquitectura con un script común y datos separados permitió agregar los niveles 3, 4 y 5 sin cambiar la mecánica: solo se añadieron sus datos, sus escenarios y tres objetos nuevos.
+
+= Conclusiones {#conclusiones}
+
+Se desarrolló en Godot 4.7.2 un videojuego educativo funcional en el que el avance depende de decisiones de seguridad digital, con lo que se cumplió el objetivo general. Se identificaron seis grupos de riesgos y se convirtieron en 27 retos de tres opciones distribuidos en seis niveles, por encima de la meta de 25 retos.
+
+Se implementaron todas las escenas mínimas solicitadas, junto con la selección de niveles, la configuración, la pausa y los resúmenes, y un sistema de vidas, puntos, recolección y desbloqueo con progreso guardado. Las animaciones y la física se ligaron al contenido educativo, porque los objetos solo aparecen, caen y se recogen cuando el jugador elige la conducta segura.
+
+La revisión del prototipo por parte del docente mejoró el diseño: tres opciones con distractores razonables, la respuesta completa en cada cuadro y un color por mundo hicieron el juego más claro. Los 20 casos de prueba se cumplieron; sin embargo, el efecto sobre el aprendizaje aún no se ha medido con estudiantes de 10 a 17 años, por lo que estos resultados deben leerse como exploratorios.
+
+= Trabajos Futuros {#futuros}
+
+- Aplicar la encuesta y una prueba breve antes y después de jugar con estudiantes de 10 a 17 años, con autorización de sus acudientes, para medir el aprendizaje en el público objetivo.
+- Ampliar el banco de retos y presentarlos en orden aleatorio para que cada partida sea distinta.
+- Agregar efectos de sonido para el acierto, el error y la recolección, y lectura en voz alta de las preguntas para apoyar a quienes tienen dificultades de lectura.
+- Añadir mecánicas de movimiento controlado y temporizadores en retos opcionales, sin aumentar la carga cognitiva de las preguntas principales.
+- Exportar el juego a la web para que pueda usarse en el aula sin instalación.
+
+=* Reconocimientos
+
+Los autores agradecen al Ing. Samuel Jiménez, docente de Animación y Producción Digital, por sus recomendaciones sobre el prototipo, que guiaron la versión final del juego.
+
+= Referencias
+
+[@enunciado] S. Jiménez, “Proyecto semestral: desarrollo de un videojuego educativo con Godot,” Animación y Producción Digital, Fac. de Ing. de Sistemas Computacionales, Universidad Tecnológica de Panamá, Panamá, 2026.
+[@apwg] Anti-Phishing Working Group. *Phishing Activity Trends Reports*. [Online]. Available: https://apwg.org/trendsreports/
+[@nist63b] P. A. Grassi *et al*., “Digital identity guidelines: Authentication and lifecycle management,” National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-63B, 2017.
+[@unicef] UNICEF. *Ciberacoso: qué es y cómo detenerlo*. [Online]. Available: https://www.unicef.org/es/end-violence/ciberacoso-que-es-y-como-detenerlo
+[@prensky] M. Prensky, *Digital Game-Based Learning*. New York, NY, USA: McGraw-Hill, 2001.
+[@gee] J. P. Gee, *What Video Games Have to Teach Us About Learning and Literacy*. New York, NY, USA: Palgrave Macmillan, 2003.
+[@ausubel] D. P. Ausubel, *Educational Psychology: A Cognitive View*. New York, NY, USA: Holt, Rinehart and Winston, 1968.
+[@sweller] J. Sweller, “Cognitive load during problem solving: Effects on learning,” *Cognitive Science*, vol. 12, no. 2, pp. 257–285, 1988.
+[@hattie] J. Hattie and H. Timperley, “The power of feedback,” *Review of Educational Research*, vol. 77, no. 1, pp. 81–112, 2007.
+[@interland] Google. *Be Internet Awesome: Interland*. [Online]. Available: https://beinternetawesome.withgoogle.com/
+[@kapp] K. M. Kapp, *The Gamification of Learning and Instruction*. San Francisco, CA, USA: Pfeiffer, 2012.
+[@proyecto2] T. Díaz, M. Ferrer, E. Pinto, and H. Solano, “Proyecto 2: CyberLand,” Animación y Producción Digital, Universidad Tecnológica de Panamá, Panamá, 2026.
+[@ftc] Federal Trade Commission. (2023, Feb.). *Are Public Wi-Fi Networks Safe? What You Need To Know*. [Online]. Available: https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
+[@nist61] A. Nelson, S. Rekhi, M. Souppaya, and K. Scarfone, “Incident response recommendations and considerations for cybersecurity risk management: A CSF 2.0 community profile,” National Institute of Standards and Technology, Gaithersburg, MD, USA, NIST SP 800-61r3, 2025.
+[@trabajo] T. Díaz, M. Ferrer, E. Pinto, and H. Solano, “CyberLand: Aventura en la Red. Trabajo semestral de videojuego,” Universidad Tecnológica de Panamá, Panamá, 2026.

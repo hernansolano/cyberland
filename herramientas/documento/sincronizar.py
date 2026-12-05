@@ -138,11 +138,11 @@ def sincronizar_retos(doc):
     niveles = U.leer_niveles(RAIZ)
     cambios = []
     for p in U.parrafos_cuerpo(doc):
-        m = re.fullmatch(r"RETOS DEL NIVEL (DE EJEMPLO|\d)(:.*)?", U.texto(p))
+        m = re.fullmatch(r"RETOS DEL NIVEL (TUTORIAL|DE EJEMPLO|\d)(:.*)?", U.texto(p))
         if not m:
             continue
-        n = 0 if m.group(1) == "DE EJEMPLO" else int(m.group(1))
-        titulo = "RETOS DEL NIVEL DE EJEMPLO" if n == 0 else f"RETOS DEL NIVEL {n}: {niveles[n][1].upper()}"
+        n = 0 if not m.group(1).isdigit() else int(m.group(1))
+        titulo = "RETOS DEL NIVEL TUTORIAL" if n == 0 else f"RETOS DEL NIVEL {n}: {niveles[n][1].upper()}"
         if U.texto(p) != titulo:
             U.poner_texto(p, titulo)
         tbl = p.getnext()

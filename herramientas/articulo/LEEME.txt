@@ -1,0 +1,44 @@
+Artículo IEEE de CyberLand (no forma parte del juego; Godot ignora esta carpeta)
+
+Requisitos: Python 3 con python-docx y Pillow, y Microsoft Word para exportar el PDF.
+
+EDITAR EL ARTÍCULO
+  1. Cambiar el texto en articulo/articulo.txt (no editar el .docx a mano: se sobrescribe).
+  2. Generar:  py herramientas/articulo/generar_articulo.py
+     Salida: "Articulo IEEE CyberLand.docx" y "Articulo IEEE CyberLand.pdf" en la raíz del proyecto.
+     Con --sin-pdf solo genera el DOCX.
+
+FORMATO DE articulo/articulo.txt
+  # comentario                      línea ignorada
+  @titulo: / @autores: a, b, c       datos del encabezado (una línea cada uno)
+  @afiliacion: / @correo:           se pueden repetir (una línea por renglón)
+  @resumen: / @abstract:            resumen en español e inglés
+  @palabras: / @keywords:           palabras clave en español e inglés
+  = Título {#clave}                 sección de nivel 1 (I., II., ... en versalitas)
+  =* Título                         sección sin número (Reconocimientos)
+  = Referencias                     inicio de la lista de referencias
+  == Título {#clave}                nivel 2 (A., B., ... en cursiva)
+  === Título | texto del párrafo    nivel 3 (1), 2) ... con el texto en la misma línea)
+  - texto                           viñeta
+  cualquier otra línea              un párrafo
+  *cursiva*  **negrita**
+
+  !fig clave | ruta.png | ancho_pulgadas | pie de figura
+      Varias imágenes unidas con + forman una cuadrícula con (a), (b), (c)...
+      Las rutas son relativas a la carpeta del proyecto. Las capturas de
+      herramientas/capturas/salida se actualizan solas al correr tomar_capturas.ps1.
+  !tabla clave | Título De La Tabla | anchos en pulgadas separados por comas
+  | Encabezado 1 | Encabezado 2
+  | celda | celda
+  !fin
+  !codigo clave | scripts/archivo.gd | funcion1, funcion2 | pie
+      Copia esas funciones del script real, así que el fragmento siempre coincide con el código.
+
+  Referencias cruzadas (se numeran solas):
+    {fig:clave} -> "Fig. 3"   {tab:clave} -> "Tabla II"   {sec:clave} -> "sección III.B"
+  Citas: [@clave] o [@clave1, @clave2] -> [4] o [4], [5]
+  Referencias: líneas "[@clave] texto en estilo IEEE"; se numeran por orden de primera cita.
+
+SINCRONÍA CON EL JUEGO
+  Si cambia el código o el contenido del juego, revisar las cifras del artículo
+  (niveles, retos, puntos, casos de prueba) y volver a generarlo.

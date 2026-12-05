@@ -8,7 +8,7 @@ El jugador acompaña al robot **Byte** por seis zonas de CyberLand. En cada reto
 
 | Nivel | Zona | Tema | Amenaza | Retos |
 |---|---|---|---|---|
-| Ejemplo | Río de práctica | Tutorial | — | 2 |
+| Tutorial | Río de práctica | Cómo se juega: mensajes y páginas falsas | Phishito | 2 |
 | 1 | Río de los Engaños | Phishing | Phish | 5 |
 | 2 | Castillo de los Secretos | Contraseñas y privacidad | Glitch | 5 |
 | 3 | Ciudad Conectada | Ciberacoso | Shadow | 5 |
