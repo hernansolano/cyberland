@@ -1,7 +1,9 @@
 extends Control
 
+# pantalla de carga: carga el nivel en segundo plano mientras muestra un consejo al azar
+
 # --- Variables ---
-const TIEMPO_MINIMO := 1.8
+const TIEMPO_MINIMO := 1.8  # segundos mínimos en pantalla, para que se alcance a leer el consejo
 
 const CONSEJOS := [
 	"Consejo: si un mensaje te apura y te pide tu contraseña, es una señal de alerta.",
@@ -21,7 +23,7 @@ const CONSEJOS := [
 
 var ruta := ""
 var tiempo := 0.0
-var progreso := []
+var progreso := []  # aquí Godot va dejando cuánto lleva cargado (de 0 a 1)
 
 
 # --- Inicio ---
@@ -30,7 +32,7 @@ func _ready() -> void:
 	var datos: Dictionary = Juego.niveles[Juego.nivel_actual]
 	lbl_region.text = "%s · %s" % [datos["nombre"], datos["region"]]
 	lbl_consejo.text = CONSEJOS.pick_random()
-	ResourceLoader.load_threaded_request(ruta)
+	ResourceLoader.load_threaded_request(ruta)  # empieza a cargar en otro hilo
 
 
 # --- Carga ---
@@ -40,11 +42,13 @@ func _process(delta: float) -> void:
 	var real: float = progreso[0] if progreso.size() > 0 else 0.0
 	if estado == ResourceLoader.THREAD_LOAD_LOADED:
 		real = 1.0
+	# la barra no pasa del tiempo mínimo, así no se llena de golpe
 	barra.value = min(real, tiempo / TIEMPO_MINIMO)
-	lbl_cargando.text = "Cargando" + ".".repeat(int(tiempo * 3) % 4)
+	lbl_cargando.text = "Cargando" + ".".repeat(int(tiempo * 3) % 4)  # de 0 a 3 puntitos
 	if estado == ResourceLoader.THREAD_LOAD_LOADED and tiempo >= TIEMPO_MINIMO:
 		set_process(false)
 		get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(ruta))
 	elif estado == ResourceLoader.THREAD_LOAD_FAILED or estado == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		# si algo falla, mejor volver al selector que quedarse trabado
 		set_process(false)
 		get_tree().change_scene_to_file(Juego.ESCENA_SELECCION)

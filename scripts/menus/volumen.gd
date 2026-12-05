@@ -1,5 +1,7 @@
 extends Control
 
+# pantalla de volumen: los botones suben o bajan de 10 en 10 %
+
 # --- Variables ---
 @onready var texto: Label = $Botones/VolumenTexto
 @onready var barra: ProgressBar = $Botones/Barra
@@ -8,9 +10,7 @@ var volumen := 1.0
 
 # --- Inicio ---
 func _ready() -> void:
-	volumen = db_to_linear(AudioServer.get_bus_volume_db(0))
-	if AudioServer.is_bus_mute(0):
-		volumen = 0.0
+	volumen = Juego.volumen()
 	actualizar_texto()
 
 
@@ -31,12 +31,10 @@ func _on_atras_pressed() -> void:
 
 # --- Volumen ---
 func aplicar_volumen() -> void:
-	AudioServer.set_bus_mute(0, volumen <= 0.01)
-	if volumen > 0.01:
-		AudioServer.set_bus_volume_db(0, linear_to_db(volumen))
+	Juego.poner_volumen(volumen)
 	actualizar_texto()
 
 
 func actualizar_texto() -> void:
-	texto.text = "VOLUMEN: " + str(int(round(volumen * 100))) + "%"
+	texto.text = "VOLUMEN: %d%%" % round(volumen * 100)
 	barra.value = volumen

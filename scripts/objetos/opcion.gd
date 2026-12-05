@@ -1,41 +1,37 @@
 extends Area2D
 
+# cuadro de respuesta (A, B o C). cuando le dan clic avisa al nivel con la señal "elegida".
+# estados: bloqueada (muestra "?"), activa, correcta (verde), inactiva (gris) y descartada (desaparece)
+
 # --- Señales ---
 signal elegida(opcion)
 
 # --- Variables ---
-@export var texto_opcion := "Opción"
 @export var letra := "A"
-@export var es_correcta := false
-@export_enum("bloqueada", "activa", "correcta", "inactiva") var estado := "activa"
 
 @onready var fondo: Panel = $Fondo
 @onready var texto: Label = $Texto
 @onready var insignia: Panel = $Letra
 @onready var lbl_letra: Label = $Letra/Texto
 
+var texto_opcion := "Opción"
+var es_correcta := false
+var estado := "activa"
 var estilo: StyleBoxFlat
 var estilo_letra: StyleBoxFlat
-var encima := false
-var paleta := {
-	"fondo": Color("#1e5631"),
-	"borde": Color("#a8e6a1"),
-	"texto": Color.WHITE,
-	"letra": Color("#a8e6a1"),
-	"letra_texto": Color("#123b20"),
-	"bloqueada": Color("#2f6b3f"),
-}
+var encima := false  # si el ratón está sobre el cuadro
+var paleta := {}  # colores del mundo, los manda el nivel con aplicar_paleta()
 
 
 # --- Inicio ---
 func _ready() -> void:
+	# cada cuadro usa su propia copia del estilo para poder pintarlo sin cambiar los demás
 	estilo = fondo.get_theme_stylebox("panel").duplicate()
 	fondo.add_theme_stylebox_override("panel", estilo)
 	estilo_letra = insignia.get_theme_stylebox("panel").duplicate()
 	insignia.add_theme_stylebox_override("panel", estilo_letra)
 	mouse_entered.connect(_on_enter)
 	mouse_exited.connect(_on_exit)
-	_refrescar()
 
 
 func aplicar_paleta(p: Dictionary) -> void:
@@ -49,6 +45,7 @@ func set_bloqueada() -> void:
 	_refrescar()
 
 
+# le pone el texto del reto y lo deja listo para elegirlo
 func activar(t: String, l: String, ok: bool) -> void:
 	texto_opcion = t
 	letra = l
@@ -62,16 +59,17 @@ func activar(t: String, l: String, ok: bool) -> void:
 	_refrescar()
 
 
+# vuelve a pintar el cuadro según su estado
 func _refrescar() -> void:
-	if estilo == null:
+	if estilo == null or paleta.is_empty():
 		return
 	var bg: Color = paleta["fondo"]
 	var borde: Color = paleta["borde"]
 	var color_letra: Color = paleta["letra"]
 	var ancho := 5
 	texto.text = texto_opcion
-	texto.add_theme_color_override("font_color", paleta["texto"])
-	texto.add_theme_font_size_override("font_size", 17 if texto_opcion.length() > 60 else 19)
+	texto.add_theme_color_override("font_color", Color.WHITE)
+	texto.add_theme_font_size_override("font_size", 17 if texto_opcion.length() > 60 else 19)  # letra más chica si el texto es largo
 	lbl_letra.text = letra
 	lbl_letra.add_theme_color_override("font_color", paleta["letra_texto"])
 	insignia.visible = true
@@ -93,7 +91,7 @@ func _refrescar() -> void:
 			color_letra = Color("#8a8a94")
 		_:
 			if encima:
-				ancho = 7
+				ancho = 7  # al pasar el ratón solo se engruesa el borde
 	estilo.bg_color = bg
 	estilo.border_color = borde
 	estilo.set_border_width_all(ancho)
@@ -115,6 +113,7 @@ func _on_exit() -> void:
 	_refrescar()
 
 
+# detecta el clic izquierdo sobre el cuadro
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if estado == "activa" and event is InputEventMouseButton \
 			and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -122,6 +121,7 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 
 
 # --- Respuestas ---
+# respuesta equivocada: el cuadro se encoge, se desvanece y se le quita la tapa física
 func descartar() -> void:
 	estado = "descartada"
 	encima = false
@@ -133,18 +133,19 @@ func descartar() -> void:
 	tw.chain().tween_callback(hide)
 
 
-func marcar_correcta() -> void:
-	estado = "correcta"
+# deja el cuadro quieto en su nuevo estado ("correcta" o "inactiva")
+func _cerrar(nuevo_estado: String) -> void:
+	estado = nuevo_estado
 	encima = false
 	scale = Vector2.ONE
 	input_pickable = false
 	_refrescar()
+
+
+func marcar_correcta() -> void:
+	_cerrar("correcta")
 
 
 func marcar_inactiva() -> void:
-	estado = "inactiva"
-	encima = false
-	scale = Vector2.ONE
-	input_pickable = false
 	modulate.a = 0.5
-	_refrescar()
+	_cerrar("inactiva")

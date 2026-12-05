@@ -1,8 +1,10 @@
 extends Control
 
+# pantalla entre un nivel y otro: mensaje del nivel, puntos y cuál sigue
+
 # --- Variables ---
 @onready var byte = $Byte
-var siguiente := -1
+var siguiente := -1  # -1 quiere decir que ya no hay más niveles
 
 
 # --- Inicio ---
@@ -22,6 +24,7 @@ func _ready() -> void:
 		siguiente = -1
 		$Botones/Continuar.text = "CRÉDITOS"
 
+	# el título cae desde 80 px más arriba con rebote
 	$Titulo.position.y -= 80
 	create_tween().tween_property($Titulo, "position:y", $Titulo.position.y + 80, 0.7).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	byte.celebrar()

@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+# menú de pausa de los niveles. en la escena tiene process_mode en "Always",
+# así sigue funcionando aunque el resto del juego esté pausado
+
 # --- Variables ---
 @onready var panel: Control = $Fondo
 @onready var slider: HSlider = $Fondo/Panel/VBox/Volumen
@@ -8,16 +11,18 @@ extends CanvasLayer
 # --- Inicio ---
 func _ready() -> void:
 	panel.visible = false
-	slider.value = db_to_linear(AudioServer.get_bus_volume_db(0)) if not AudioServer.is_bus_mute(0) else 0.0
-	slider.value_changed.connect(_on_volumen_cambiado)
+	slider.value = Juego.volumen()
+	slider.value_changed.connect(Juego.poner_volumen)
 
 
 # --- Pausa ---
+# la acción "pausa" es la tecla ESC (está en Proyecto > Mapa de entrada)
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pausa"):
 		alternar()
 
 
+# abre o cierra la pausa (también la usa el botón PAUSA del hud)
 func alternar() -> void:
 	panel.visible = not panel.visible
 	get_tree().paused = panel.visible
@@ -36,10 +41,3 @@ func _on_reiniciar_pressed() -> void:
 func _on_menu_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file(Juego.ESCENA_SELECCION)
-
-
-# --- Volumen ---
-func _on_volumen_cambiado(v: float) -> void:
-	AudioServer.set_bus_mute(0, v <= 0.01)
-	if v > 0.01:
-		AudioServer.set_bus_volume_db(0, linear_to_db(v))

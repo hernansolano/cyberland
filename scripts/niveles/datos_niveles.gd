@@ -1,5 +1,10 @@
 class_name DatosNiveles
 
+# aquí están todas las preguntas del juego, separadas de la lógica.
+# cada reto tiene: titulo, pregunta, las 3 opciones, cuál es la correcta (0 = A, 1 = B, 2 = C),
+# el texto si aciertas ("bien") y la pista si fallas ("mal").
+# para cambiar una pregunta basta con editar el texto aquí, sin tocar nivel.gd
+
 # --- Retos por nivel ---
 const RETOS := {
 	# --- Nivel tutorial ---
@@ -348,5 +353,6 @@ const RETOS := {
 
 
 # --- Consulta ---
+# devuelve la lista de retos de un nivel (nivel.gd la pide al empezar)
 static func retos(nivel: int) -> Array:
 	return RETOS.get(nivel, [])

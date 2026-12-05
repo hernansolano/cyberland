@@ -1,20 +1,29 @@
 extends Node2D
 
+# script común de los seis niveles. cada escena de nivel solo cambia en el inspector
+# el índice, el objeto premio, el nombre del objeto y el mundo (los colores).
+# las preguntas no están aquí, se leen de datos_niveles.gd
+
 # --- Variables ---
 @export var indice_nivel := 0
 @export_enum("ninguno", "dato", "llave", "senal", "antena", "cerradura") var objeto_premio := "ninguno"
 @export var nombre_objeto := "Datos"
 @export_enum("practica", "rio", "castillo", "ciudad", "bosque", "nucleo") var mundo := "practica"
 
-const ESCENA_DATO := preload("res://escenas/objetos/dato.tscn")
-const ESCENA_LLAVE := preload("res://escenas/objetos/llave.tscn")
-const ESCENA_SENAL := preload("res://escenas/objetos/senal.tscn")
-const ESCENA_ANTENA := preload("res://escenas/objetos/antena.tscn")
-const ESCENA_CERRADURA := preload("res://escenas/objetos/cerradura.tscn")
 const PUNTOS_RETO := 100
-const VALOR_OBJETO := {"ninguno": 0, "dato": 25, "llave": 50, "senal": 60, "antena": 75, "cerradura": 100}
 const LETRAS := ["A", "B", "C"]
 
+# objetos premio: su escena, lo que vale, desde qué altura aparece sobre el cuadro
+# y cuánto se espera antes de que Byte salte (la llave y la cerradura caen desde arriba)
+const PREMIOS := {
+	"dato": {"escena": preload("res://escenas/objetos/dato.tscn"), "valor": 25, "altura": 20, "espera": 0.35},
+	"llave": {"escena": preload("res://escenas/objetos/llave.tscn"), "valor": 50, "altura": 300, "espera": 1.1},
+	"senal": {"escena": preload("res://escenas/objetos/senal.tscn"), "valor": 60, "altura": 20, "espera": 0.5},
+	"antena": {"escena": preload("res://escenas/objetos/antena.tscn"), "valor": 75, "altura": 20, "espera": 0.6},
+	"cerradura": {"escena": preload("res://escenas/objetos/cerradura.tscn"), "valor": 100, "altura": 300, "espera": 1.1},
+}
+
+# colores de cada mundo: los del hud y los de los cuadros de respuesta
 const MUNDOS := {
 	"practica": {
 		"hud_fondo": Color(0.118, 0.337, 0.192, 0.94),
@@ -25,7 +34,6 @@ const MUNDOS := {
 		"opcion": {
 			"fondo": Color("#1e5631"),
 			"borde": Color("#a8e6a1"),
-			"texto": Color.WHITE,
 			"letra": Color("#a8e6a1"),
 			"letra_texto": Color("#123b20"),
 			"bloqueada": Color("#2f6b3f"),
@@ -40,7 +48,6 @@ const MUNDOS := {
 		"opcion": {
 			"fondo": Color("#5a1f2b"),
 			"borde": Color("#ff9f43"),
-			"texto": Color.WHITE,
 			"letra": Color("#ff9f43"),
 			"letra_texto": Color("#3a1018"),
 			"bloqueada": Color("#7a3a3f"),
@@ -55,7 +62,6 @@ const MUNDOS := {
 		"opcion": {
 			"fondo": Color("#2e1a47"),
 			"borde": Color("#c9a7ff"),
-			"texto": Color.WHITE,
 			"letra": Color("#f2c94c"),
 			"letra_texto": Color("#2e1a47"),
 			"bloqueada": Color("#4a3a5e"),
@@ -70,7 +76,6 @@ const MUNDOS := {
 		"opcion": {
 			"fondo": Color("#12406b"),
 			"borde": Color("#7fd3ff"),
-			"texto": Color.WHITE,
 			"letra": Color("#ffd23f"),
 			"letra_texto": Color("#0a1f38"),
 			"bloqueada": Color("#2c5a85"),
@@ -85,7 +90,6 @@ const MUNDOS := {
 		"opcion": {
 			"fondo": Color("#134a3a"),
 			"borde": Color("#6ef0b4"),
-			"texto": Color.WHITE,
 			"letra": Color("#d4ff5c"),
 			"letra_texto": Color("#0b2a20"),
 			"bloqueada": Color("#2a5e4d"),
@@ -100,7 +104,6 @@ const MUNDOS := {
 		"opcion": {
 			"fondo": Color("#3a2a08"),
 			"borde": Color("#ffcf3f"),
-			"texto": Color.WHITE,
 			"letra": Color("#ffcf3f"),
 			"letra_texto": Color("#2a1d04"),
 			"bloqueada": Color("#5a4a22"),
@@ -111,9 +114,9 @@ const MUNDOS := {
 var desafios: Array = []
 var vidas := 3
 var puntos := 0
-var actual := 0
+var actual := 0  # número del reto en el que vamos (empieza en 0)
 var objetos := 0
-var bloqueado := false
+var bloqueado := false  # evita que se responda mientras Byte salta
 var reiniciando := false
 var y_salida := -1080.0
 var paleta: Dictionary
@@ -150,28 +153,30 @@ var paleta: Dictionary
 
 # --- Inicio ---
 func _ready() -> void:
-	add_to_group("nivel")
-	get_viewport().physics_object_picking = true
+	add_to_group("nivel")  # así los coleccionables encuentran al nivel para sumar puntos
+	get_viewport().physics_object_picking = true  # necesario para poder dar clic a los Area2D
 	desafios = DatosNiveles.retos(indice_nivel)
 	Juego.nivel_actual = indice_nivel
 	paleta = MUNDOS[mundo]
 
+	# todos los cuadros empiezan con "?" y avisan al nivel cuando los eligen
 	for fila in filas:
 		for o in fila.get_children():
 			o.elegida.connect(_on_elegida)
 			o.aplicar_paleta(paleta["opcion"])
 			o.set_bloqueada()
 
+	# las filas y amenazas de los retos siguientes empiezan invisibles
 	for i in range(1, filas.size()):
 		filas[i].modulate.a = 0.0
 		if i < amenazas.size():
 			amenazas[i].modulate.a = 0.0
 
+	# la salida y el alto del escenario se acomodan según dónde quedó la última fila
 	y_salida = filas[filas.size() - 1].position.y - 310.0
 	arco.position.y = y_salida - 30.0
-	if $Mundo.get("alto") != null:
-		$Mundo.alto = -y_salida - 80.0
-		$Mundo.queue_redraw()
+	$Mundo.alto = -y_salida - 80.0
+	$Mundo.queue_redraw()
 
 	_aplicar_paleta_hud()
 	panel_final.visible = false
@@ -188,6 +193,7 @@ func _ready() -> void:
 		"Lee las tres opciones de los cuadros y haz clic en la que creas correcta.")
 
 
+# la cámara sigue a Byte cuando sube
 func _process(_delta: float) -> void:
 	camara.position = _cam_objetivo()
 
@@ -196,15 +202,13 @@ func _cam_objetivo() -> Vector2:
 	return Vector2(640, byte.position.y - 200)
 
 
-func region() -> String:
-	return Juego.niveles[indice_nivel]["region"]
-
-
 func puntos_maximos() -> int:
-	return desafios.size() * (PUNTOS_RETO + VALOR_OBJETO[objeto_premio])
+	var valor_objeto: int = PREMIOS[objeto_premio]["valor"] if objeto_premio in PREMIOS else 0
+	return desafios.size() * (PUNTOS_RETO + valor_objeto)
 
 
 # --- HUD ---
+# copia el estilo del panel y le cambia los colores (se copia para no afectar a los otros paneles)
 func _estilo(panel: Control, fondo: Color, borde: Color) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = panel.get_theme_stylebox("panel").duplicate()
 	sb.bg_color = fondo
@@ -213,6 +217,7 @@ func _estilo(panel: Control, fondo: Color, borde: Color) -> StyleBoxFlat:
 	return sb
 
 
+# pinta el hud con los colores del mundo y pone el título y la misión
 func _aplicar_paleta_hud() -> void:
 	var datos: Dictionary = Juego.niveles[indice_nivel]
 	lbl_titulo_nivel.text = ("%s - %s" % [datos["nombre"], datos["region"]]).to_upper()
@@ -227,13 +232,12 @@ func _aplicar_paleta_hud() -> void:
 	lbl_final_sub.add_theme_color_override("font_color", paleta["acento"])
 	for l in [lbl_titulo_nivel, lbl_puntos, lbl_total, lbl_objetos, lbl_preguntas]:
 		l.add_theme_color_override("font_outline_color", paleta["contorno"])
+	# solo se ve el icono del objeto de este nivel (IconoDato, IconoLlave, IconoSenal...)
+	for tipo in PREMIOS:
+		hud.get_node("Icono" + tipo.capitalize()).visible = tipo == objeto_premio
 	var hay_objeto := objeto_premio != "ninguno"
 	lbl_objetos.visible = hay_objeto
-	$HUD/IconoDato.visible = objeto_premio == "dato"
-	$HUD/IconoLlave.visible = objeto_premio == "llave"
-	$HUD/IconoSenal.visible = objeto_premio == "senal"
-	$HUD/IconoAntena.visible = objeto_premio == "antena"
-	$HUD/IconoCerradura.visible = objeto_premio == "cerradura"
+	# si el nivel no tiene objeto (tutorial), se suben los contadores para no dejar el hueco
 	if not hay_objeto:
 		for n in ["IconoPregunta", "PreguntasLabel", "IconoPuntos", "PuntosLabel", "IconoTotal", "TotalLabel"]:
 			hud.get_node(n).position.y -= 34
@@ -248,6 +252,7 @@ func _actualizar_hud() -> void:
 
 
 # --- Retos ---
+# pone el texto del reto actual en su fila de cuadros y en el panel de la pregunta
 func _cargar_desafio() -> void:
 	var d: Dictionary = desafios[actual]
 	var ops: Array = filas[actual].get_children()
@@ -259,6 +264,7 @@ func _cargar_desafio() -> void:
 	_actualizar_hud()
 
 
+# hace aparecer poco a poco la fila y su amenaza
 func _mostrar_fila(i: int) -> void:
 	var nodos: Array = [filas[i]]
 	if i < amenazas.size():
@@ -269,6 +275,7 @@ func _mostrar_fila(i: int) -> void:
 
 
 # --- Respuestas ---
+# llega por la señal "elegida" del cuadro al que se le dio clic
 func _on_elegida(o) -> void:
 	if bloqueado or o.estado != "activa":
 		return
@@ -278,6 +285,7 @@ func _on_elegida(o) -> void:
 		_error(o)
 
 
+# respuesta mala: la amenaza embiste, el cuadro desaparece y se pierde un corazón
 func _error(o) -> void:
 	if actual < amenazas.size():
 		amenazas[actual].atacar(o.global_position)
@@ -291,6 +299,7 @@ func _error(o) -> void:
 	_mostrar_feedback(Color("#9d0208"), "Esa no era (-1 corazón)", desafios[actual]["mal"])
 
 
+# respuesta buena: suma puntos, la amenaza huye, sale el objeto y Byte salta al cuadro
 func _acierto(o) -> void:
 	bloqueado = true
 	var d: Dictionary = desafios[actual]
@@ -303,21 +312,10 @@ func _acierto(o) -> void:
 		amenazas[actual].huir()
 	_mostrar_feedback(Color("#1b7f5a"), "¡Correcto! +%d" % PUNTOS_RETO, d["bien"])
 
-	if objeto_premio == "dato":
-		_soltar_objeto(ESCENA_DATO, o.global_position + Vector2(0, -20))
-		await get_tree().create_timer(0.35).timeout
-	elif objeto_premio == "llave":
-		_soltar_objeto(ESCENA_LLAVE, o.global_position + Vector2(0, -300))
-		await get_tree().create_timer(1.1).timeout
-	elif objeto_premio == "senal":
-		_soltar_objeto(ESCENA_SENAL, o.global_position + Vector2(0, -20))
-		await get_tree().create_timer(0.5).timeout
-	elif objeto_premio == "antena":
-		_soltar_objeto(ESCENA_ANTENA, o.global_position + Vector2(0, -20))
-		await get_tree().create_timer(0.6).timeout
-	elif objeto_premio == "cerradura":
-		_soltar_objeto(ESCENA_CERRADURA, o.global_position + Vector2(0, -300))
-		await get_tree().create_timer(1.1).timeout
+	if objeto_premio in PREMIOS:
+		var premio: Dictionary = PREMIOS[objeto_premio]
+		_soltar_objeto(premio["escena"], o.global_position + Vector2(0, -premio["altura"]))
+		await get_tree().create_timer(premio["espera"]).timeout  # se espera a que el objeto aparezca o caiga
 
 	await _saltar(o.global_position)
 	actual += 1
@@ -336,6 +334,7 @@ func _soltar_objeto(escena: PackedScene, pos: Vector2) -> void:
 	contenedor_objetos.add_child(obj)
 
 
+# la llama coleccionable.gd cuando Byte toca el objeto
 func recoger(_tipo: String, valor: int) -> void:
 	objetos += 1
 	puntos += valor
@@ -343,6 +342,7 @@ func recoger(_tipo: String, valor: int) -> void:
 
 
 # --- Movimiento ---
+# salto de Byte: va en línea recta hacia el destino y el seno le da la curva hacia arriba
 func _saltar(destino: Vector2, altura := 70.0, duracion := 0.9) -> void:
 	var inicio: Vector2 = byte.position
 	var tw := create_tween()
@@ -354,6 +354,7 @@ func _saltar(destino: Vector2, altura := 70.0, duracion := 0.9) -> void:
 
 
 # --- Final ---
+# después del último reto: se abre el arco, Byte salta a la salida y sale el resumen
 func _ir_a_salida() -> void:
 	arco.abrir()
 	panel_pregunta.visible = false
@@ -361,7 +362,7 @@ func _ir_a_salida() -> void:
 	await _saltar(Vector2(640, y_salida), 90.0, 1.1)
 	byte.celebrar()
 	panel_feedback.visible = false
-	lbl_final_sub.text = region()
+	lbl_final_sub.text = Juego.niveles[indice_nivel]["region"]
 	var extra := ""
 	if objeto_premio != "ninguno":
 		var recogidos := "recogidos" if objeto_premio == "dato" else "recogidas"
@@ -377,17 +378,19 @@ func _on_continuar() -> void:
 
 
 # --- Sin vidas ---
+# pausa el juego, muestra el aviso y a los 3 segundos reinicia el nivel solo
 func _sin_vidas() -> void:
 	bloqueado = true
 	panel_feedback.visible = false
-	pausa.process_mode = Node.PROCESS_MODE_DISABLED
+	pausa.process_mode = Node.PROCESS_MODE_DISABLED  # que no se pueda abrir la pausa encima del aviso
 	$HUD/Volver.disabled = true
 	panel_sin_vidas.visible = true
 	get_tree().paused = true
-	await get_tree().create_timer(3.0, true).timeout
+	await get_tree().create_timer(3.0, true).timeout  # el true hace que el timer corra aunque esté en pausa
 	_reintentar()
 
 
+# puede llegar por el botón o por el timer, por eso se revisa que no se llame dos veces
 func _reintentar() -> void:
 	if reiniciando:
 		return

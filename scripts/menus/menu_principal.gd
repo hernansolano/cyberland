@@ -1,7 +1,10 @@
 extends Control
 
+# menú principal. los botones se conectan desde la escena (pestaña Nodos > Señales)
+
 
 # --- Inicio ---
+# los botones entran desde abajo apareciendo poco a poco
 func _ready() -> void:
 	var botones := $Botones
 	botones.modulate.a = 0.0

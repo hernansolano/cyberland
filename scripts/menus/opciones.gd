@@ -1,5 +1,6 @@
 extends Control
 
+# menú de opciones: solo lleva a volumen o a pantalla
 
 # --- Botones ---
 func _on_volumen_pressed() -> void:

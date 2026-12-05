@@ -1,5 +1,7 @@
 extends Control
 
+# opciones de pantalla: completa o en ventana
+
 # --- Botones ---
 func _on_ampliar_pressed() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

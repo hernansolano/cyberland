@@ -1,11 +1,15 @@
 extends Node
 
+# autoload "Juego": está siempre cargado y cualquier escena lo usa escribiendo Juego.algo.
+# guarda la lista de niveles, los puntos, qué niveles están desbloqueados y el volumen.
+
 # --- Variables ---
 const ARCHIVO_PROGRESO := "user://progreso.cfg"
 const ESCENA_CARGA := "res://escenas/menus/carga.tscn"
 const ESCENA_TRANSICION := "res://escenas/menus/transicion.tscn"
 const ESCENA_SELECCION := "res://escenas/menus/seleccion_niveles.tscn"
 
+# datos de cada nivel: lo que sale en el selector, la carga, la misión y la transición
 var niveles := [
 	{"nombre": "Nivel tutorial", "region": "Río de práctica", "escena": "res://escenas/niveles/nivel_tutorial.tscn",
 	 "mision": "RÍO DE PRÁCTICA: lee las tres opciones de cada cuadro y elige la segura. Son 2 retos para aprender a jugar.",
@@ -27,10 +31,10 @@ var niveles := [
 	 "mensaje": "Observa, piensa antes de actuar y pide ayuda cuando la necesites."},
 ]
 
-var desbloqueado := 1
-var puntos_nivel := {}
+var desbloqueado := 1  # el nivel más alto que se puede jugar
+var puntos_nivel := {}  # mejor puntaje de cada nivel, por ejemplo {0: 400, 1: 625}
 var nivel_actual := 0
-var escena_destino := ""
+var escena_destino := ""  # la escena que va a cargar la pantalla de carga
 
 
 # --- Inicio ---
@@ -46,6 +50,8 @@ func puntos_totales() -> int:
 	return t
 
 
+# total que quedaría si el nivel i termina con estos puntos
+# (solo cuenta si supera el récord que ya estaba guardado)
 func total_con(i: int, puntos: int) -> int:
 	var guardado: int = puntos_nivel.get(i, 0)
 	return puntos_totales() - guardado + max(puntos, guardado)
@@ -56,12 +62,14 @@ func esta_desbloqueado(i: int) -> bool:
 
 
 # --- Navegación ---
+# no abre el nivel directo, primero pasa por la pantalla de carga
 func jugar_nivel(i: int) -> void:
 	nivel_actual = i
 	escena_destino = niveles[i]["escena"]
 	get_tree().change_scene_to_file(ESCENA_CARGA)
 
 
+# guarda el récord, desbloquea el siguiente nivel y va a la transición
 func completar_nivel(i: int, puntos: int) -> void:
 	puntos_nivel[i] = max(puntos, puntos_nivel.get(i, 0))
 	desbloqueado = max(desbloqueado, i + 1)
@@ -71,6 +79,7 @@ func completar_nivel(i: int, puntos: int) -> void:
 
 
 # --- Progreso ---
+# el progreso se guarda en un archivo para que no se pierda al cerrar el juego
 func guardar_progreso() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("progreso", "desbloqueado", desbloqueado)
@@ -89,3 +98,18 @@ func reiniciar_progreso() -> void:
 	desbloqueado = 1
 	puntos_nivel = {}
 	guardar_progreso()
+
+
+# --- Volumen ---
+# lo usan la pantalla de volumen y el menú de pausa. va de 0.0 a 1.0
+func volumen() -> float:
+	if AudioServer.is_bus_mute(0):
+		return 0.0
+	return db_to_linear(AudioServer.get_bus_volume_db(0))
+
+
+# el audio trabaja en decibeles, por eso se convierte. casi en cero mejor se silencia
+func poner_volumen(v: float) -> void:
+	AudioServer.set_bus_mute(0, v <= 0.01)
+	if v > 0.01:
+		AudioServer.set_bus_volume_db(0, linear_to_db(v))

@@ -1,19 +1,22 @@
-extends Node2D
+extends Amenaza
+
+# shadow: la amenaza de la ciudad (nivel 3, ciberacoso).
+# atacar() y huir() vienen de amenaza.gd
 
 # --- Variables ---
 @export var nombre := "Shadow"
 
 @onready var cuerpo: Node2D = $Cuerpo
-var t := randf() * 5.0
-var atacando := false
 
 
 # --- Inicio ---
 func _ready() -> void:
 	$Nombre.text = nombre
+	escala_ataque = 1.25  # en vez de cambiar de color, crece al embestir
 
 
 # --- Movimiento ---
+# ondula, cambia un poco de transparencia y muestra la burbuja de insultos a ratos
 func _process(delta: float) -> void:
 	t += delta
 	cuerpo.position.y = sin(t * 2.0) * 6.0
@@ -23,23 +26,7 @@ func _process(delta: float) -> void:
 
 
 # --- Reacciones ---
-func atacar(objetivo: Vector2) -> void:
-	if atacando:
-		return
-	atacando = true
-	var inicio := position
-	var destino := inicio + (objetivo - global_position).normalized() * 60.0
-	var tw := create_tween()
-	tw.tween_property(self, "position", destino, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(self, "scale", Vector2(1.25, 1.25), 0.18)
-	tw.tween_property(self, "position", inicio, 0.35).set_trans(Tween.TRANS_SINE)
-	tw.parallel().tween_property(self, "scale", Vector2.ONE, 0.35)
-	await tw.finished
-	atacando = false
-
-
+# huye igual que las demás pero además se encoge
 func huir() -> void:
-	var tw := create_tween().set_parallel(true)
-	tw.tween_property(self, "position:x", position.x - 260, 0.9)
-	tw.tween_property(self, "modulate:a", 0.0, 0.9)
-	tw.tween_property(self, "scale", Vector2(0.4, 0.4), 0.9)
+	super()
+	create_tween().tween_property(self, "scale", Vector2(0.4, 0.4), 0.9)
