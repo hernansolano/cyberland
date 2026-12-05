@@ -11,7 +11,7 @@
 @afiliacion: Ciudad de Panamá, Panamá
 @correo: tiphany.diaz@utp.ac.pa
 @correo: maria.ferrer@utp.ac.pa
-@correo: esteban.pinto@utp.ac.pa
+@correo: esteban.pinto1@utp.ac.pa
 @correo: hernan.solano@utp.ac.pa
 
 @resumen: Los estudiantes de 10 a 17 años usan internet a diario, pero pocas veces practican cómo reconocer un mensaje fraudulento, proteger sus cuentas o actuar ante el acoso. Este artículo presenta CyberLand: Aventura en la Red, un videojuego educativo bidimensional desarrollado en Godot Engine 4.7.2 en el que el jugador guía a Byte, un robot guardián, por seis niveles con 27 retos de tres opciones sobre phishing, contraseñas y privacidad, ciberacoso, redes inalámbricas y sesiones, y respuesta a incidentes. Cada decisión segura suma puntos, hace huir a la amenaza, libera un objeto coleccionable y hace avanzar al personaje; cada error cuesta una vida y muestra una pista. Se siguió un enfoque exploratorio e iterativo en siete fases, desde el concepto y un prototipo revisado por el docente hasta la versión final. El juego implementa las escenas de inicio, selección, carga, juego, transición, pausa y créditos, con animaciones mediante Tween y AnimationPlayer y física con Area2D, StaticBody2D y RigidBody2D. Los 20 casos de prueba internos se cumplieron. La evaluación del aprendizaje con estudiantes del público objetivo queda como trabajo futuro, con un instrumento ya diseñado.
