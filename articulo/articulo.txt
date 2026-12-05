@@ -73,7 +73,7 @@ Se trabajó de forma iterativa en las siete fases de la {tab:fases}, planificada
 
 == Herramientas e Instrumentos {#herramientas}
 
-El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL Compatibility para que funcione en computadoras escolares sin tarjeta gráfica dedicada. La portada, el logotipo, los fondos y el mapa se diseñaron como gráficos vectoriales (SVG) y se exportaron a PNG; los personajes, amenazas y escenarios se dibujaron dentro de Godot con nodos Polygon2D y Line2D y con la función _draw(). El código se gestionó con Git y GitHub. Como instrumentos se usaron una lista de 20 casos de prueba con resultado esperado y una encuesta de cinco afirmaciones en escala de 1 a 5 y dos preguntas abiertas, preparada para la evaluación con jugadores.
+El juego se construyó con Godot Engine 4.7.2 y GDScript, con el renderizador GL Compatibility para que funcione en computadoras escolares sin tarjeta gráfica dedicada. La portada, el logotipo, los fondos y el mapa se diseñaron como gráficos vectoriales (SVG) y se exportaron a PNG; los personajes, amenazas y escenarios se dibujaron dentro de Godot con nodos Polygon2D y Line2D y con la función _draw(). El código se gestionó con Git y GitHub. Para distribuir el juego se eligió itch.io, donde se publica la versión para Windows: publicar es gratuito, acepta directamente las exportaciones de Godot, permite descargar el juego sin crear una cuenta y la página puede mantenerse privada mientras se prueba. Como instrumentos se usaron una lista de 20 casos de prueba con resultado esperado y una encuesta de cinco afirmaciones en escala de 1 a 5 y dos preguntas abiertas, preparada para la evaluación con jugadores.
 
 = Desarrollo de la Propuesta {#desarrollo}
 
@@ -183,7 +183,7 @@ La revisión del prototipo por parte del docente mejoró el diseño: tres opcion
 - Ampliar el banco de retos y presentarlos en orden aleatorio para que cada partida sea distinta.
 - Agregar efectos de sonido para el acierto, el error y la recolección, y lectura en voz alta de las preguntas para apoyar a quienes tienen dificultades de lectura.
 - Añadir mecánicas de movimiento controlado y temporizadores en retos opcionales, sin aumentar la carga cognitiva de las preguntas principales.
-- Exportar el juego a la web para que pueda usarse en el aula sin instalación.
+- Publicar en itch.io una versión web del juego, para que pueda usarse en el aula desde el navegador sin instalación.
 
 =* Reconocimientos
 
