@@ -7,8 +7,29 @@
 [ext_resource type="PackedScene" path="res://escenas/objetos/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/arco_salida.tscn" id="6_arco"]
 [ext_resource type="PackedScene" path="res://escenas/menus/pausa.tscn" id="7_pausa"]
-[ext_resource type="Texture2D" path="res://assets/fondos/ciudad.svg" id="8_fondo"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/cartel.tscn" id="9_cartel"]
+[ext_resource type="Texture2D" path="res://assets/fondos/ciudad/avenida_calle.svg" id="10_z2pau"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/car_black_3.png" id="11_cfwnd"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/car_red_2.png" id="12_uhx11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/car_red_5.png" id="13_daqx6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/car_yellow_1.png" id="14_40ekc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/car_green_5.png" id="15_zvcm8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/car_black_2.png" id="16_pq9j2"]
+[ext_resource type="Texture2D" path="res://assets/fondos/ciudad/acera_faroles.svg" id="17_1f120"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/barrel_red.png" id="18_q832i"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/cone_straight.png" id="19_4ibud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/tires_red.png" id="20_5jplo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/barrel_blue.png" id="21_k6nx0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/tree_small.png" id="22_xey8g"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/racing/tree_large.png" id="23_0tmai"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/scifi/scifiStructure_05.png" id="24_69u3r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/scifi/scifiStructure_06.png" id="25_u8j21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/scifi/scifiStructure_07.png" id="26_y8ra1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/scifi/scifiStructure_04.png" id="27_3ot1t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/scifi/scifiStructure_09.png" id="28_nneid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/scifi/scifiStructure_10.png" id="29_5noa6"]
+[ext_resource type="Texture2D" path="res://assets/fondos/ciudad/plaza_piso.svg" id="30_zfxam"]
+[ext_resource type="Texture2D" path="res://assets/fondos/ciudad/horizonte_cielo.svg" id="31_werti"]
 
 [node name="Nivel" type="Node2D"]
 script = ExtResource("1_nivel")
@@ -17,9 +38,228 @@ objeto_premio = "senal"
 nombre_objeto = "Señales"
 mundo = "ciudad"
 
-[node name="Mundo" type="Sprite2D" parent="."]
+[node name="Mundo" type="Node2D" parent="."]
+
+[node name="Avenida" type="Node2D" parent="Mundo"]
+
+[node name="Calle" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(-300, -1582)
+texture = ExtResource("10_z2pau")
+centered = false
+
+[node name="Carro" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(456, -635)
+rotation = 3.1415927
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("11_cfwnd")
+
+[node name="Carro2" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(772, -625)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("12_uhx11")
+
+[node name="Carro3" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(1086, -641)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("13_daqx6")
+
+[node name="Carro4" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(456, -1175)
+rotation = 3.1415927
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("14_40ekc")
+
+[node name="Carro5" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(772, -1165)
+scale = Vector2(0.83, 0.83)
+texture = ExtResource("15_zvcm8")
+
+[node name="Carro6" type="Sprite2D" parent="Mundo/Avenida"]
+position = Vector2(1086, -1181)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("16_pq9j2")
+
+[node name="Acera" type="Node2D" parent="Mundo"]
+
+[node name="Faroles" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(204, -1516)
+texture = ExtResource("17_1f120")
+centered = false
+
+[node name="Barril" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(118, -60)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("18_q832i")
+
+[node name="Cono" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(117, -240)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("19_4ibud")
+
+[node name="Llantas" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(63, -420)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("20_5jplo")
+
+[node name="Barril2" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(64, -600)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("21_k6nx0")
+
+[node name="Arbol" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(102, -780)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("22_xey8g")
+
+[node name="Llantas2" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(105, -960)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("20_5jplo")
+
+[node name="Arbol2" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(74, -1140)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("22_xey8g")
+
+[node name="Arbol3" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(56, -1320)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("23_0tmai")
+
+[node name="Barril3" type="Sprite2D" parent="Mundo/Acera"]
+position = Vector2(100, -1500)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("21_k6nx0")
+
+[node name="Edificios" type="Node2D" parent="Mundo"]
+
+[node name="Edificio" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-223, -1495)
+scale = Vector2(1.47, 1.47)
+texture = ExtResource("24_69u3r")
+
+[node name="Edificio2" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-223, -1304)
+scale = Vector2(1.93, 1.93)
+texture = ExtResource("25_u8j21")
+
+[node name="Edificio3" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-227, -1097)
+scale = Vector2(1.94, 1.94)
+texture = ExtResource("26_y8ra1")
+
+[node name="Edificio4" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-135, -895)
+scale = Vector2(1.62, 1.62)
+texture = ExtResource("27_3ot1t")
+
+[node name="Edificio5" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-149, -699)
+scale = Vector2(2.14, 2.14)
+texture = ExtResource("28_nneid")
+
+[node name="Edificio6" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-270, -497)
+scale = Vector2(1.72, 1.72)
+texture = ExtResource("24_69u3r")
+
+[node name="Edificio7" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-106, -303)
+scale = Vector2(1.45, 1.45)
+texture = ExtResource("27_3ot1t")
+
+[node name="Edificio8" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-234, -128)
+scale = Vector2(1.43, 1.43)
+texture = ExtResource("24_69u3r")
+
+[node name="Edificio9" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(-138, 73)
+scale = Vector2(2.16, 2.16)
+texture = ExtResource("26_y8ra1")
+
+[node name="Edificio10" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1433, -1484)
+scale = Vector2(1.89, 1.89)
+texture = ExtResource("25_u8j21")
+
+[node name="Edificio11" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1427, -1277)
+scale = Vector2(1.73, 1.73)
+texture = ExtResource("29_5noa6")
+
+[node name="Edificio12" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1320, -1076)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("26_y8ra1")
+
+[node name="Edificio13" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1512, -882)
+scale = Vector2(1.84, 1.84)
+texture = ExtResource("25_u8j21")
+
+[node name="Edificio14" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1544, -694)
+scale = Vector2(1.46, 1.46)
+texture = ExtResource("27_3ot1t")
+
+[node name="Edificio15" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1478, -489)
+scale = Vector2(2.58, 2.58)
+texture = ExtResource("28_nneid")
+
+[node name="Edificio16" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1549, -274)
+scale = Vector2(2.1, 2.1)
+texture = ExtResource("28_nneid")
+
+[node name="Edificio17" type="Sprite2D" parent="Mundo/Edificios"]
+position = Vector2(1555, -64)
+scale = Vector2(2.52, 2.52)
+texture = ExtResource("28_nneid")
+
+[node name="Plaza" type="Node2D" parent="Mundo"]
+
+[node name="Piso" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(-300, -10)
+texture = ExtResource("30_zfxam")
+centered = false
+
+[node name="Arbol" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(70, 100)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("23_0tmai")
+
+[node name="Arbol2" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(210, 100)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("23_0tmai")
+
+[node name="Arbol3" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(1070, 100)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("23_0tmai")
+
+[node name="Arbol4" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(1210, 100)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("23_0tmai")
+
+[node name="Cono" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(140, 130)
+scale = Vector2(0.77, 0.77)
+texture = ExtResource("19_4ibud")
+
+[node name="Barril" type="Sprite2D" parent="Mundo/Plaza"]
+position = Vector2(1140, 130)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("21_k6nx0")
+
+[node name="Horizonte" type="Node2D" parent="Mundo"]
+
+[node name="Cielo" type="Sprite2D" parent="Mundo/Horizonte"]
 position = Vector2(-300, -2240)
-texture = ExtResource("8_fondo")
+texture = ExtResource("31_werti")
 centered = false
 
 [node name="Cartel" parent="." instance=ExtResource("9_cartel")]

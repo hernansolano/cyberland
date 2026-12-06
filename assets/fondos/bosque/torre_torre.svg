@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="576" viewBox="-300 -2069 1880 576">
+<defs><radialGradient id="torre" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#d4ff5c" stop-opacity="0.55"/><stop offset="0.5" stop-color="#d4ff5c" stop-opacity="0.18"/><stop offset="1" stop-color="#d4ff5c" stop-opacity="0"/></radialGradient></defs>
+<path d="M640 -1630 L640 -1920 M600 -1630 L640 -1840 L680 -1630" fill="none" opacity="1.0" stroke="#9aa6b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M612.5 -1948 A34 34 0 0 1 667.5 -1948" fill="none" opacity="0.65" stroke="#d4ff5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M591.5 -1963.3 A60 60 0 0 1 688.5 -1963.3" fill="none" opacity="0.65" stroke="#d4ff5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570.4 -1978.5 A86 86 0 0 1 709.6 -1978.5" fill="none" opacity="0.65" stroke="#d4ff5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="640" cy="-1928" r="50" fill="url(#torre)" opacity="1.0"/>
+<circle cx="640" cy="-1928" r="12" fill="#d4ff5c" opacity="1.0"/>
+<rect x="-300" y="-1635" width="1880" height="140" rx="0" fill="#1f4a2c" opacity="1.0"/>
+<rect x="-300" y="-1552" width="1880" height="16" rx="0" fill="#6ef0b4" opacity="1.0"/>
+</svg>

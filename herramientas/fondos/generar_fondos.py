@@ -1,39 +1,49 @@
-# Genera los fondos de los seis niveles como SVG en assets/fondos/.
-# No forma parte del juego: Godot importa los .svg directamente.
+# Arma los escenarios de los seis niveles como nodos dentro de sus escenas (escenas/niveles/nivel_*.tscn).
+# No forma parte del juego. Se usó para pasar los fondos, que antes eran una sola imagen SVG por nivel,
+# a nodos de Godot: cada árbol, casa, barco o carro es su propio Sprite2D, las baldosas van en un
+# TileMapLayer y solo lo liso (agua, caminos, cielo) queda como un SVG pequeño. Ver escena_godot.py.
+# Después de esa pasada, los escenarios se retocan a mano en el editor de Godot.
+# OJO: volver a correrlo reemplaza el nodo Mundo de las seis escenas (y lo que se haya retocado en él).
 # Uso: py herramientas/fondos/generar_fondos.py
 #
-# Los dibujos (árboles, barcos, casas, carros, etc.) son sprites libres de Kenney (kenney.nl, licencia CC0)
-# guardados en herramientas/fondos/kenney/. Cada sprite se mete una sola vez dentro del SVG y se reutiliza.
+# Los sprites son de Kenney (kenney.nl, licencia CC0), guardados en herramientas/fondos/kenney/;
+# el juego usa una copia en assets/sprites/kenney/.
 #
 # Las coordenadas son las mismas del nivel: y = 0 es el suelo de inicio y hacia arriba es negativo.
-# Cada fondo va de x = -300 a 1580 y de y = -(alto + 700) a 600.
+# Cada escenario va de x = -300 a 1580 y de y = -(alto + 700) a 600.
 # "alto" sale de la última fila del nivel: alto = -(y_ultima_fila - 310) - 80.
-import base64
-import io
 import math
 import os
 import random
 
-from PIL import Image
+import escena_godot
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-KENNEY = os.path.join(AQUI, "kenney")
-SALIDA = os.path.join(AQUI, "..", "..", "assets", "fondos")
+ESCENAS = os.path.join(AQUI, "..", "..", "escenas", "niveles")
 X0, ANCHO = -300, 1880
 IZQ, DER = 280, 1262  # bordes del camino: a la izquierda queda la orilla donde esperan las amenazas
 
 
 # ------------------------------------------------------------------ piezas básicas
 class Svg:
+    """Va anotando el escenario por capas: baldosas, dibujos vectoriales y sprites, en el orden en que se ven."""
+
     def __init__(self, alto):
         self.alto = alto
         self.top = -alto - 700
         self.defs = []
-        self.cuerpo = []
-        self.sprites = {}  # nombre -> (id, ancho, alto)
+        self.capas = []
+        self.pendientes = []  # sombra o brillo que se cuelga del próximo sprite
+
+    def capa(self, nombre, dibujo="Dibujo"):
+        """Empieza una capa nueva (un Node2D dentro de Mundo). Lo que se agregue después queda encima."""
+        self.capas.append({"nombre": nombre, "dibujo": dibujo, "vectores": [], "suelos": [], "sprites": []})
 
     def add(self, s):
-        self.cuerpo.append(s)
+        c = self.capas[-1]
+        if c["sprites"]:
+            c["tarde"] = c.get("tarde", 0) + 1  # dibujo que se pone debajo de sprites que iban antes
+        c["vectores"].append(s)
 
     def lineal(self, id_, paradas, vertical=True):
         x2, y2 = ("0", "1") if vertical else ("1", "0")
@@ -47,46 +57,35 @@ class Svg:
         return "url(#%s)" % id_
 
     def sprite(self, nombre):
-        """Mete el png una sola vez en <defs> (sin el borde transparente) y devuelve su id y su tamaño."""
-        if nombre not in self.sprites:
-            img = Image.open(os.path.join(KENNEY, nombre + ".png")).convert("RGBA")
-            img = img.crop(img.getchannel("A").getbbox())
-            w, h = img.size
-            png = io.BytesIO()
-            img.save(png, "PNG", optimize=True)
-            id_ = "s%d" % len(self.sprites)
-            datos = base64.b64encode(png.getvalue()).decode()
-            self.defs.append('<image id="%s" width="%d" height="%d" xlink:href="data:image/png;base64,%s"/>' % (id_, w, h, datos))
-            self.sprites[nombre] = (id_, w, h)
-        return self.sprites[nombre]
+        """Tamaño del dibujo del png (sin el borde transparente)."""
+        _, (x0, y0, x1, y1) = escena_godot.info(nombre)
+        return nombre, x1 - x0, y1 - y0
 
     def pon(self, nombre, x, y, alto=None, ancho=None, ancla="pie", voltear=False, giro=0, op=1.0):
         """Coloca un sprite. ancla "pie": (x, y) es el centro de abajo; "centro": el centro."""
-        id_, w, h = self.sprite(nombre)
+        _, w, h = self.sprite(nombre)
         k = (alto / h) if alto else (ancho / w) if ancho else 1.0
-        dy = -h if ancla == "pie" else -h / 2
-        t = "translate(%s %s)" % (f(x), f(y))
-        if giro:
-            t += " rotate(%s)" % f(giro)
-        t += " scale(%s %s)" % (f3(-k if voltear else k), f3(k))
-        t += " translate(%s %s)" % (f(-w / 2), f(dy))
-        self.add('<use xlink:href="#%s" transform="%s" opacity="%s"/>' % (id_, t, op))
+        self.capas[-1]["sprites"].append({"textura": nombre, "x": x, "y": y, "k": k, "ancla": ancla,
+                                          "voltear": voltear, "giro": giro, "op": op, "hijos": self.pendientes})
+        self.pendientes = []
         return w * k, h * k
 
-    def mosaico(self, nombres, x0, y0, x1, y1, lado, rng):
-        """Llena un rectángulo con baldosas (escogidas al azar de la lista)."""
-        y = y0
-        while y < y1:
-            x = x0
-            while x < x1:
-                self.pon(rng.choice(nombres), x + lado / 2, y + lado / 2, alto=lado + 1, ancla="centro")
-                x += lado
-            y += lado
+    def brillo(self, x, y, r, color):
+        """Resplandor redondo detrás del próximo sprite (queda como su hijo Brillo)."""
+        self.pendientes.append({"tipo": "brillo", "x": x, "y": y, "r": r, "color": color})
 
-    def texto(self):
-        h = 600 - self.top
-        return ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="%d" height="%d" viewBox="%d %d %d %d">\n'
-                '<defs>%s</defs>\n%s\n</svg>\n' % (ANCHO, h, X0, self.top, ANCHO, h, "\n".join(self.defs), "\n".join(self.cuerpo)))
+    def mosaico(self, nombres, x0, y0, x1, y1, lado, rng, nombre="Suelo"):
+        """Llena un rectángulo con baldosas (escogidas al azar de la lista): un TileMapLayer."""
+        celdas, j, y = [], 0, y0
+        while y < y1:
+            i, x = 0, x0
+            while x < x1:
+                celdas.append((i, j, rng.choice(nombres)))
+                x += lado
+                i += 1
+            y += lado
+            j += 1
+        self.capas[-1]["suelos"].append({"nombre": nombre, "x0": x0, "y0": y0, "lado": lado, "celdas": celdas})
 
 
 def f(v):
@@ -155,7 +154,8 @@ def resplandor(s, id_, color):
 
 
 def sombra(s, x, y, ancho, op=0.22):
-    s.add(elip(x, y, ancho / 2, ancho * 0.13, "#000000", op))
+    """Sombra ovalada debajo del próximo sprite (queda como su hijo Sombra)."""
+    s.pendientes.append({"tipo": "sombra", "x": x, "y": y, "rx": ancho / 2, "ry": ancho * 0.13, "op": op})
 
 
 def filas(alto):
@@ -219,8 +219,9 @@ def arbol(s, nombre, x, y, alto, voltear=False):
 # ------------------------------------------------------------------ tutorial: pradera con arroyo
 def practica(alto):
     s, rng = Svg(alto), random.Random(7)
+    s.capa("Pradera", "Terreno")
     pasto = ["tower/towerDefense_tile024", "tower/towerDefense_tile157", "tower/towerDefense_tile162"]
-    s.mosaico(pasto, X0, -alto - 100, X0 + ANCHO, 600, 112, rng)
+    s.mosaico(pasto, X0, -alto - 100, X0 + ANCHO, 600, 112, rng, "Pasto")
     # caminito de arena que sube por el centro
     pts = [(640 + math.sin(y / 230) * 120, y) for y in range(620, int(-alto) - 160, -60)]
     s.add(camino(suave(pts), stroke="#c99a52", sw=330))
@@ -247,6 +248,7 @@ def practica(alto):
     s.add(rect(536, y_p - 66, 10, 132, "#5c3618", rx=4))
     s.add(rect(734, y_p - 66, 10, 132, "#5c3618", rx=4))
     # flores, matas y piedras en los huecos y en la orilla
+    s.capa("Plantas")
     cosas = []
     for y in huecos(alto)[:1]:
         for x in range(300, 1260, 70):
@@ -265,15 +267,18 @@ def practica(alto):
         else:
             s.pon(rng.choice(ROCAS), x, y, alto=rng.uniform(26, 36))
     # árboles grandes en las orillas (fuera de donde está la amenaza)
+    s.capa("Arboles")
     for x, y in por_altura([(-220, -40), (-90, -250), (-240, -480), (30, -660), (1330, -60), (1460, -300), (1300, -560), (1480, -700)]):
         arbol(s, rng.choice(ARBOLES_VERDES), x, y, rng.uniform(190, 250), rng.random() < 0.5)
     # suelo de inicio con un jardín
+    s.capa("Jardin")
     for x in range(-280, 1580, 36):
         if abs(x - 640) > 220:
             s.pon(rng.choice(FLORES), x + rng.uniform(-8, 8), rng.uniform(70, 130), alto=rng.uniform(30, 40))
     for x, y in [(70, 210), (1220, 220)]:
         arbol(s, rng.choice(ARBOLES_VERDES), x, y, 230)
     # cielo, colinas y salida
+    s.capa("Horizonte", "Cielo")
     cielo = s.lineal("cielo", [(0, "#62b8ff", 1), (1, "#d9f3ff", 1)])
     s.add(rect(X0, s.top, ANCHO, 640, cielo))
     s.add(circ(1150, -alto - 520, 120, resplandor(s, "sol", "#fff59d")))
@@ -291,6 +296,7 @@ def practica(alto):
 # ------------------------------------------------------------------ nivel 1: río al atardecer
 def rio(alto):
     s, rng = Svg(alto), random.Random(21)
+    s.capa("Rio", "Agua")
     agua = s.lineal("agua", [(0, "#14b3ad", 1), (1, "#0b8e90", 1)])
     centro = s.lineal("centro", [(0, "#ffffff", 0), (0.5, "#ffffff", 0.14), (1, "#ffffff", 0)], vertical=False)
     s.add(rect(X0, -alto - 40, ANCHO, alto + 80, agua))
@@ -301,6 +307,7 @@ def rio(alto):
         w = rng.uniform(20, 70)
         s.add(camino("M%s %s q%s -5 %s 0" % (f(x), f(y), f(w / 2), f(w)), stroke="#ffb38a" if i % 2 == 0 else "#ffffff", sw=3, op=round(rng.uniform(0.3, 0.6), 2)))
     # en los huecos: botes, rocas con algas, hojas flotando y troncos
+    s.capa("Barcos")
     for k, y in enumerate(huecos(alto)):
         xs = [rng.uniform(340, 560), rng.uniform(700, 900), rng.uniform(1020, 1200)]
         rng.shuffle(xs)
@@ -312,6 +319,7 @@ def rio(alto):
         for _ in range(3):
             s.pon("pirate/" + rng.choice(["tile_70", "tile_71", "tile_72"]), xs[2] + rng.uniform(-40, 40), y + rng.uniform(-30, 30), alto=rng.uniform(44, 60), ancla="centro", giro=rng.uniform(0, 360))
     # playas de arena a los lados
+    s.capa("Orillas", "Arena")
     arena = s.lineal("arena", [(0, "#ffe3a3", 1), (1, "#f2c77e", 1)], vertical=False)
     orillas(s, rng, arena, "#ffffff", 14)
     for _ in range(int(alto / 2)):  # granitos de arena
@@ -338,6 +346,7 @@ def rio(alto):
     for x, y in por_altura([(-230, -100), (-120, -620), (-250, -900), (-140, -1350), (40, -1520)]):
         arbol(s, rng.choice(ARBOLES_VERDES), x, y, rng.uniform(190, 240), rng.random() < 0.5)
     # playa de inicio
+    s.capa("Playa", "Arena")
     playa = s.lineal("playa", [(0, "#ffe3a3", 1), (1, "#e9b56c", 1)])
     borde = [(x, 4 + math.sin(x / 110) * 8) for x in range(-300, 1601, 50)]
     s.add(camino(suave([(X0, 600), (X0, 4)] + borde + [(1580, 600)], True), playa))
@@ -348,6 +357,7 @@ def rio(alto):
         if abs(x - 640) > 220:
             s.pon(rng.choice(ROCAS + MATAS), x + rng.uniform(-30, 30), rng.uniform(80, 140), alto=rng.uniform(30, 42))
     # cielo del atardecer con sol, colinas y aves
+    s.capa("Horizonte", "Cielo")
     cielo = s.lineal("cielo", [(0, "#ff6b4a", 1), (0.45, "#ffa585", 1), (0.8, "#ffc6c0", 1), (1, "#f7a8c4", 1)])
     s.add(rect(X0, s.top, ANCHO, 700, cielo))
     s.add(circ(640, -alto - 150, 240, resplandor(s, "sol", "#ffd166")))
@@ -370,8 +380,9 @@ def rio(alto):
 def castillo(alto):
     s, rng = Svg(alto), random.Random(5)
     # pasto afuera y patio de piedra adentro
-    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, -alto - 100, X0 + ANCHO, 40, 96, rng)
-    s.mosaico(["medieval/medievalTile_01", "medieval/medievalTile_02"], IZQ, -alto - 100, DER, 40, 96, rng)
+    s.capa("Patio", "Murallas")
+    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, -alto - 100, X0 + ANCHO, 40, 96, rng, "Pasto")
+    s.mosaico(["medieval/medievalTile_01", "medieval/medievalTile_02"], IZQ, -alto - 100, DER, 40, 96, rng, "Piedra")
     # alfombra real con rombos dorados
     s.add(rect(690, -alto - 40, 170, alto + 80, "#7b2fbf"))
     s.add(rect(698, -alto - 40, 7, alto + 80, "#f2c94c"))
@@ -392,9 +403,10 @@ def castillo(alto):
             for a in range(8):
                 ang = a * math.tau / 8
                 s.add(rect(x + math.cos(ang) * 34 - 6, y + math.sin(ang) * 34 - 6, 12, 12, "#c3c8d8", rx=2))
-            s.add(circ(x, y, 70, resplandor(s, "luz%d%d" % (k, x), "#ffb703")))
+            s.brillo(x, y, 70, "#ffb703")
             s.pon("medieval/medievalEnvironment_20", x, y + 14, alto=40)
     # en los huecos: barriles, estatuas, puestos y gente del pueblo
+    s.capa("Mercado")
     puestos = ["medieval/medievalStructure_07", "medieval/medievalStructure_22", "medieval/medievalStructure_12"]
     for y in huecos(alto):
         for x in [rng.uniform(330, 520), rng.uniform(930, 1180)]:
@@ -402,6 +414,7 @@ def castillo(alto):
         for _ in range(4):
             s.pon("medieval/medievalUnit_%02d" % rng.randint(1, 24), rng.uniform(320, 1220), y + rng.uniform(-30, 40), alto=40)
     # afuera: casas, molinos, bosque y rocas
+    s.capa("Afueras")
     casas = ["medieval/medievalStructure_%02d" % n for n in [9, 16, 17, 18, 19, 20, 21, 23]]
     cosas = orilla_izq(rng, alto, 26) + orilla_der(rng, alto, 20)
     for x, y in por_altura(cosas):
@@ -417,12 +430,14 @@ def castillo(alto):
     for y in range(-300, int(-alto), -500):
         s.pon("medieval/medievalStructure_02", 40, y, alto=110)
     # entrada: pasto con un camino de piedra hasta el portón
-    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, 0, X0 + ANCHO, 600, 96, rng)
-    s.mosaico(["medieval/medievalTile_01", "medieval/medievalTile_02"], 448, 0, 832, 600, 96, rng)
+    s.capa("Entrada", "Borde")
+    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, 0, X0 + ANCHO, 600, 96, rng, "Pasto")
+    s.mosaico(["medieval/medievalTile_01", "medieval/medievalTile_02"], 448, 0, 832, 600, 96, rng, "Camino")
     s.add(rect(X0, -10, ANCHO, 20, "#c9a7ff"))
     for x in [70, 1210]:
         s.pon("medieval/medievalStructure_06", x, 200, alto=170)
     # cielo del anochecer, luna y el castillo al fondo
+    s.capa("Horizonte", "Cielo")
     cielo = s.lineal("cielo", [(0, "#24104a", 1), (0.6, "#7a3d9a", 1), (1, "#ff9a8b", 1)])
     s.add(rect(X0, s.top, ANCHO, 700, cielo))
     estrellas(s, rng, 70, s.top + 20, -alto - 380, "#fff8d6")
@@ -441,7 +456,8 @@ def castillo(alto):
         s.add(circ(x, -alto - 302, 54, resplandor(s, "ventana%d" % x, "#ffd166")))
         s.add(rect(x - 2, -alto - 560, 4, 60, "#ffffff"))
         s.add(poli([(x + 2, -alto - 560), (x + 42, -alto - 548), (x + 2, -alto - 536)], "#f2c94c"))
-    s.mosaico(["medieval/medievalTile_01", "medieval/medievalTile_02"], X0, -alto - 95, X0 + ANCHO, -alto + 40, 96, rng)
+    s.capa("Salida", "Borde")
+    s.mosaico(["medieval/medievalTile_01", "medieval/medievalTile_02"], X0, -alto - 95, X0 + ANCHO, -alto + 40, 96, rng, "Piedra")
     s.add(rect(X0, -alto - 12, ANCHO, 16, "#c9a7ff"))
     return s
 
@@ -449,6 +465,7 @@ def castillo(alto):
 # ------------------------------------------------------------------ nivel 3: ciudad al anochecer
 def ciudad(alto):
     s, rng = Svg(alto), random.Random(33)
+    s.capa("Avenida", "Calle")
     # aceras de baldosas y avenida
     s.add(rect(X0, -alto - 40, ANCHO, alto + 80, "#9fb3c8"))
     for y in range(int(-alto) - 40, 40, 48):
@@ -472,6 +489,7 @@ def ciudad(alto):
             s.pon(rng.choice(carros), 772, y + 10, alto=100, ancla="centro")
             s.pon(rng.choice(carros), 1086, y - 6, alto=100, ancla="centro")
     # a la izquierda: árboles, faroles y bancas sobre la acera
+    s.capa("Acera", "Faroles")
     for y in range(-60, int(-alto), -180):
         if rng.random() < 0.5:
             s.pon("racing/tree_" + rng.choice(["large", "small"]), rng.uniform(30, 110), y, alto=rng.uniform(90, 120), ancla="centro")
@@ -483,6 +501,7 @@ def ciudad(alto):
             s.add(circ(x, y, 64, resplandor(s, "farol%d%d" % (k, x), "#bff0ff")))
             s.add(circ(x, y, 9, "#e8fbff"))
     # edificios a los dos lados (techos vistos desde arriba)
+    s.capa("Edificios")
     techos = ["scifi/scifiStructure_%02d" % n for n in [4, 5, 6, 7, 8, 9, 10]]
     for lado in [(-300, -60), (1300, 1580)]:
         y = -alto - 40
@@ -492,6 +511,7 @@ def ciudad(alto):
             s.pon(rng.choice(techos), x, y + h, alto=h * 1.05)
             y += h
     # plaza de inicio
+    s.capa("Plaza", "Piso")
     s.add(rect(X0, 0, ANCHO, 600, "#26476e"))
     for y in range(14, 600, 46):
         for x in range(-300, 1580, 92):
@@ -503,6 +523,7 @@ def ciudad(alto):
     for x in [140, 1140]:
         s.pon("racing/" + rng.choice(["barrel_blue", "cone_straight"]), x, 130, alto=34, ancla="centro")
     # cielo, edificios del fondo y antena
+    s.capa("Horizonte", "Cielo")
     cielo = s.lineal("cielo", [(0, "#122a5c", 1), (0.6, "#2c67b5", 1), (1, "#ffb27a", 1)])
     s.add(rect(X0, s.top, ANCHO, 700, cielo))
     estrellas(s, rng, 40, s.top + 20, -alto - 450)
@@ -532,7 +553,8 @@ def ciudad(alto):
 # ------------------------------------------------------------------ nivel 4: bosque al anochecer
 def bosque(alto):
     s, rng = Svg(alto), random.Random(44)
-    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, -alto - 100, X0 + ANCHO, 40, 96, rng)
+    s.capa("Bosque", "Sendero")
+    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, -alto - 100, X0 + ANCHO, 40, 96, rng, "Pasto")
     # sendero de tierra
     pts = [(775 + math.sin(y / 260) * 90, y) for y in range(80, int(-alto) - 100, -60)]
     s.add(camino(suave(pts), stroke="#7a5230", sw=500))
@@ -550,17 +572,19 @@ def bosque(alto):
         for k in range(8):
             s.add(circ(a[0] + (b[0] - a[0]) * k / 7, a[1] + (b[1] - a[1]) * k / 7, 6, "#6ef0b4", 0.6))
     # en los huecos: troncos, hongos que brillan y flores
+    s.capa("Claros")
     for k, y in enumerate(huecos(alto)):
         s.pon("medieval/medievalEnvironment_05", rng.uniform(380, 560), y + 20, ancho=110)
         for _ in range(4):
             x = rng.uniform(320, 1220)
-            s.add(circ(x, y - 12, 34, resplandor(s, "hongo%d%d" % (k, int(x)), "#c77dff")))
+            s.brillo(x, y - 12, 34, "#c77dff")
             s.pon("scifi/scifiEnvironment_%02d" % rng.choice([18, 19, 19]), x, y + 10, alto=rng.uniform(44, 64))
         for _ in range(3):
             s.pon(rng.choice(FLORES), rng.uniform(320, 1220), y + rng.uniform(-30, 40), alto=30)
         for x in [rng.uniform(300, 420), rng.uniform(1150, 1240)]:
             arbol(s, rng.choice(ARBOLES_VERDES + ARBOLES_OTONO), x, y + 50, rng.uniform(110, 130), rng.random() < 0.5)
     # árboles a los lados, verdes y de otoño
+    s.capa("Arboles")
     cosas = orilla_izq(rng, alto, 26) + orilla_der(rng, alto, 30)
     for x, y in por_altura(cosas):
         if 60 < x < 260 and rng.random() < 0.6:
@@ -570,6 +594,7 @@ def bosque(alto):
     for y in range(-200, int(-alto), -300):
         s.pon(rng.choice(MATAS), DER + 20, y, alto=46)
     # antenas pequeñas
+    s.capa("Luces", "Luces")
     for y in range(-260, int(-alto), -300):
         for x in [40, 1240]:
             s.add(camino("M%s %s l-14 0 l14 -60 l14 60 z" % (f(x), f(y)), stroke="#9aa6b8", sw=3))
@@ -581,7 +606,8 @@ def bosque(alto):
         s.add(circ(x, y, 10, "#d4ff5c", 0.18))
         s.add(circ(x, y, 2.5, "#eaffb0"))
     # claro de inicio
-    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, 0, X0 + ANCHO, 600, 96, rng)
+    s.capa("Inicio", "Tinte")
+    s.mosaico(["medieval/medievalTile_57", "medieval/medievalTile_58"], X0, 0, X0 + ANCHO, 600, 96, rng, "Pasto")
     s.add(rect(X0, 0, ANCHO, 600, "#1b1450", 0.28))
     s.add(rect(X0, -8, ANCHO, 16, "#6ef0b4"))
     for x in [70, 210, 1070, 1210]:
@@ -591,6 +617,7 @@ def bosque(alto):
         if abs(x - 640) > 200:
             s.pon(rng.choice(FLORES + HIERBAS), x, rng.uniform(60, 130), alto=30)
     # cielo con aurora, pinos y la antena grande
+    s.capa("Horizonte", "Cielo")
     cielo = s.lineal("cielo", [(0, "#05101c", 1), (1, "#163450", 1)])
     s.add(rect(X0, s.top, ANCHO, 700, cielo))
     estrellas(s, rng, 80, s.top + 20, -alto - 250)
@@ -600,6 +627,7 @@ def bosque(alto):
     for i in range(22):
         x = -300 + i * 88 + rng.uniform(-10, 10)
         s.pon(rng.choice(PINOS + ["foliage/foliagePack_012"]), x, -alto - 70, alto=rng.uniform(160, 240))
+    s.capa("Torre", "Torre")
     s.add(camino("M640 %s L640 %s M600 %s L640 %s L680 %s" % (f(-alto - 90), f(-alto - 380), f(-alto - 90), f(-alto - 300), f(-alto - 90)), stroke="#9aa6b8", sw=6))
     for r in [34, 60, 86]:
         a1, a2 = -math.pi * 0.8, -math.pi * 0.2
@@ -618,7 +646,8 @@ def nucleo(alto):
     s, rng = Svg(alto), random.Random(55)
     oro = "#ffcf3f"
     # suelo rojizo con cristales afuera y piso de metal con circuitos adentro
-    s.mosaico(["scifi/scifiTile_41", "scifi/scifiTile_42"], X0, -alto - 100, X0 + ANCHO, 40, 96, rng)
+    s.capa("Piso", "Circuitos")
+    s.mosaico(["scifi/scifiTile_41", "scifi/scifiTile_42"], X0, -alto - 100, X0 + ANCHO, 40, 96, rng, "Suelo")
     centro = s.lineal("centro", [(0, "#241b06", 1), (0.5, "#33280c", 1), (1, "#241b06", 1)], vertical=False)
     s.add(rect(IZQ, -alto - 40, DER - IZQ, alto + 80, centro))
     for x in range(IZQ, DER + 1, 62):
@@ -639,13 +668,15 @@ def nucleo(alto):
     s.add(rect(IZQ - 6, -alto - 40, 12, alto + 80, oro))
     s.add(rect(DER - 6, -alto - 40, 12, alto + 80, oro))
     # en los huecos: robots trabajando, cajas y chips encendidos
+    s.capa("Taller")
     for k, y in enumerate(huecos(alto)):
         for x in [rng.uniform(330, 520), rng.uniform(950, 1200)]:
-            s.add(circ(x, y, 60, resplandor(s, "chip%d%d" % (k, int(x)), oro)))
+            s.brillo(x, y, 60, oro)
             s.pon("scifi/scifiStructure_%02d" % rng.choice([2, 3, 11, 14, 15]), x, y + 40, alto=70)
         for _ in range(3):
             s.pon("scifi/scifiUnit_%02d" % rng.choice([1, 2, 3, 4, 5, 12, 13, 14, 15, 16]), rng.uniform(330, 1200), y + rng.uniform(-30, 40), alto=42)
     # afuera: edificios, cristales y plantas
+    s.capa("Afueras")
     edificios = ["scifi/scifiStructure_%02d" % n for n in [4, 5, 6, 7, 8, 9, 10]]
     cosas = orilla_izq(rng, alto, 26) + orilla_der(rng, alto, 22)
     for x, y in por_altura(cosas):
@@ -656,12 +687,13 @@ def nucleo(alto):
             s.pon(rng.choice(edificios), x, y, alto=rng.uniform(110, 140))
         elif r < 0.75:
             nombre = "scifi/scifiEnvironment_%02d" % rng.choice([9, 10, 11, 12, 13])
-            s.add(circ(x, y - 30, 50, resplandor(s, "cristal%d%d" % (int(x), int(y)), "#7fe3ff")))
+            s.brillo(x, y - 30, 50, "#7fe3ff")
             s.pon(nombre, x, y, alto=rng.uniform(70, 96))
         else:
             s.pon("scifi/scifiEnvironment_%02d" % rng.choice([4, 5, 14, 15, 17]), x, y, alto=rng.uniform(50, 76))
     # piso de inicio
-    s.mosaico(["scifi/scifiTile_41", "scifi/scifiTile_42"], X0, 0, X0 + ANCHO, 600, 96, rng)
+    s.capa("Inicio", "Plataforma")
+    s.mosaico(["scifi/scifiTile_41", "scifi/scifiTile_42"], X0, 0, X0 + ANCHO, 600, 96, rng, "Suelo")
     s.add(rect(400, 0, 480, 600, "#2f240a"))
     for y in range(20, 600, 60):
         s.add(rect(400, y, 480, 2, "#4a3a10"))
@@ -669,9 +701,10 @@ def nucleo(alto):
     s.add(rect(880, 0, 6, 600, oro))
     s.add(rect(X0, -8, ANCHO, 16, oro))
     for x in [70, 210, 1070, 1210]:
-        s.add(circ(x, 90, 56, resplandor(s, "base%d" % x, "#fff1a8")))
+        s.brillo(x, 90, 56, "#fff1a8")
         s.pon("scifi/scifiStructure_%02d" % rng.choice([1, 12, 16]), x, 130, alto=80)
     # el núcleo brillante
+    s.capa("Horizonte", "Nucleo")
     cielo = s.lineal("cielo", [(0, "#0b0802", 1), (1, "#2a1f07", 1)])
     s.add(rect(X0, s.top, ANCHO, 700, cielo))
     c = (640, -alto - 330)
@@ -686,9 +719,11 @@ def nucleo(alto):
     s.add(circ(c[0], c[1], 16, "#fff8d6"))
     for _ in range(60):
         s.add(rect(rng.uniform(-280, 1560), rng.uniform(s.top + 20, -alto - 120), 4, 4, "#ffe08a", round(rng.uniform(0.3, 0.8), 2)))
+    s.capa("Torres")
     for x in [150, 380, 900, 1130]:
-        s.add(circ(x, -alto - 150, 60, resplandor(s, "torre%d" % x, "#7fe3ff")))
+        s.brillo(x, -alto - 150, 60, "#7fe3ff")
         s.pon("scifi/scifiStructure_%02d" % rng.choice([4, 5, 10]), x, -alto - 80, alto=150)
+    s.capa("Salida", "Borde")
     s.add(rect(X0, -alto - 95, ANCHO, 140, "#241b07"))
     s.add(rect(X0, -alto - 12, ANCHO, 16, oro))
     return s
@@ -698,11 +733,17 @@ def nucleo(alto):
 FONDOS = {"practica": (practica, 730), "rio": (rio, 1540), "castillo": (castillo, 1540),
           "ciudad": (ciudad, 1540), "bosque": (bosque, 1540), "nucleo": (nucleo, 1540)}
 
+ESCENA = {"practica": "nivel_tutorial", "rio": "nivel_1", "castillo": "nivel_2",
+          "ciudad": "nivel_3", "bosque": "nivel_4", "nucleo": "nivel_5"}
+
 if __name__ == "__main__":
-    os.makedirs(SALIDA, exist_ok=True)
-    for nombre, (funcion, alto) in FONDOS.items():
-        s = funcion(alto)
-        ruta = os.path.join(SALIDA, nombre + ".svg")
-        with open(ruta, "w", encoding="utf-8", newline="\n") as a:
-            a.write(s.texto())
-        print(nombre, "sprites:", len(s.sprites), "elementos:", len(s.cuerpo), "kb:", os.path.getsize(ruta) // 1024)
+    mundos = {nombre: funcion(alto) for nombre, (funcion, alto) in FONDOS.items()}
+    escena_godot.preparar_baldosas(mundos.values())
+    for nombre, s in mundos.items():
+        limite = (X0, s.top, X0 + ANCHO, 600)
+        ruta = os.path.join(ESCENAS, ESCENA[nombre] + ".tscn")
+        n = escena_godot.escribir_escena(ruta, nombre, s, limite)
+        for c in s.capas:
+            if c.get("tarde"):
+                print("   aviso:", c["nombre"], c["tarde"], "dibujos quedan debajo de sprites anteriores")
+        print(nombre, "capas:", len([c for c in s.capas if c["vectores"] or c["suelos"] or c["sprites"]]), "sprites:", n)

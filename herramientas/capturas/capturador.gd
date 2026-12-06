@@ -192,11 +192,25 @@ func _ejecutar() -> void:
 	await _foto("creditos")
 	Juego.reiniciar_progreso()
 
-	# Fondos de los niveles (las imágenes SVG de assets/fondos), a un cuarto de su tamaño.
-	for f in ["practica", "rio", "castillo", "ciudad", "bosque", "nucleo"]:
-		var img: Image = load("res://assets/fondos/%s.svg" % f).get_image()
-		if img.is_compressed():
-			img.decompress()
+	# Mapa completo de cada nivel (el nodo Mundo con sus sprites), a un cuarto de su tamaño.
+	var mapas := {"practica": "nivel_tutorial", "rio": "nivel_1", "castillo": "nivel_2",
+		"ciudad": "nivel_3", "bosque": "nivel_4", "nucleo": "nivel_5"}
+	for f in mapas:
+		var nivel: Node = load("res://escenas/niveles/%s.tscn" % mapas[f]).instantiate()
+		var mundo: Node = nivel.get_node("Mundo")
+		nivel.remove_child(mundo)
+		nivel.free()
+		var arriba := -730 - 700 if f == "practica" else -1540 - 700
+		var vista := SubViewport.new()
+		vista.size = Vector2i(1880, 600 - arriba)
+		vista.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		vista.canvas_transform = Transform2D(0, Vector2(300, -arriba))
+		vista.add_child(mundo)
+		add_child(vista)
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var img := vista.get_texture().get_image()
 		img.resize(img.get_width() / 4, img.get_height() / 4, Image.INTERPOLATE_LANCZOS)
 		img.save_png(salida.path_join("fondo_" + f + ".png"))
 		print("captura: fondo_", f, " ", img.get_size())
+		vista.queue_free()

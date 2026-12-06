@@ -15,6 +15,10 @@ export_presets.cfg
 # Respaldos locales del trabajo escrito (no van al repositorio)
 respaldos/
 
+# El trabajo escrito se entrega aparte: tiene datos personales del grupo
+Semestral ADP*.docx
+Semestral ADP*.pdf
+
 # Archivos temporales de Word y del sistema
 ~$*
 *.tmp

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="662" viewBox="-300 -1430 1880 662">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62b8ff" stop-opacity="1"/><stop offset="1" stop-color="#d9f3ff" stop-opacity="1"/></linearGradient><radialGradient id="sol" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff59d" stop-opacity="0.55"/><stop offset="0.5" stop-color="#fff59d" stop-opacity="0.18"/><stop offset="1" stop-color="#fff59d" stop-opacity="0"/></radialGradient></defs>
+<rect x="-300" y="-1430" width="1880" height="640" rx="0" fill="url(#cielo)" opacity="1.0"/>
+<circle cx="1150" cy="-1250" r="120" fill="url(#sol)" opacity="1.0"/>
+<circle cx="1150" cy="-1250" r="54" fill="#ffe45c" opacity="1.0"/>
+<circle cx="80" cy="-1282" r="26" fill="#ffffff" opacity="0.95"/>
+<circle cx="120" cy="-1290" r="36" fill="#ffffff" opacity="0.95"/>
+<circle cx="162" cy="-1284" r="28" fill="#ffffff" opacity="0.95"/>
+<circle cx="136" cy="-1306" r="26" fill="#ffffff" opacity="0.95"/>
+<circle cx="472" cy="-1330.4" r="31.2" fill="#ffffff" opacity="0.95"/>
+<circle cx="520" cy="-1340" r="43.2" fill="#ffffff" opacity="0.95"/>
+<circle cx="570.4" cy="-1332.8" r="33.6" fill="#ffffff" opacity="0.95"/>
+<circle cx="539.2" cy="-1359.2" r="31.2" fill="#ffffff" opacity="0.95"/>
+<circle cx="864" cy="-1192.8" r="23.4" fill="#ffffff" opacity="0.95"/>
+<circle cx="900" cy="-1200" r="32.4" fill="#ffffff" opacity="0.95"/>
+<circle cx="937.8" cy="-1194.6" r="25.2" fill="#ffffff" opacity="0.95"/>
+<circle cx="914.4" cy="-1214.4" r="23.4" fill="#ffffff" opacity="0.95"/>
+<circle cx="1356" cy="-1321.2" r="28.6" fill="#ffffff" opacity="0.95"/>
+<circle cx="1400" cy="-1330" r="39.6" fill="#ffffff" opacity="0.95"/>
+<circle cx="1446.2" cy="-1323.4" r="30.8" fill="#ffffff" opacity="0.95"/>
+<circle cx="1417.6" cy="-1347.6" r="28.6" fill="#ffffff" opacity="0.95"/>
+<path d="M-300 -770 Q-300 -896 -250 -903.7 Q-200 -911.3 -150 -922.5 Q-100 -933.7 -50 -946.9 Q0 -960 50 -973.1 Q100 -986.3 150 -997.5 Q200 -1008.7 250 -1016.3 Q300 -1024 350 -1027 Q400 -1030 450 -1027.8 Q500 -1025.7 550 -1018.8 Q600 -1011.8 650 -1001.1 Q700 -990.4 750 -977.5 Q800 -964.5 850 -951.3 Q900 -938 950 -926.3 Q1000 -914.7 1050 -906.3 Q1100 -898 1150 -894.1 Q1200 -890.3 1250 -891.6 Q1300 -892.9 1350 -899.1 Q1400 -905.2 1450 -915.4 Q1500 -925.6 1550 -938.3 Q1600 -951 1590 -860.5 L1580 -770 Z" fill="#9bd67e" opacity="1.0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-300 -770 Q-300 -893.2 -250 -903.7 Q-200 -914.3 -150 -921.9 Q-100 -929.5 -50 -932.2 Q0 -935 50 -932.2 Q100 -929.5 150 -921.9 Q200 -914.3 250 -903.7 Q300 -893.2 350 -882.2 Q400 -871.3 450 -862.6 Q500 -853.9 550 -849.7 Q600 -845.5 650 -846.7 Q700 -847.9 750 -854.2 Q800 -860.6 850 -870.6 Q900 -880.5 950 -891.6 Q1000 -902.8 1050 -912.3 Q1100 -921.9 1150 -927.5 Q1200 -933.2 1250 -933.6 Q1300 -933.9 1350 -928.9 Q1400 -923.9 1450 -914.8 Q1500 -905.6 1550 -894.5 Q1600 -883.5 1590 -826.7 L1580 -770 Z" fill="#6fc25a" opacity="1.0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-300" y="-840" width="1880" height="18" rx="0" fill="#4e9f3d" opacity="0.6"/>
+</svg>

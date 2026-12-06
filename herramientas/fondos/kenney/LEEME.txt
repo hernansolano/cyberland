@@ -1,4 +1,5 @@
-Sprites usados en los fondos de los niveles (solo los que usa generar_fondos.py).
+Copia de los sprites de Kenney que se usan en los mapas de los niveles.
+Los que usa el juego están en assets/sprites/kenney; esta copia es la que lee generar_fondos.py.
 
 Autor: Kenney Vleugels (www.kenney.nl)
 Licencia: Creative Commons Zero (CC0 1.0), dominio público.

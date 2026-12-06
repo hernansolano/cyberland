@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1134" height="1432" viewBox="204 -1516 1134 1432">
+<defs><radialGradient id="farol0270" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol01272" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol1270" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol11272" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol2270" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol21272" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol3270" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol31272" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol4270" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol41272" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol5270" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient><radialGradient id="farol51272" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#bff0ff" stop-opacity="0.55"/><stop offset="0.5" stop-color="#bff0ff" stop-opacity="0.18"/><stop offset="1" stop-color="#bff0ff" stop-opacity="0"/></radialGradient></defs>
+<rect x="267" y="-150" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="270" cy="-150" r="64" fill="url(#farol0270)" opacity="1.0"/>
+<circle cx="270" cy="-150" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="1269" y="-150" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="1272" cy="-150" r="64" fill="url(#farol01272)" opacity="1.0"/>
+<circle cx="1272" cy="-150" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="267" y="-410" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="270" cy="-410" r="64" fill="url(#farol1270)" opacity="1.0"/>
+<circle cx="270" cy="-410" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="1269" y="-410" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="1272" cy="-410" r="64" fill="url(#farol11272)" opacity="1.0"/>
+<circle cx="1272" cy="-410" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="267" y="-670" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="270" cy="-670" r="64" fill="url(#farol2270)" opacity="1.0"/>
+<circle cx="270" cy="-670" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="1269" y="-670" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="1272" cy="-670" r="64" fill="url(#farol21272)" opacity="1.0"/>
+<circle cx="1272" cy="-670" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="267" y="-930" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="270" cy="-930" r="64" fill="url(#farol3270)" opacity="1.0"/>
+<circle cx="270" cy="-930" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="1269" y="-930" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="1272" cy="-930" r="64" fill="url(#farol31272)" opacity="1.0"/>
+<circle cx="1272" cy="-930" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="267" y="-1190" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="270" cy="-1190" r="64" fill="url(#farol4270)" opacity="1.0"/>
+<circle cx="270" cy="-1190" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="1269" y="-1190" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="1272" cy="-1190" r="64" fill="url(#farol41272)" opacity="1.0"/>
+<circle cx="1272" cy="-1190" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="267" y="-1450" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="270" cy="-1450" r="64" fill="url(#farol5270)" opacity="1.0"/>
+<circle cx="270" cy="-1450" r="9" fill="#e8fbff" opacity="1.0"/>
+<rect x="1269" y="-1450" width="6" height="56" rx="0" fill="#9aa6b8" opacity="1.0"/>
+<circle cx="1272" cy="-1450" r="64" fill="url(#farol51272)" opacity="1.0"/>
+<circle cx="1272" cy="-1450" r="9" fill="#e8fbff" opacity="1.0"/>
+</svg>

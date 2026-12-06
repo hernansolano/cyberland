@@ -1,0 +1,16 @@
+Sprites de Kenney que forman los mapas de los niveles (nodo Mundo de cada escena).
+Cada paquete trae también su TileSet (*_baldosas.tres) para las capas de baldosas.
+
+Autor: Kenney Vleugels (www.kenney.nl)
+Licencia: Creative Commons Zero (CC0 1.0), dominio público.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Paquetes (descargados de OpenGameArt.org, publicados por Kenney):
+- foliage   -> Foliage Pack        https://opengameart.org/content/foliage-pack-100x
+- medieval  -> Medieval RTS        https://opengameart.org/content/medieval-rts-120
+- pirate    -> Pirate Pack         https://opengameart.org/content/pirate-pack-190
+- racing    -> Racing Pack         https://opengameart.org/content/racing-pack
+- scifi     -> Sci-Fi RTS          https://opengameart.org/content/sci-fi-rts-120-sprites
+- tower     -> Tower Defense (top-down)  https://opengameart.org/content/tower-defense-top-down
+
+Cada carpeta trae el License.txt original del paquete.

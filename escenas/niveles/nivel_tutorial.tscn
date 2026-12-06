@@ -7,8 +7,34 @@
 [ext_resource type="PackedScene" path="res://escenas/objetos/hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/arco_salida.tscn" id="6_arco"]
 [ext_resource type="PackedScene" path="res://escenas/menus/pausa.tscn" id="7_pausa"]
-[ext_resource type="Texture2D" path="res://assets/fondos/practica.svg" id="8_fondo"]
 [ext_resource type="PackedScene" path="res://escenas/objetos/cartel.tscn" id="9_cartel"]
+[ext_resource type="TileSet" path="res://assets/sprites/kenney/tower/tower_baldosas.tres" id="10_6wr4t"]
+[ext_resource type="Texture2D" path="res://assets/fondos/practica/pradera_terreno.svg" id="11_jew1h"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/pirate/tile_71.png" id="12_alef0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_002.png" id="13_7wkhg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_001.png" id="14_us8xb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_003.png" id="15_hzmbz"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_004.png" id="16_vi4uc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_020.png" id="17_svt5h"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_050.png" id="18_3tb4f"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_021.png" id="19_p9pni"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_019.png" id="20_4zyck"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_055.png" id="21_rcw9s"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_051.png" id="22_lkk8c"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_057.png" id="23_9g0f6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_053.png" id="24_ry0j0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_058.png" id="25_kznhp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_052.png" id="26_9mdw7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_007.png" id="27_i32bl"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_038.png" id="28_k9ahs"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_042.png" id="29_b2adc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_039.png" id="30_xsw1o"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_008.png" id="31_vvstz"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_010.png" id="32_eject"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_041.png" id="33_hn20k"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_009.png" id="34_a5vyi"]
+[ext_resource type="Texture2D" path="res://assets/fondos/practica/horizonte_cielo.svg" id="35_w13gg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/foliage/foliagePack_011.png" id="36_xwok7"]
 
 [node name="Nivel" type="Node2D"]
 script = ExtResource("1_nivel")
@@ -17,10 +43,791 @@ objeto_premio = "ninguno"
 nombre_objeto = "Datos"
 mundo = "practica"
 
-[node name="Mundo" type="Sprite2D" parent="."]
-position = Vector2(-300, -1430)
-texture = ExtResource("8_fondo")
+[node name="Mundo" type="Node2D" parent="."]
+
+[node name="Pradera" type="Node2D" parent="Mundo"]
+
+[node name="Pasto" type="TileMapLayer" parent="Mundo/Pradera"]
+position = Vector2(-300, -830)
+scale = Vector2(0.875, 0.875)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAAAAAAAAAAACAAAAAQAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAgAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAgAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAgAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAgAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAgAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAgAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAgAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAQAAAAAAAAAQAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAgAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAgAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAgAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAgAAAAAAAAAQAAIAAgAAAAAAAAAAAAMAAgAAAAAAAAABAAMAAAAAAAAAAAACAAMAAQAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAgAAAAAAAAAFAAMAAgAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAgAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAgAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAgAAAAAAAAANAAMAAgAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAAAAAQAAgAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAgAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAgAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAgAAAAAAAAAMAAQAAQAAAAAAAAANAAQAAQAAAAAAAAAOAAQAAgAAAAAAAAAPAAQAAQAAAAAAAAAQAAQAAQAAAAAAAAAAAAUAAgAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAgAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAgAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAgAAAAAAAAAOAAUAAgAAAAAAAAAPAAUAAQAAAAAAAAAQAAUAAQAAAAAAAAAAAAYAAgAAAAAAAAABAAYAAQAAAAAAAAACAAYAAgAAAAAAAAADAAYAAQAAAAAAAAAEAAYAAgAAAAAAAAAFAAYAAQAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAQAAAAAAAAAJAAYAAQAAAAAAAAAKAAYAAgAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAgAAAAAAAAAPAAYAAgAAAAAAAAAQAAYAAQAAAAAAAAAAAAcAAgAAAAAAAAABAAcAAgAAAAAAAAACAAcAAgAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAAcAAgAAAAAAAAAGAAcAAQAAAAAAAAAHAAcAAgAAAAAAAAAIAAcAAQAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAgAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAQAAAAAAAAAQAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAQAAAAAAAAACAAgAAAAAAAAAAAADAAgAAgAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAQAAAAAAAAAGAAgAAQAAAAAAAAAHAAgAAQAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAQAAAAAAAAALAAgAAQAAAAAAAAAMAAgAAgAAAAAAAAANAAgAAQAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAQAAAAAAAAAQAAgAAgAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAgAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAgAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAgAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAQAAAAAAAAAQAAkAAgAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAQAAAAAAAAACAAoAAQAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAQAAAAAAAAAGAAoAAgAAAAAAAAAHAAoAAQAAAAAAAAAIAAoAAgAAAAAAAAAJAAoAAgAAAAAAAAAKAAoAAQAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAgAAAAAAAAANAAoAAgAAAAAAAAAOAAoAAgAAAAAAAAAPAAoAAgAAAAAAAAAQAAoAAgAAAAAAAAAAAAsAAgAAAAAAAAABAAsAAAAAAAAAAAACAAsAAQAAAAAAAAADAAsAAgAAAAAAAAAEAAsAAgAAAAAAAAAFAAsAAQAAAAAAAAAGAAsAAQAAAAAAAAAHAAsAAQAAAAAAAAAIAAsAAQAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAQAAAAAAAAALAAsAAgAAAAAAAAAMAAsAAQAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAAAAAwAAQAAAAAAAAABAAwAAAAAAAAAAAACAAwAAAAAAAAAAAADAAwAAQAAAAAAAAAEAAwAAgAAAAAAAAAFAAwAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAwAAgAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAgAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAQAAAAAAAAANAAwAAgAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAA=")
+tile_set = ExtResource("10_6wr4t")
+
+[node name="Terreno" type="Sprite2D" parent="Mundo/Pradera"]
+position = Vector2(-300, -1047)
+texture = ExtResource("11_jew1h")
 centered = false
+
+[node name="Planta" type="Sprite2D" parent="Mundo/Pradera"]
+position = Vector2(59, -630)
+rotation = -0.4363323
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_alef0")
+
+[node name="Planta2" type="Sprite2D" parent="Mundo/Pradera"]
+position = Vector2(180, -626)
+rotation = 2.0769418
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_alef0")
+
+[node name="Planta3" type="Sprite2D" parent="Mundo/Pradera"]
+position = Vector2(1320, -646)
+rotation = 1.1693706
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_alef0")
+
+[node name="Planta4" type="Sprite2D" parent="Mundo/Pradera"]
+position = Vector2(1449, -639)
+rotation = -0.4014257
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("12_alef0")
+
+[node name="Plantas" type="Node2D" parent="Mundo"]
+
+[node name="Flor" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(104, -589)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor2" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1376, -586)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor3" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1467, -589)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor4" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1330, -586)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor5" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1428, -565)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor6" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-151, -555)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("16_vi4uc")
+
+[node name="Hierba" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-79, -553)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("17_svt5h")
+
+[node name="Flor7" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(198, -548)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor8" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-104, -537)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor9" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-115, -536)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("13_7wkhg")
+
+[node name="Arbusto" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1402, -537)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("18_3tb4f")
+flip_h = true
+
+[node name="Flor10" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1303, -522)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("16_vi4uc")
+
+[node name="Hierba2" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(157, -523)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_p9pni")
+
+[node name="Flor11" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(21, -502)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("13_7wkhg")
+
+[node name="Hierba3" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1295, -500)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("20_4zyck")
+
+[node name="Flor12" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(36, -498)
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("13_7wkhg")
+
+[node name="Roca" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-114, -475)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("21_rcw9s")
+
+[node name="Flor13" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1350, -476)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("13_7wkhg")
+
+[node name="Arbusto2" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1541, -471)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("22_lkk8c")
+
+[node name="Hierba4" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(15, -468)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("20_4zyck")
+
+[node name="Flor14" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1388, -440)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("16_vi4uc")
+
+[node name="Hierba5" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-158, -438)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_p9pni")
+
+[node name="Hierba6" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1156, -417)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("17_svt5h")
+
+[node name="Flor15" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(310, -419)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor16" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(89, -416)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("14_us8xb")
+
+[node name="Roca2" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1524, -414)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("23_9g0f6")
+
+[node name="Hierba7" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(739, -405)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("17_svt5h")
+
+[node name="Arbusto3" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-158, -400)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("24_ry0j0")
+flip_h = true
+
+[node name="Flor17" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1058, -395)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor18" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(873, -384)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor19" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-56, -388)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor20" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(912, -386)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("14_us8xb")
+
+[node name="Arbusto4" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-230, -383)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("22_lkk8c")
+flip_h = true
+
+[node name="Hierba8" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1206, -356)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("19_p9pni")
+
+[node name="Flor21" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(784, -355)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("16_vi4uc")
+
+[node name="Arbusto5" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1505, -353)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("22_lkk8c")
+
+[node name="Flor22" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(995, -349)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor23" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1398, -350)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor24" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-262, -344)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor25" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1376, -334)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor26" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1553, -323)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor27" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1360, -313)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("13_7wkhg")
+
+[node name="Hierba9" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(218, -300)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("17_svt5h")
+
+[node name="Arbusto6" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1452, -304)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("22_lkk8c")
+flip_h = true
+
+[node name="Hierba10" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(197, -288)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("20_4zyck")
+
+[node name="Flor28" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1509, -276)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("16_vi4uc")
+
+[node name="Hierba11" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(43, -258)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("20_4zyck")
+
+[node name="Flor29" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1336, -249)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor30" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-144, -236)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("16_vi4uc")
+
+[node name="Hierba12" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(137, -214)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("17_svt5h")
+
+[node name="Flor31" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-177, -206)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("13_7wkhg")
+
+[node name="Hierba13" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-278, -202)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("20_4zyck")
+
+[node name="Flor32" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(148, -195)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("15_hzmbz")
+
+[node name="Roca3" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1362, -191)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("25_kznhp")
+
+[node name="Arbusto7" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1419, -166)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("18_3tb4f")
+flip_h = true
+
+[node name="Flor33" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(109, -142)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor34" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-200, -115)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor35" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(109, -104)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor36" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1517, -95)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor37" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1374, -69)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor38" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(218, -67)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("13_7wkhg")
+
+[node name="Hierba14" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-111, -46)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("17_svt5h")
+
+[node name="Flor39" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(179, -47)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor40" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(-74, -43)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("14_us8xb")
+
+[node name="Arbusto8" type="Sprite2D" parent="Mundo/Plantas"]
+position = Vector2(1524, -42)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("26_9mdw7")
+flip_h = true
+
+[node name="Arboles" type="Node2D" parent="Mundo"]
+
+[node name="Arbol" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(1480, -798)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("27_i32bl")
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(76.7, 208.5, 73, 214.7, 62.1, 220.2, 45.1, 224.7, 23.7, 227.5, 0, 228.5, -23.7, 227.5, -45.1, 224.7, -62.1, 220.2, -73, 214.7, -76.7, 208.5, -73, 202.3, -62.1, 196.8, -45.1, 192.4, -23.7, 189.5, 0, 188.6, 23.7, 189.5, 45.1, 192.4, 62.1, 196.8, 73, 202.3)
+
+[node name="Arbol2" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(30, -772)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("28_k9ahs")
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol2"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(77.8, 186.7, 74, 192.9, 63, 198.6, 45.8, 203, 24.1, 205.9, 0, 206.9, -24.1, 205.9, -45.8, 203, -63, 198.6, -74, 192.9, -77.8, 186.7, -74, 180.4, -63, 174.8, -45.8, 170.3, -24.1, 167.4, 0, 166.4, 24.1, 167.4, 45.8, 170.3, 63, 174.8, 74, 180.4)
+
+[node name="Arbol3" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(1300, -677)
+scale = Vector2(0.61, 0.61)
+texture = ExtResource("29_b2adc")
+flip_h = true
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol3"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(136.1, 191.8, 129.5, 202.7, 110.1, 212.6, 80, 220.4, 42.1, 225.5, 0, 227.2, -42.1, 225.5, -80, 220.4, -110.1, 212.6, -129.5, 202.7, -136.1, 191.8, -129.5, 180.9, -110.1, 171, -80, 163.2, -42.1, 158.1, 0, 156.4, 42.1, 158.1, 80, 163.2, 110.1, 171, 129.5, 180.9)
+
+[node name="Arbol4" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(-240, -575)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("27_i32bl")
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol4"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(78.1, 206.5, 74.3, 212.8, 63.2, 218.5, 45.9, 223, 24.1, 225.8, 0, 226.8, -24.1, 225.8, -45.9, 223, -63.2, 218.5, -74.3, 212.8, -78.1, 206.5, -74.3, 200.2, -63.2, 194.6, -45.9, 190.1, -24.1, 187.2, 0, 186.2, 24.1, 187.2, 45.9, 190.1, 63.2, 194.6, 74.3, 200.2)
+
+[node name="Arbol5" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(1460, -401)
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("30_xsw1o")
+flip_h = true
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol5"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(108.7, 171.2, 103.4, 179.9, 87.9, 187.8, 63.9, 194, 33.6, 198.1, 0, 199.4, -33.6, 198.1, -63.9, 194, -87.9, 187.8, -103.4, 179.9, -108.7, 171.2, -103.4, 162.5, -87.9, 154.6, -63.9, 148.3, -33.6, 144.3, 0, 142.9, 33.6, 144.3, 63.9, 148.3, 87.9, 154.6, 103.4, 162.5)
+
+[node name="Arbol6" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(-90, -345)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("31_vvstz")
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol6"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(109.3, 206.5, 103.9, 215.3, 88.4, 223.2, 64.2, 229.5, 33.8, 233.5, 0, 234.9, -33.8, 233.5, -64.2, 229.5, -88.4, 223.2, -103.9, 215.3, -109.3, 206.5, -103.9, 197.7, -88.4, 189.8, -64.2, 183.5, -33.8, 179.5, 0, 178.1, 33.8, 179.5, 64.2, 183.5, 88.4, 189.8, 103.9, 197.7)
+
+[node name="Arbol7" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(1330, -158)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("32_eject")
+flip_h = true
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol7"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(98.9, 213, 94.1, 221, 80, 228.2, 58.1, 233.9, 30.6, 237.5, 0, 238.8, -30.6, 237.5, -58.1, 233.9, -80, 228.2, -94.1, 221, -98.9, 213, -94.1, 205.1, -80, 197.9, -58.1, 192.2, -30.6, 188.6, 0, 187.3, 30.6, 188.6, 58.1, 192.2, 80, 197.9, 94.1, 205.1)
+
+[node name="Arbol8" type="Sprite2D" parent="Mundo/Arboles"]
+position = Vector2(-220, -155)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("29_b2adc")
+flip_h = true
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Arboles/Arbol8"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(135.3, 191.7, 128.7, 202.5, 109.5, 212.4, 79.6, 220.1, 41.8, 225.1, 0, 226.9, -41.8, 225.1, -79.6, 220.1, -109.5, 212.4, -128.7, 202.5, -135.3, 191.7, -128.7, 180.8, -109.5, 171, -79.6, 163.2, -41.8, 158.2, 0, 156.5, 41.8, 158.2, 79.6, 163.2, 109.5, 171, 128.7, 180.8)
+
+[node name="Jardin" type="Node2D" parent="Mundo"]
+
+[node name="Flor" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-280, 56)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor2" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-241, 51)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor3" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-215, 94)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor4" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-176, 93)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor5" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-133, 68)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor6" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-97, 105)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor7" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-62, 112)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor8" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(-33, 105)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor9" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(15, 98)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor10" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(41, 65)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor11" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(80, 87)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor12" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(115, 95)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor13" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(157, 76)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor14" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(182, 56)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor15" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(222, 63)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor16" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(254, 94)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor17" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(300, 56)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor18" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(327, 110)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor19" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(374, 97)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor20" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(398, 67)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor21" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(879, 106)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor22" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(913, 91)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor23" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(938, 100)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor24" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(977, 80)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor25" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1023, 54)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor26" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1056, 89)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor27" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1090, 55)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor28" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1124, 59)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor29" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1161, 63)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor30" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1197, 70)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor31" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1229, 100)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor32" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1268, 81)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor33" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1311, 86)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor34" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1341, 60)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("15_hzmbz")
+
+[node name="Flor35" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1376, 58)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("13_7wkhg")
+
+[node name="Flor36" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1412, 111)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor37" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1450, 74)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor38" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1490, 97)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("16_vi4uc")
+
+[node name="Flor39" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1518, 71)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("14_us8xb")
+
+[node name="Flor40" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1554, 107)
+scale = Vector2(0.27, 0.27)
+texture = ExtResource("13_7wkhg")
+
+[node name="Arbol" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(70, 96)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("33_hn20k")
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Jardin/Arbol"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(98.7, 190, 93.9, 197.9, 79.9, 205.1, 58, 210.8, 30.5, 214.4, 0, 215.7, -30.5, 214.4, -58, 210.8, -79.9, 205.1, -93.9, 197.9, -98.7, 190, -93.9, 182.1, -79.9, 174.9, -58, 169.2, -30.5, 165.6, 0, 164.3, 30.5, 165.6, 58, 169.2, 79.9, 174.9, 93.9, 182.1)
+
+[node name="Arbol2" type="Sprite2D" parent="Mundo/Jardin"]
+position = Vector2(1220, 104)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("34_a5vyi")
+
+[node name="Sombra" type="Polygon2D" parent="Mundo/Jardin/Arbol2"]
+show_behind_parent = true
+color = Color(0, 0, 0, 0.22)
+antialiased = true
+polygon = PackedVector2Array(78.7, 210.9, 74.8, 217.2, 63.6, 222.9, 46.2, 227.5, 24.3, 230.4, 0, 231.4, -24.3, 230.4, -46.2, 227.5, -63.6, 222.9, -74.8, 217.2, -78.7, 210.9, -74.8, 204.6, -63.6, 198.9, -46.2, 194.4, -24.3, 191.5, 0, 190.5, 24.3, 191.5, 46.2, 194.4, 63.6, 198.9, 74.8, 204.6)
+
+[node name="Horizonte" type="Node2D" parent="Mundo"]
+
+[node name="Cielo" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(-300, -1430)
+texture = ExtResource("35_w13gg")
+centered = false
+
+[node name="Arbol" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(-276, -917)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("29_b2adc")
+
+[node name="Arbol2" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(-191, -908)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("27_i32bl")
+flip_h = true
+
+[node name="Arbol3" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(-84, -918)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("33_hn20k")
+flip_h = true
+
+[node name="Arbol4" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(13, -907)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("33_hn20k")
+flip_h = true
+
+[node name="Arbol5" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(98, -922)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("28_k9ahs")
+flip_h = true
+
+[node name="Arbol6" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(186, -919)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("32_eject")
+
+[node name="Arbol7" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(299, -924)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("34_a5vyi")
+
+[node name="Arbol8" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(379, -905)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("29_b2adc")
+
+[node name="Arbol9" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(879, -918)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("36_xwok7")
+flip_h = true
+
+[node name="Arbol10" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(943, -904)
+scale = Vector2(0.31, 0.31)
+texture = ExtResource("31_vvstz")
+flip_h = true
+
+[node name="Arbol11" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(1059, -912)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("36_xwok7")
+flip_h = true
+
+[node name="Arbol12" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(1136, -923)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("31_vvstz")
+flip_h = true
+
+[node name="Arbol13" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(1236, -919)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("27_i32bl")
+
+[node name="Arbol14" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(1354, -907)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("29_b2adc")
+flip_h = true
+
+[node name="Arbol15" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(1434, -910)
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("36_xwok7")
+
+[node name="Arbol16" type="Sprite2D" parent="Mundo/Horizonte"]
+position = Vector2(1533, -915)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("30_xsw1o")
 
 [node name="Cartel" parent="." instance=ExtResource("9_cartel")]
 

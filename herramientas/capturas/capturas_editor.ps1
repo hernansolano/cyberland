@@ -10,7 +10,8 @@ param(
         "escenas/objetos/cerradura.tscn",
         "escenas/objetos/error.tscn"
     ),
-    [int]$Espera = 14
+    [int]$Espera = 14,
+    [string]$Encuadre = "Calle"   # nodo del mapa que se encuadra en las escenas de nivel
 )
 # Copia "autocontenida" de Godot (archivo _sc_) para no tocar la configuración del editor del usuario:
 # escala de interfaz al 100 % y ajustes propios en editor_data.
@@ -58,9 +59,18 @@ foreach ($e in $Escenas) {
     Start-Sleep -Seconds 1
     [System.Windows.Forms.SendKeys]::SendWait("^{F1}")   # pantalla principal 2D
     Start-Sleep -Seconds 1
-    # en los niveles se encuadra el nodo Mundo (la imagen de fondo); en lo demás, el nodo raíz y se acerca la vista
+    # en los niveles se encuadra la calle o camino del mapa (se busca con el filtro de nodos);
+    # en lo demás, el nodo raíz y se acerca la vista
     $esNivel = $e -like "escenas/niveles/*"
-    [Ventana]::SetCursorPos(117, $(if ($esNivel) { 224 } else { 200 })) | Out-Null
+    if ($esNivel) {
+        [Ventana]::SetCursorPos(150, 155) | Out-Null       # filtro de nodos
+        [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)
+        [System.Windows.Forms.SendKeys]::SendWait($Encuadre)
+        Start-Sleep -Milliseconds 800
+        [Ventana]::SetCursorPos(150, 200) | Out-Null       # el filtro deja solo el nodo buscado, en la primera fila
+    } else {
+        [Ventana]::SetCursorPos(117, 200) | Out-Null
+    }
     [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)
     Start-Sleep -Milliseconds 500
     [Ventana]::SetCursorPos(1300, 700) | Out-Null          # clic central en la vista 2D (no cambia la selección)
@@ -70,6 +80,17 @@ foreach ($e in $Escenas) {
     Start-Sleep -Milliseconds 800
     if (-not $esNivel) {
         foreach ($i in 1..9) { [Ventana]::mouse_event(0x800, 0, 0, 120, 0); Start-Sleep -Milliseconds 150 }  # acercar
+    } else {
+        # se borra el filtro y se pliega Mundo para que se vea la estructura del nivel
+        [Ventana]::SetCursorPos(150, 155) | Out-Null
+        [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)
+        [System.Windows.Forms.SendKeys]::SendWait("^a{DEL}")
+        Start-Sleep -Milliseconds 800
+        [Ventana]::SetCursorPos(117, 224) | Out-Null
+        [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)
+        Start-Sleep -Milliseconds 300
+        [System.Windows.Forms.SendKeys]::SendWait("{LEFT}")
+        Start-Sleep -Milliseconds 500
     }
     [Ventana]::SetCursorPos(117, 200) | Out-Null         # seleccionar el nodo raíz para llenar el Inspector
     [Ventana]::mouse_event(2, 0, 0, 0, 0); [Ventana]::mouse_event(4, 0, 0, 0, 0)

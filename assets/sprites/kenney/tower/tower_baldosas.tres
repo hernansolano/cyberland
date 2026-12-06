@@ -1,0 +1,26 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/tower/towerDefense_tile024.png" id="1_baldosa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/tower/towerDefense_tile157.png" id="2_baldosa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kenney/tower/towerDefense_tile162.png" id="3_baldosa"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1"]
+texture = ExtResource("1_baldosa")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2"]
+texture = ExtResource("2_baldosa")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3"]
+texture = ExtResource("3_baldosa")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(128, 128)
+sources/0 = SubResource("TileSetAtlasSource_1")
+sources/1 = SubResource("TileSetAtlasSource_2")
+sources/2 = SubResource("TileSetAtlasSource_3")
