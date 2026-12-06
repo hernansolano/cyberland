@@ -57,6 +57,12 @@ func _ejecutar() -> void:
 
 	await _ir("res://escenas/menus/menu_principal.tscn", 1.5)
 	await _foto("menu_principal")
+	# opciones con la pregunta de reiniciar progreso (no se confirma)
+	await _ir("res://escenas/menus/opciones.tscn")
+	await _foto("opciones")
+	get_tree().current_scene._on_reiniciar_pressed()
+	await _esperar(0.4)
+	await _foto("opciones_reiniciar")
 	await _ir(Juego.ESCENA_SELECCION)
 	await _foto("selector_inicio")
 

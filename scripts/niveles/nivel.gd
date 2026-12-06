@@ -194,15 +194,17 @@ func _ready() -> void:
 	# los botones se llaman Lupa, Ayuda y Respaldo; bind le pasa a cada uno su tipo
 	for tipo in Juego.comodines:
 		caja_comodines.get_node(tipo.capitalize()).pressed.connect(_usar_comodin.bind(tipo))
-	caja_comodines.visible = Juego.comodines.values().max() > 0  # si aún no tienes ninguno no se muestran
+	var tiene_comodines: bool = Juego.comodines.values().max() > 0  # la columna se ve siempre, aunque esté en cero
 
 	camara.position = _cam_objetivo()
 	camara.reset_smoothing()
 
 	_cargar_desafio()
 	var hola := "Lee las tres opciones de los cuadros y haz clic en la que creas correcta."
-	if caja_comodines.visible:
+	if tiene_comodines:
 		hola += " Si te trabas, usa un comodín."
+	else:
+		hola += " Al pasar niveles ganas comodines que te ayudan."
 	_mostrar_feedback(paleta["hud_fondo"], "¡Hola!", hola)
 
 

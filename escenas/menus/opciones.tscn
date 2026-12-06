@@ -15,6 +15,29 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="dialogo_panel"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.1, 0.28, 1)
+
+[sub_resource type="StyleBoxFlat" id="dialogo_marco"]
+bg_color = Color(0.04, 0.1, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.37, 0.94, 1, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_left = 8.0
+expand_margin_top = 36.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
 [sub_resource type="StyleBoxFlat" id="barra_relleno"]
 bg_color = Color(0.37, 0.94, 1, 1)
 corner_radius_top_left = 12
@@ -65,9 +88,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -180.0
-offset_top = -110.0
+offset_top = -150.0
 offset_right = 180.0
-offset_bottom = 136.0
+offset_bottom = 184.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 18
@@ -82,11 +105,32 @@ custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 text = "PANTALLA"
 
+[node name="Reiniciar" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+tooltip_text = "Borra los niveles desbloqueados, los puntos y los comodines para empezar de cero."
+text = "REINICIAR PROGRESO"
+
 [node name="Atras" type="Button" parent="Botones"]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 text = "ATRÁS"
 
+[node name="Confirmar" type="ConfirmationDialog" parent="."]
+title = "Reiniciar progreso"
+initial_position = 2
+size = Vector2i(560, 190)
+ok_button_text = "Sí, reiniciar"
+cancel_button_text = "Cancelar"
+dialog_text = "¿Seguro? Se borran los niveles desbloqueados, los puntos y los comodines. No se puede deshacer."
+dialog_autowrap = true
+theme_override_colors/title_color = Color(0.37, 0.94, 1, 1)
+theme_override_styles/embedded_border = SubResource("dialogo_marco")
+theme_override_styles/embedded_unfocused_border = SubResource("dialogo_marco")
+theme_override_styles/panel = SubResource("dialogo_panel")
+
 [connection signal="pressed" from="Botones/Volumen" to="." method="_on_volumen_pressed"]
 [connection signal="pressed" from="Botones/Pantalla" to="." method="_on_pantalla_pressed"]
+[connection signal="pressed" from="Botones/Reiniciar" to="." method="_on_reiniciar_pressed"]
 [connection signal="pressed" from="Botones/Atras" to="." method="_on_atras_pressed"]
+[connection signal="confirmed" from="Confirmar" to="." method="_on_confirmar_confirmed"]
