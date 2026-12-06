@@ -3,6 +3,22 @@
 [ext_resource type="Script" path="res://scripts/menus/creditos.gd" id="1_scr"]
 [ext_resource type="Texture2D" path="res://assets/imagenes/fondo_submenu.png" id="2_fondo"]
 
+[sub_resource type="Shader" id="Shader_borde"]
+code = "shader_type canvas_item;
+
+// desvanece el texto cerca del borde de arriba y de abajo del marco
+uniform float arriba = 0.19;
+uniform float abajo = 0.80;
+uniform float borde = 0.08;
+
+void fragment() {
+	COLOR.a *= smoothstep(arriba, arriba + borde, SCREEN_UV.y) * (1.0 - smoothstep(abajo - borde, abajo, SCREEN_UV.y));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_borde"]
+shader = SubResource("Shader_borde")
+
 [sub_resource type="StyleBoxFlat" id="barra_fondo"]
 bg_color = Color(0.04, 0.1, 0.28, 0.9)
 border_width_left = 2
@@ -74,6 +90,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Texto" type="Label" parent="Marco"]
+material = SubResource("ShaderMaterial_borde")
 layout_mode = 0
 offset_right = 760.0
 offset_bottom = 900.0

@@ -1,7 +1,8 @@
 extends Area2D
 
 # cuadro de respuesta (A, B o C). cuando le dan clic avisa al nivel con la señal "elegida".
-# estados: bloqueada (muestra "?"), activa, correcta (verde), inactiva (gris) y descartada (desaparece)
+# estados: bloqueada (muestra "?"), activa, correcta (verde con ✓), fallida (roja con ✗),
+# inactiva (gris) y descartada (desaparece)
 
 # --- Señales ---
 signal elegida(opcion)
@@ -85,6 +86,12 @@ func _refrescar() -> void:
 			bg = Color("#17633f")
 			borde = Color("#9cf0b0")
 			color_letra = Color("#9cf0b0")
+			lbl_letra.text = "✓"  # la marca no depende solo del color
+		"fallida":
+			bg = Color("#7a1020")
+			borde = Color("#ff8a8a")
+			color_letra = Color("#ff8a8a")
+			lbl_letra.text = "✗"
 		"inactiva":
 			bg = Color("#3a3a42")
 			borde = Color("#8a8a94")
@@ -121,7 +128,23 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 
 
 # --- Respuestas ---
-# respuesta equivocada: el cuadro se encoge, se desvanece y se le quita la tapa física
+# respuesta equivocada: el cuadro se pone rojo con una ✗, tiembla y después se va
+func fallar() -> void:
+	estado = "fallida"
+	encima = false
+	input_pickable = false
+	$Tapa/Colision.set_deferred("disabled", true)
+	_refrescar()
+	var x0 := position.x
+	var tw := create_tween()
+	for d in [-12, 12, -8, 8, 0]:
+		tw.tween_property(self, "position:x", x0 + d, 0.05)
+	tw.tween_interval(0.7)
+	tw.tween_property(self, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(hide)
+
+
+# la Lupa quita una opción: el cuadro se encoge, se desvanece y se le quita la tapa física
 func descartar() -> void:
 	estado = "descartada"
 	encima = false

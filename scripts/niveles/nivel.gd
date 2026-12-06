@@ -19,10 +19,10 @@ const LETRAS := ["A", "B", "C"]
 # objetos premio: su escena, lo que vale, desde qué altura aparece sobre el cuadro
 # y cuánto se espera antes de que Byte salte (la llave y la cerradura caen desde arriba)
 const PREMIOS := {
-	"dato": {"escena": preload("res://escenas/objetos/dato.tscn"), "valor": 25, "altura": 20, "espera": 0.35},
+	"dato": {"escena": preload("res://escenas/objetos/dato.tscn"), "valor": 25, "altura": 62, "espera": 0.35},
 	"llave": {"escena": preload("res://escenas/objetos/llave.tscn"), "valor": 50, "altura": 300, "espera": 1.1},
-	"senal": {"escena": preload("res://escenas/objetos/senal.tscn"), "valor": 60, "altura": 20, "espera": 0.5},
-	"antena": {"escena": preload("res://escenas/objetos/antena.tscn"), "valor": 75, "altura": 20, "espera": 0.6},
+	"senal": {"escena": preload("res://escenas/objetos/senal.tscn"), "valor": 60, "altura": 62, "espera": 0.5},
+	"antena": {"escena": preload("res://escenas/objetos/antena.tscn"), "valor": 75, "altura": 62, "espera": 0.6},
 	"cerradura": {"escena": preload("res://escenas/objetos/cerradura.tscn"), "valor": 100, "altura": 300, "espera": 1.1},
 }
 
@@ -317,7 +317,8 @@ func _on_elegida(o) -> void:
 func _error(o) -> void:
 	if actual < amenazas.size():
 		amenazas[actual].atacar(o.global_position)
-	o.descartar()
+	o.fallar()
+	Musica.efecto("error")
 	byte.sacudir()
 	if respaldo_activo:
 		# el respaldo se gasta y esta vez no se pierde el corazón
@@ -340,6 +341,7 @@ func _acierto(o) -> void:
 		if x != o and x.estado == "activa":
 			x.marcar_inactiva()
 	o.marcar_correcta()
+	Musica.efecto("acierto")
 	_actualizar_comodines()  # se apagan mientras Byte salta
 	var ganancia := PUNTOS_COMODIN if comodin_usado else PUNTOS_RETO
 	puntos += ganancia
@@ -399,6 +401,7 @@ func _usar_comodin(tipo: String) -> void:
 			_mostrar_feedback(COLOR_COMODIN, "Respaldo listo",
 				"Si te equivocas en este reto, tu respaldo te protege y no pierdes un corazón.")
 	comodin_usado = true
+	Musica.efecto("comodin")
 	Juego.usar_comodin(tipo)
 	_actualizar_comodines()
 
@@ -414,6 +417,7 @@ func _soltar_objeto(escena: PackedScene, pos: Vector2) -> void:
 func recoger(_tipo: String, valor: int) -> void:
 	objetos += 1
 	puntos += valor
+	Musica.efecto("recoger")
 	_actualizar_hud()
 
 

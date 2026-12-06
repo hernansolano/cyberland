@@ -19,6 +19,13 @@ corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_placa"]
+bg_color = Color(0.03, 0.06, 0.12, 0.45)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fb"]
 content_margin_left = 20.0
 content_margin_top = 10.0
@@ -108,6 +115,14 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 30
 text = "NIVEL 1 - RÍO DE LOS ENGAÑOS"
 horizontal_alignment = 1
+
+[node name="Placa" type="Panel" parent="."]
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 250.0
+offset_bottom = 252.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_placa")
 
 [node name="Corazones" parent="." instance=ExtResource("1_5u87e")]
 position = Vector2(14, 66)
@@ -343,9 +358,9 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="PanelFeedback" type="PanelContainer" parent="."]
-offset_left = 190.0
+offset_left = 206.0
 offset_top = 610.0
-offset_right = 1090.0
+offset_right = 1106.0
 offset_bottom = 610.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fb")
